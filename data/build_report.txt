@@ -16,7 +16,7 @@ Included by type:
   Dedicated Cancer Care: 2
 
 State files in this run (own hospitals / with two neighbor steps):
-  NH: 23 / 78
+  AK: 18 / 29
 
 Included only because of a volume band (CMS says no emergency service): 151
   011305 ST VINCENTS BLOUNT (ONEONTA, AL)

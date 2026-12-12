@@ -184,6 +184,12 @@ def geocode(hospitals, rep):
         if h["id"] in overrides:
             h["lat"], h["lon"] = overrides[h["id"]]["lat"], overrides[h["id"]]["lon"]
             rep["overridden"].append(h["id"])
+    osm_file = CACHE / "osm.json"
+    osm = json.loads(osm_file.read_text()) if osm_file.exists() else {}
+    for h in hospitals:
+        if "lat" not in h and osm.get(h["id"]):
+            h["lat"], h["lon"] = osm[h["id"]]["lat"], osm[h["id"]]["lon"]
+            rep["osm"].append(f"{h['id']} {h['name']} ({h['city']}, {h['state']}) -> {osm[h['id']]['found'][:90]}")
     for h in hospitals:
         if "lat" not in h:
             rep["unmatched"].append(f"{h['id']} {h['name']}: {h['address']}, {h['city']}, {h['state']} {h['zip']}")
@@ -293,6 +299,7 @@ def write_report(rep):
     out += [f"  {s}: {a} / {b}" for s, (a, b) in rep["states"].items()]
     out += section("Included only because of a volume band (CMS says no emergency service)", rep["edv_only"])
     out += section("No coordinates found, left out", rep["unmatched"])
+    out += section("Coordinates from OpenStreetMap, not Census: not hand-checked, spot-check on a map", rep["osm"])
     out += section("Matched only without the zip code, worth checking", rep["no_zip_match"])
     out += section("Drive times failed, hospital has NO neighbors until a rerun succeeds", rep["osrm_failed"])
     out += section("More than 1 km from the nearest road in OSRM", rep["far_from_road"])
@@ -307,7 +314,7 @@ def main(args):
         sys.exit(__doc__)
     for d in (CACHE / "osrm", CACHE / "cms", OUT):
         d.mkdir(parents=True, exist_ok=True)
-    rep = {k: [] for k in ("edv_only", "unmatched", "no_zip_match", "overridden", "osrm_failed",
+    rep = {k: [] for k in ("edv_only", "unmatched", "no_zip_match", "overridden", "osm", "osrm_failed",
                            "far_from_road", "unknown_edv", "unknown_op18b", "assumed")}
     rep.update(no_ed=0, psychiatric=0, included=0, types=Counter(), states={})
 
