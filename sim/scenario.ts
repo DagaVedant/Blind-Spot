@@ -51,7 +51,7 @@ export function validate(index: Index, o: Options): void {
 
 const byKey = (a: [string, number], b: [string, number]) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
 
-/** The cascade. Assumes validated input. Pure: same input, same output. */
+/** The cascade (overloaded hospitals shed only their excess). Assumes validated input. Pure: same input, same output. */
 export function cascade(index: Index, o: Options): Result {
   const { byId, neighbors } = index;
   const closed = new Set(o.offline);
@@ -80,12 +80,15 @@ export function cascade(index: Index, o: Options): Result {
         moves.push({ from: src, to: c.r.id, patients: share, addedMinutes: c.minutes, wave });
       });
     }
-    const newly = [...extra.keys()].filter((id) => extra.get(id)! > spare(byId.get(id)!, o) + EPS).sort();
+    // A receiver over its spare room keeps exactly its spare room, passes the excess on, and takes no more.
+    // Its own normal patients stay where they are.
+    const newly = [...extra.keys()].filter((id) => !closed.has(id) && extra.get(id)! > spare(byId.get(id)!, o) + EPS).sort();
     pending = new Map();
     for (const id of newly) {
+      const room = spare(byId.get(id)!, o);
       closed.add(id);
-      pending.set(id, extra.get(id)! + arrivals(byId.get(id)!) * o.demand);
-      extra.delete(id);
+      pending.set(id, extra.get(id)! - room);
+      extra.set(id, room);
       overloaded.push(id);
     }
   }

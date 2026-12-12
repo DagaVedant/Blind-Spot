@@ -1,20 +1,15 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { AMBULANCE_SHARE, YEARLY_VISITS } from "../assumptions";
-import { runScenario } from "../scenario";
-import type { Hospital, Result } from "../types";
+import { runScenario, spare } from "../scenario";
+import type { Hospital } from "../types";
 import { h, opts } from "./fixtures";
 
 const a = (x: Hospital) => (YEARLY_VISITS[x.edv] / 365) * AMBULANCE_SHARE;
 const sum = (xs: number[]) => xs.reduce((s, x) => s + x, 0);
 
-function held(r: Result, offline: string[]) {
-  const closed = new Set([...offline, ...r.overloaded]);
-  return sum(r.moves.filter((m) => !closed.has(m.to)).map((m) => m.patients));
-}
-
 describe("conservation", () => {
-  it("patients held + unserved = patients of every closed hospital, scaled by hours", () => {
+  it("patients held + unserved = patients of the offline hospitals, scaled by hours", () => {
     const hs = [
       h("S", "very high", [["R", 10], ["T", 15]]),
       h("R", "low", [["T", 5], ["U", 30]]),
@@ -25,9 +20,11 @@ describe("conservation", () => {
     for (const [threshold, demand, hours] of [[0.2, 1, 24], [0.35, 1.2, 48], [0.1, 1.5, 336], [0.2, 1.1, 1]]) {
       const o = opts(["S"], { threshold, demand, hours });
       const r = runScenario(hs, o);
-      const closed = ["S", ...r.overloaded].map((id) => hs.find((x) => x.id === id)!);
-      const expected = sum(closed.map((x) => a(x) * demand)) * (hours / 24);
-      expect(held(r, ["S"]) + r.unserved).toBeCloseTo(expected, 6);
+      const full = new Set(r.overloaded);
+      // an overloaded hospital holds exactly its spare room; every other receiver holds what it was sent
+      const heldAtOpen = sum(r.moves.filter((m) => m.to !== "S" && !full.has(m.to)).map((m) => m.patients));
+      const heldAtFull = sum(r.overloaded.map((id) => spare(hs.find((x) => x.id === id)!, o) * (hours / 24)));
+      expect(heldAtOpen + heldAtFull + r.unserved).toBeCloseTo(a(hs[0]) * demand * (hours / 24), 6);
     }
   });
 });
@@ -84,6 +81,16 @@ describe("termination and edge cases", () => {
   it("overloads any receiver when extra demand uses up the whole threshold", () => {
     const hs = [h("S", "low", [["R", 10]]), h("R", "very high")];
     expect(runScenario(hs, opts(["S"], { threshold: 0.2, demand: 1.2 })).overloaded).toEqual(["R"]);
+  });
+
+  it("an overloaded hospital keeps its spare room and passes only the excess on", () => {
+    const hs = [h("S", "low", [["R", 10]]), h("R", "low", [["T", 10]]), h("T", "very high")];
+    const o = opts(["S"]);
+    const r = runScenario(hs, o);
+    const toR = r.moves.find((m) => m.to === "R")!.patients;
+    const fromR = r.moves.find((m) => m.from === "R")!.patients;
+    expect(r.overloaded).toEqual(["R"]);
+    expect(fromR).toBeCloseTo(toR - spare(hs[1], o), 9);
   });
 
   it("hours scales counts but never who overloads", () => {

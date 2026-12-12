@@ -50,13 +50,13 @@ export function writeBriefing(hospitals: Hospital[], opts: Options, result: Resu
   L.push(`- Patients moved (every hop counted, so patients forwarded again by an overloaded hospital appear twice): **${n0(moved)}**`);
   L.push(`- Average added drive time per move: **${moved > 0 ? n1(minutes / moved) : "0"} minutes**`);
   L.push(`- Patients with no room within ${MAX_DRIVE_MINUTES} minutes (unserved): **${n0(result.unserved)}**`);
-  L.push(`- Hospitals overloaded by the spread: **${result.overloaded.length}**`);
+  L.push(`- Hospitals pushed past their threshold by the spread: **${result.overloaded.length}**`);
   const waves = [...new Set(closedWave.values())].sort((a, b) => a - b);
   for (const w of waves) {
     L.push(`  - Wave ${w}: ${[...closedWave].filter(([, x]) => x === w).map(([id]) => name(id)).sort().join("; ")}`);
   }
   L.push("");
-  L.push(`"Unserved" means no room within the limit under these assumptions. It does not mean those patients get no care. The reroute plan never overloads a hospital, so patients with no room under the threshold stay unserved. The cascade instead pushes patients onto hospitals past the threshold and counts the patients of every hospital it overloads. Their unserved numbers answer different questions and should not be compared directly.`);
+  L.push(`"Unserved" means no room within the limit under these assumptions. It does not mean those patients get no care. In the cascade, a hospital pushed past its threshold keeps its spare room, passes the excess on to its own neighbors and takes no more; its normal patients stay with it. The reroute plan never overloads anyone and only uses the direct neighbors of the offline hospitals, so it can leave more patients unserved than the cascade.`);
   if (opts.demand - 1 >= opts.threshold) {
     L.push("", `Note: demand is raised by ${Math.round((opts.demand - 1) * 100)}%, which uses up the whole ${Math.round(opts.threshold * 100)}% threshold. Hospitals have no spare room, so any diverted patient overloads a receiver. This is intended.`);
   }
@@ -69,7 +69,7 @@ export function writeBriefing(hospitals: Hospital[], opts: Options, result: Resu
   if (top.length === 0) L.push("No patients reached a receiving hospital.");
   for (const [id, p] of top) {
     const h = get(id);
-    const state = result.overloaded.includes(id) ? "overloaded" : "held";
+    const state = result.overloaded.includes(id) ? "overloaded: full, passed the excess on" : "held";
     L.push(`- ${h.name}, ${h.city}, ${h.state} (band ${h.edv}): +${n0(p)} patients, ${n0((p / scale / arrivals(h)) * 100)}% of its normal ambulance arrivals (${state})`);
   }
   L.push("");
