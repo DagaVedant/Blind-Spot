@@ -1,0 +1,9506 @@
+[
+ {
+  "id": "300001",
+  "name": "Concord Hospital",
+  "state": "NH",
+  "address": "250 Pleasant St",
+  "city": "Concord",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 255,
+  "lat": 43.196054009437,
+  "lon": -71.559753983459,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "300034",
+    "minutes": 24.5
+   },
+   {
+    "id": "300012",
+    "minutes": 27.1
+   },
+   {
+    "id": "301306",
+    "minutes": 34.7
+   },
+   {
+    "id": "300017",
+    "minutes": 42.5
+   },
+   {
+    "id": "300005",
+    "minutes": 44.2
+   },
+   {
+    "id": "301304",
+    "minutes": 46.8
+   },
+   {
+    "id": "300011",
+    "minutes": 49.8
+   },
+   {
+    "id": "300020",
+    "minutes": 51.6
+   },
+   {
+    "id": "301311",
+    "minutes": 55.4
+   },
+   {
+    "id": "220080",
+    "minutes": 55.7
+   },
+   {
+    "id": "220010",
+    "minutes": 59.0
+   },
+   {
+    "id": "300023",
+    "minutes": 59.2
+   }
+  ]
+ },
+ {
+  "id": "300003",
+  "name": "Mary Hitchcock Memorial Hospital",
+  "state": "NH",
+  "address": "1 Medical Center Drive",
+  "city": "Lebanon",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 262,
+  "lat": 43.6756843,
+  "lon": -72.2701018,
+  "geocoder": "nominatim",
+  "neighbors": [
+   {
+    "id": "301305",
+    "minutes": 10.8
+   },
+   {
+    "id": "47001F",
+    "minutes": 16.4
+   },
+   {
+    "id": "471302",
+    "minutes": 35.3
+   },
+   {
+    "id": "301304",
+    "minutes": 37.3
+   },
+   {
+    "id": "301308",
+    "minutes": 44.3
+   },
+   {
+    "id": "471301",
+    "minutes": 55.5
+   },
+   {
+    "id": "471306",
+    "minutes": 57.2
+   },
+   {
+    "id": "301301",
+    "minutes": 61.0
+   },
+   {
+    "id": "470001",
+    "minutes": 75.0
+   },
+   {
+    "id": "300001",
+    "minutes": 76.1
+   },
+   {
+    "id": "301306",
+    "minutes": 77.5
+   },
+   {
+    "id": "471303",
+    "minutes": 78.8
+   }
+  ]
+ },
+ {
+  "id": "300005",
+  "name": "Concord Hospital-Laconia",
+  "state": "NH",
+  "address": "80 Highland St",
+  "city": "Laconia",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 206,
+  "lat": 43.527885722596,
+  "lon": -71.460906219885,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "301306",
+    "minutes": 28.7
+   },
+   {
+    "id": "300001",
+    "minutes": 44.2
+   },
+   {
+    "id": "301311",
+    "minutes": 44.3
+   },
+   {
+    "id": "301312",
+    "minutes": 49.1
+   },
+   {
+    "id": "300034",
+    "minutes": 60.5
+   },
+   {
+    "id": "300012",
+    "minutes": 63.1
+   },
+   {
+    "id": "300014",
+    "minutes": 67.6
+   },
+   {
+    "id": "301304",
+    "minutes": 72.9
+   },
+   {
+    "id": "300018",
+    "minutes": 74.4
+   },
+   {
+    "id": "300017",
+    "minutes": 78.5
+   },
+   {
+    "id": "300011",
+    "minutes": 85.8
+   },
+   {
+    "id": "300020",
+    "minutes": 87.6
+   }
+  ]
+ },
+ {
+  "id": "300011",
+  "name": "St Joseph Hospital",
+  "state": "NH",
+  "address": "172 Kinsley St",
+  "city": "Nashua",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 208,
+  "lat": 42.750017946733,
+  "lon": -71.480928497048,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "300020",
+    "minutes": 3.3
+   },
+   {
+    "id": "220063",
+    "minutes": 24.7
+   },
+   {
+    "id": "300034",
+    "minutes": 28.1
+   },
+   {
+    "id": "300017",
+    "minutes": 30.2
+   },
+   {
+    "id": "300012",
+    "minutes": 31.0
+   },
+   {
+    "id": "220080",
+    "minutes": 38.0
+   },
+   {
+    "id": "220171",
+    "minutes": 39.6
+   },
+   {
+    "id": "220010",
+    "minutes": 41.0
+   },
+   {
+    "id": "220084",
+    "minutes": 46.6
+   },
+   {
+    "id": "220105",
+    "minutes": 48.3
+   },
+   {
+    "id": "300001",
+    "minutes": 51.4
+   },
+   {
+    "id": "220101",
+    "minutes": 52.3
+   }
+  ]
+ },
+ {
+  "id": "300012",
+  "name": "Elliot Hospital",
+  "state": "NH",
+  "address": "1 Elliot Way",
+  "city": "Manchester",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 294,
+  "lat": 42.982773798323,
+  "lon": -71.434792410294,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "300034",
+    "minutes": 7.1
+   },
+   {
+    "id": "300017",
+    "minutes": 20.0
+   },
+   {
+    "id": "300001",
+    "minutes": 28.4
+   },
+   {
+    "id": "300011",
+    "minutes": 30.7
+   },
+   {
+    "id": "300020",
+    "minutes": 32.5
+   },
+   {
+    "id": "220080",
+    "minutes": 33.3
+   },
+   {
+    "id": "220010",
+    "minutes": 36.5
+   },
+   {
+    "id": "300023",
+    "minutes": 39.0
+   },
+   {
+    "id": "220063",
+    "minutes": 46.1
+   },
+   {
+    "id": "220105",
+    "minutes": 53.5
+   },
+   {
+    "id": "301306",
+    "minutes": 53.9
+   },
+   {
+    "id": "300029",
+    "minutes": 55.2
+   }
+  ]
+ },
+ {
+  "id": "300014",
+  "name": "Frisbie Memorial Hospital",
+  "state": "NH",
+  "address": "11 Whitehall Road",
+  "city": "Rochester",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 129,
+  "lat": 43.2968324,
+  "lon": -70.9599128,
+  "geocoder": "nominatim",
+  "neighbors": [
+   {
+    "id": "300018",
+    "minutes": 18.1
+   },
+   {
+    "id": "300029",
+    "minutes": 34.0
+   },
+   {
+    "id": "200020",
+    "minutes": 45.5
+   },
+   {
+    "id": "301312",
+    "minutes": 49.0
+   },
+   {
+    "id": "300023",
+    "minutes": 49.7
+   },
+   {
+    "id": "220029",
+    "minutes": 57.0
+   },
+   {
+    "id": "300012",
+    "minutes": 65.2
+   },
+   {
+    "id": "300034",
+    "minutes": 67.6
+   },
+   {
+    "id": "300005",
+    "minutes": 67.8
+   },
+   {
+    "id": "300001",
+    "minutes": 68.9
+   },
+   {
+    "id": "220080",
+    "minutes": 72.2
+   },
+   {
+    "id": "220010",
+    "minutes": 72.6
+   }
+  ]
+ },
+ {
+  "id": "300017",
+  "name": "Parkland Medical Center",
+  "state": "NH",
+  "address": "1 Parkland Drive",
+  "city": "Derry",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 121,
+  "lat": 42.876923268363,
+  "lon": -71.31732566268,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "300012",
+    "minutes": 19.3
+   },
+   {
+    "id": "300034",
+    "minutes": 23.8
+   },
+   {
+    "id": "220080",
+    "minutes": 25.9
+   },
+   {
+    "id": "300020",
+    "minutes": 27.4
+   },
+   {
+    "id": "220010",
+    "minutes": 29.2
+   },
+   {
+    "id": "300011",
+    "minutes": 31.0
+   },
+   {
+    "id": "220063",
+    "minutes": 37.0
+   },
+   {
+    "id": "300001",
+    "minutes": 42.0
+   },
+   {
+    "id": "220105",
+    "minutes": 46.1
+   },
+   {
+    "id": "300023",
+    "minutes": 48.3
+   },
+   {
+    "id": "220171",
+    "minutes": 48.8
+   },
+   {
+    "id": "220070",
+    "minutes": 49.9
+   }
+  ]
+ },
+ {
+  "id": "300018",
+  "name": "Wentworth-Douglass Hospital",
+  "state": "NH",
+  "address": "789 Central Ave",
+  "city": "Dover",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 251,
+  "lat": 43.212148834367,
+  "lon": -70.874760976281,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "300014",
+    "minutes": 17.0
+   },
+   {
+    "id": "300029",
+    "minutes": 22.7
+   },
+   {
+    "id": "200020",
+    "minutes": 31.2
+   },
+   {
+    "id": "300023",
+    "minutes": 38.4
+   },
+   {
+    "id": "220029",
+    "minutes": 45.7
+   },
+   {
+    "id": "301312",
+    "minutes": 55.3
+   },
+   {
+    "id": "300012",
+    "minutes": 60.5
+   },
+   {
+    "id": "220080",
+    "minutes": 60.9
+   },
+   {
+    "id": "220010",
+    "minutes": 61.4
+   },
+   {
+    "id": "300034",
+    "minutes": 62.9
+   },
+   {
+    "id": "200008",
+    "minutes": 68.8
+   },
+   {
+    "id": "200009",
+    "minutes": 68.9
+   }
+  ]
+ },
+ {
+  "id": "300019",
+  "name": "Cheshire Medical Center",
+  "state": "NH",
+  "address": "580 Court Street",
+  "city": "Keene",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 210,
+  "lat": 42.949228766755,
+  "lon": -72.289966840414,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "470011",
+    "minutes": 36.4
+   },
+   {
+    "id": "220095",
+    "minutes": 41.5
+   },
+   {
+    "id": "301309",
+    "minutes": 44.4
+   },
+   {
+    "id": "471306",
+    "minutes": 49.5
+   },
+   {
+    "id": "221303",
+    "minutes": 53.8
+   },
+   {
+    "id": "220016",
+    "minutes": 54.6
+   },
+   {
+    "id": "301308",
+    "minutes": 57.9
+   },
+   {
+    "id": "471302",
+    "minutes": 59.5
+   },
+   {
+    "id": "220001",
+    "minutes": 61.3
+   },
+   {
+    "id": "471300",
+    "minutes": 62.3
+   },
+   {
+    "id": "47001F",
+    "minutes": 73.5
+   },
+   {
+    "id": "300001",
+    "minutes": 75.5
+   }
+  ]
+ },
+ {
+  "id": "300020",
+  "name": "Southern NH Medical Center",
+  "state": "NH",
+  "address": "8 Prospect Street",
+  "city": "Nashua",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 220,
+  "lat": 42.756232055359,
+  "lon": -71.460782648024,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "300011",
+    "minutes": 4.4
+   },
+   {
+    "id": "220063",
+    "minutes": 22.6
+   },
+   {
+    "id": "300017",
+    "minutes": 27.4
+   },
+   {
+    "id": "300034",
+    "minutes": 27.9
+   },
+   {
+    "id": "300012",
+    "minutes": 30.8
+   },
+   {
+    "id": "220080",
+    "minutes": 35.2
+   },
+   {
+    "id": "220010",
+    "minutes": 38.5
+   },
+   {
+    "id": "220171",
+    "minutes": 39.1
+   },
+   {
+    "id": "220084",
+    "minutes": 46.1
+   },
+   {
+    "id": "220105",
+    "minutes": 47.8
+   },
+   {
+    "id": "300001",
+    "minutes": 51.2
+   },
+   {
+    "id": "220101",
+    "minutes": 51.8
+   }
+  ]
+ },
+ {
+  "id": "300023",
+  "name": "Exeter Hospital Inc",
+  "state": "NH",
+  "address": "5 Alumni Drive",
+  "city": "Exeter",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 211,
+  "lat": 42.983609947872,
+  "lon": -70.934722510531,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "300029",
+    "minutes": 22.7
+   },
+   {
+    "id": "220029",
+    "minutes": 27.2
+   },
+   {
+    "id": "200020",
+    "minutes": 36.5
+   },
+   {
+    "id": "300018",
+    "minutes": 39.7
+   },
+   {
+    "id": "300012",
+    "minutes": 40.5
+   },
+   {
+    "id": "220080",
+    "minutes": 42.4
+   },
+   {
+    "id": "220010",
+    "minutes": 42.8
+   },
+   {
+    "id": "300034",
+    "minutes": 42.8
+   },
+   {
+    "id": "300017",
+    "minutes": 48.9
+   },
+   {
+    "id": "300014",
+    "minutes": 49.7
+   },
+   {
+    "id": "220033",
+    "minutes": 53.3
+   },
+   {
+    "id": "220035",
+    "minutes": 57.3
+   }
+  ]
+ },
+ {
+  "id": "300029",
+  "name": "Portsmouth Regional Hospital",
+  "state": "NH",
+  "address": "333 Borthwick Ave",
+  "city": "Portsmouth",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 136,
+  "lat": 43.063697885919,
+  "lon": -70.790735765528,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "200020",
+    "minutes": 18.8
+   },
+   {
+    "id": "300023",
+    "minutes": 21.0
+   },
+   {
+    "id": "300018",
+    "minutes": 21.6
+   },
+   {
+    "id": "220029",
+    "minutes": 28.4
+   },
+   {
+    "id": "300014",
+    "minutes": 33.1
+   },
+   {
+    "id": "220080",
+    "minutes": 43.5
+   },
+   {
+    "id": "220010",
+    "minutes": 44.0
+   },
+   {
+    "id": "220033",
+    "minutes": 54.5
+   },
+   {
+    "id": "300012",
+    "minutes": 54.7
+   },
+   {
+    "id": "300034",
+    "minutes": 57.0
+   },
+   {
+    "id": "220035",
+    "minutes": 58.4
+   },
+   {
+    "id": "220070",
+    "minutes": 60.4
+   }
+  ]
+ },
+ {
+  "id": "300034",
+  "name": "Catholic Medical Center",
+  "state": "NH",
+  "address": "100 McGregor Street",
+  "city": "Manchester",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 242,
+  "lat": 42.9909336,
+  "lon": -71.4738779,
+  "geocoder": "nominatim",
+  "neighbors": [
+   {
+    "id": "300012",
+    "minutes": 7.6
+   },
+   {
+    "id": "300017",
+    "minutes": 25.3
+   },
+   {
+    "id": "300001",
+    "minutes": 26.1
+   },
+   {
+    "id": "300011",
+    "minutes": 26.3
+   },
+   {
+    "id": "300020",
+    "minutes": 28.2
+   },
+   {
+    "id": "220080",
+    "minutes": 38.5
+   },
+   {
+    "id": "220010",
+    "minutes": 41.8
+   },
+   {
+    "id": "300023",
+    "minutes": 42.9
+   },
+   {
+    "id": "220063",
+    "minutes": 43.9
+   },
+   {
+    "id": "301306",
+    "minutes": 51.5
+   },
+   {
+    "id": "220105",
+    "minutes": 58.7
+   },
+   {
+    "id": "220171",
+    "minutes": 58.8
+   }
+  ]
+ },
+ {
+  "id": "301300",
+  "name": "Upper Connecticut Valley Hospital",
+  "state": "NH",
+  "address": "181 Corliss Lane",
+  "city": "Colebrook",
+  "edv": "low",
+  "edvReported": false,
+  "op18b": 88,
+  "lat": 44.904088300639,
+  "lon": -71.481968483313,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "301303",
+    "minutes": 61.5
+   },
+   {
+    "id": "471304",
+    "minutes": 84.5
+   }
+  ]
+ },
+ {
+  "id": "301301",
+  "name": "Cottage Hospital",
+  "state": "NH",
+  "address": "90 Swiftwater Rd",
+  "city": "Woodsville",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 120,
+  "lat": 44.13746386158,
+  "lon": -72.025460380514,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "471303",
+    "minutes": 36.1
+   },
+   {
+    "id": "301302",
+    "minutes": 36.2
+   },
+   {
+    "id": "470001",
+    "minutes": 54.4
+   },
+   {
+    "id": "47001F",
+    "minutes": 58.1
+   },
+   {
+    "id": "300003",
+    "minutes": 61.9
+   },
+   {
+    "id": "301305",
+    "minutes": 63.8
+   },
+   {
+    "id": "301303",
+    "minutes": 66.7
+   },
+   {
+    "id": "301311",
+    "minutes": 71.6
+   },
+   {
+    "id": "471302",
+    "minutes": 77.5
+   },
+   {
+    "id": "471301",
+    "minutes": 86.1
+   },
+   {
+    "id": "471304",
+    "minutes": 86.6
+   },
+   {
+    "id": "301308",
+    "minutes": 86.6
+   }
+  ]
+ },
+ {
+  "id": "301302",
+  "name": "Littleton Regional Healthcare",
+  "state": "NH",
+  "address": "600 St Johnsbury Road",
+  "city": "Littleton",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 138,
+  "lat": 44.315154954928,
+  "lon": -71.82897916199,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "471303",
+    "minutes": 25.9
+   },
+   {
+    "id": "301301",
+    "minutes": 35.5
+   },
+   {
+    "id": "301303",
+    "minutes": 39.0
+   },
+   {
+    "id": "301311",
+    "minutes": 60.4
+   },
+   {
+    "id": "470001",
+    "minutes": 72.9
+   },
+   {
+    "id": "471304",
+    "minutes": 78.0
+   },
+   {
+    "id": "471305",
+    "minutes": 78.5
+   },
+   {
+    "id": "301307",
+    "minutes": 83.4
+   },
+   {
+    "id": "301310",
+    "minutes": 84.6
+   },
+   {
+    "id": "301306",
+    "minutes": 87.5
+   },
+   {
+    "id": "47001F",
+    "minutes": 88.7
+   }
+  ]
+ },
+ {
+  "id": "301303",
+  "name": "Weeks Medical Center",
+  "state": "NH",
+  "address": "173 Middle Street",
+  "city": "Lancaster",
+  "edv": "low",
+  "edvReported": false,
+  "op18b": 110,
+  "lat": 44.486773825616,
+  "lon": -71.555173631175,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "301302",
+    "minutes": 39.0
+   },
+   {
+    "id": "471303",
+    "minutes": 51.1
+   },
+   {
+    "id": "301310",
+    "minutes": 56.5
+   },
+   {
+    "id": "301300",
+    "minutes": 61.3
+   },
+   {
+    "id": "301301",
+    "minutes": 66.7
+   },
+   {
+    "id": "301307",
+    "minutes": 82.0
+   },
+   {
+    "id": "301311",
+    "minutes": 87.1
+   }
+  ]
+ },
+ {
+  "id": "301304",
+  "name": "New London Hospital",
+  "state": "NH",
+  "address": "273 County Road",
+  "city": "New London",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 175,
+  "lat": 43.420994203445,
+  "lon": -72.001338623288,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "301305",
+    "minutes": 33.1
+   },
+   {
+    "id": "300003",
+    "minutes": 36.8
+   },
+   {
+    "id": "47001F",
+    "minutes": 37.9
+   },
+   {
+    "id": "301308",
+    "minutes": 39.6
+   },
+   {
+    "id": "301306",
+    "minutes": 44.9
+   },
+   {
+    "id": "300001",
+    "minutes": 47.7
+   },
+   {
+    "id": "471302",
+    "minutes": 54.5
+   },
+   {
+    "id": "300034",
+    "minutes": 62.5
+   },
+   {
+    "id": "471306",
+    "minutes": 63.6
+   },
+   {
+    "id": "300012",
+    "minutes": 65.1
+   },
+   {
+    "id": "301311",
+    "minutes": 72.3
+   },
+   {
+    "id": "300005",
+    "minutes": 73.0
+   }
+  ]
+ },
+ {
+  "id": "301305",
+  "name": "Alice Peck Day Memorial Hospital",
+  "state": "NH",
+  "address": "10 Alice Peck Day Drive",
+  "city": "Lebanon",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 126,
+  "lat": 43.639457218043,
+  "lon": -72.263766122298,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "47001F",
+    "minutes": 9.7
+   },
+   {
+    "id": "300003",
+    "minutes": 10.9
+   },
+   {
+    "id": "471302",
+    "minutes": 28.6
+   },
+   {
+    "id": "301304",
+    "minutes": 33.0
+   },
+   {
+    "id": "301308",
+    "minutes": 37.6
+   },
+   {
+    "id": "471301",
+    "minutes": 48.8
+   },
+   {
+    "id": "471306",
+    "minutes": 50.5
+   },
+   {
+    "id": "301301",
+    "minutes": 63.1
+   },
+   {
+    "id": "470001",
+    "minutes": 68.3
+   },
+   {
+    "id": "300001",
+    "minutes": 71.8
+   },
+   {
+    "id": "301306",
+    "minutes": 73.2
+   },
+   {
+    "id": "300019",
+    "minutes": 78.3
+   }
+  ]
+ },
+ {
+  "id": "301306",
+  "name": "Concord Hospital-Franklin",
+  "state": "NH",
+  "address": "15 Aiken Avenue",
+  "city": "Franklin",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 134,
+  "lat": 43.447504493911,
+  "lon": -71.64225668623,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "300005",
+    "minutes": 28.8
+   },
+   {
+    "id": "300001",
+    "minutes": 34.1
+   },
+   {
+    "id": "301311",
+    "minutes": 36.1
+   },
+   {
+    "id": "301304",
+    "minutes": 44.7
+   },
+   {
+    "id": "300034",
+    "minutes": 50.4
+   },
+   {
+    "id": "300012",
+    "minutes": 53.0
+   },
+   {
+    "id": "301312",
+    "minutes": 66.7
+   },
+   {
+    "id": "300017",
+    "minutes": 68.4
+   },
+   {
+    "id": "301305",
+    "minutes": 73.1
+   },
+   {
+    "id": "300011",
+    "minutes": 75.7
+   },
+   {
+    "id": "300003",
+    "minutes": 76.8
+   },
+   {
+    "id": "300020",
+    "minutes": 77.5
+   }
+  ]
+ },
+ {
+  "id": "301307",
+  "name": "Memorial Hospital",
+  "state": "NH",
+  "address": "3073 White Mountain Highway",
+  "city": "North Conway",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 119,
+  "lat": 44.05930932773,
+  "lon": -71.136565984816,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "201310",
+    "minutes": 43.9
+   },
+   {
+    "id": "301310",
+    "minutes": 63.6
+   },
+   {
+    "id": "201315",
+    "minutes": 70.1
+   },
+   {
+    "id": "301312",
+    "minutes": 72.1
+   },
+   {
+    "id": "301303",
+    "minutes": 81.8
+   },
+   {
+    "id": "301302",
+    "minutes": 83.8
+   }
+  ]
+ },
+ {
+  "id": "301308",
+  "name": "Valley Regional Hospital",
+  "state": "NH",
+  "address": "243 Elm Street",
+  "city": "Claremont",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 163,
+  "lat": 43.390048113338,
+  "lon": -72.340696013331,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "471302",
+    "minutes": 19.4
+   },
+   {
+    "id": "471306",
+    "minutes": 29.6
+   },
+   {
+    "id": "47001F",
+    "minutes": 32.2
+   },
+   {
+    "id": "301305",
+    "minutes": 36.2
+   },
+   {
+    "id": "301304",
+    "minutes": 39.7
+   },
+   {
+    "id": "300003",
+    "minutes": 43.7
+   },
+   {
+    "id": "300019",
+    "minutes": 57.5
+   },
+   {
+    "id": "470011",
+    "minutes": 61.4
+   },
+   {
+    "id": "471300",
+    "minutes": 71.1
+   },
+   {
+    "id": "471301",
+    "minutes": 72.2
+   },
+   {
+    "id": "300001",
+    "minutes": 79.1
+   },
+   {
+    "id": "301306",
+    "minutes": 80.5
+   }
+  ]
+ },
+ {
+  "id": "301309",
+  "name": "Monadnock Community Hospital",
+  "state": "NH",
+  "address": "452 Old Street Road",
+  "city": "Peterborough",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 150,
+  "lat": 42.892813902226,
+  "lon": -71.937335416791,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "300019",
+    "minutes": 44.8
+   },
+   {
+    "id": "220095",
+    "minutes": 46.6
+   },
+   {
+    "id": "220001",
+    "minutes": 55.9
+   },
+   {
+    "id": "300011",
+    "minutes": 57.3
+   },
+   {
+    "id": "300020",
+    "minutes": 58.7
+   },
+   {
+    "id": "221303",
+    "minutes": 60.1
+   },
+   {
+    "id": "300034",
+    "minutes": 60.4
+   },
+   {
+    "id": "300001",
+    "minutes": 60.6
+   },
+   {
+    "id": "300012",
+    "minutes": 65.0
+   },
+   {
+    "id": "470011",
+    "minutes": 72.3
+   },
+   {
+    "id": "220063",
+    "minutes": 74.8
+   },
+   {
+    "id": "300017",
+    "minutes": 76.6
+   }
+  ]
+ },
+ {
+  "id": "301310",
+  "name": "Androscoggin Valley Hospital",
+  "state": "NH",
+  "address": "59 Page Hill Road",
+  "city": "Berlin",
+  "edv": "low",
+  "edvReported": false,
+  "op18b": 111,
+  "lat": 44.487142183336,
+  "lon": -71.156722727206,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "301303",
+    "minutes": 56.5
+   },
+   {
+    "id": "301307",
+    "minutes": 63.9
+   },
+   {
+    "id": "301302",
+    "minutes": 84.7
+   },
+   {
+    "id": "201315",
+    "minutes": 89.2
+   },
+   {
+    "id": "301300",
+    "minutes": 89.9
+   }
+  ]
+ },
+ {
+  "id": "301311",
+  "name": "Speare Memorial Hospital",
+  "state": "NH",
+  "address": "16 Hospital Road",
+  "city": "Plymouth",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 142,
+  "lat": 43.757336726893,
+  "lon": -71.695226591259,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "301306",
+    "minutes": 35.2
+   },
+   {
+    "id": "300005",
+    "minutes": 44.3
+   },
+   {
+    "id": "300001",
+    "minutes": 54.4
+   },
+   {
+    "id": "301302",
+    "minutes": 61.5
+   },
+   {
+    "id": "300034",
+    "minutes": 70.8
+   },
+   {
+    "id": "301304",
+    "minutes": 71.7
+   },
+   {
+    "id": "301301",
+    "minutes": 73.1
+   },
+   {
+    "id": "300012",
+    "minutes": 73.4
+   },
+   {
+    "id": "301305",
+    "minutes": 78.6
+   },
+   {
+    "id": "301312",
+    "minutes": 78.9
+   },
+   {
+    "id": "471303",
+    "minutes": 81.3
+   },
+   {
+    "id": "300003",
+    "minutes": 82.3
+   }
+  ]
+ },
+ {
+  "id": "301312",
+  "name": "Huggins Hospital",
+  "state": "NH",
+  "address": "240 South Main Street",
+  "city": "Wolfeboro",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 192,
+  "lat": 43.581222154145,
+  "lon": -71.201916754398,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "300014",
+    "minutes": 48.5
+   },
+   {
+    "id": "300005",
+    "minutes": 48.6
+   },
+   {
+    "id": "300018",
+    "minutes": 55.3
+   },
+   {
+    "id": "301306",
+    "minutes": 66.7
+   },
+   {
+    "id": "300001",
+    "minutes": 67.4
+   },
+   {
+    "id": "300029",
+    "minutes": 71.1
+   },
+   {
+    "id": "301307",
+    "minutes": 72.1
+   },
+   {
+    "id": "301311",
+    "minutes": 78.8
+   },
+   {
+    "id": "300034",
+    "minutes": 82.9
+   },
+   {
+    "id": "200020",
+    "minutes": 84.1
+   },
+   {
+    "id": "300012",
+    "minutes": 85.5
+   },
+   {
+    "id": "300023",
+    "minutes": 86.8
+   }
+  ]
+ },
+ {
+  "id": "470001",
+  "name": "Central Vermont Medical Center",
+  "state": "VT",
+  "address": "Box 547",
+  "city": "Barre",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 167,
+  "lat": 44.1840703,
+  "lon": -72.4998657,
+  "geocoder": "nominatim",
+  "neighbors": [
+   {
+    "id": "471301",
+    "minutes": 33.5
+   },
+   {
+    "id": "471303",
+    "minutes": 54.0
+   },
+   {
+    "id": "301301",
+    "minutes": 54.3
+   },
+   {
+    "id": "470003",
+    "minutes": 60.5
+   },
+   {
+    "id": "471305",
+    "minutes": 61.6
+   },
+   {
+    "id": "47001F",
+    "minutes": 65.5
+   },
+   {
+    "id": "301305",
+    "minutes": 68.4
+   },
+   {
+    "id": "301302",
+    "minutes": 72.6
+   },
+   {
+    "id": "300003",
+    "minutes": 75.9
+   },
+   {
+    "id": "471302",
+    "minutes": 83.2
+   },
+   {
+    "id": "470024",
+    "minutes": 88.5
+   }
+  ]
+ },
+ {
+  "id": "470003",
+  "name": "Univ. of Vermont -Fletcher Allen Health Care",
+  "state": "VT",
+  "address": "111 Colchester Ave",
+  "city": "Burlington",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 262,
+  "lat": 44.481920869737,
+  "lon": -73.193266904174,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "470024",
+    "minutes": 32.9
+   },
+   {
+    "id": "470001",
+    "minutes": 60.4
+   },
+   {
+    "id": "471307",
+    "minutes": 61.0
+   },
+   {
+    "id": "471305",
+    "minutes": 67.7
+   },
+   {
+    "id": "471301",
+    "minutes": 77.2
+   }
+  ]
+ },
+ {
+  "id": "470005",
+  "name": "Rutland Regional Medical Center",
+  "state": "VT",
+  "address": "160 Allen St",
+  "city": "Rutland",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 192,
+  "lat": 43.59899245202,
+  "lon": -72.956705791647,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "471307",
+    "minutes": 60.1
+   },
+   {
+    "id": "471301",
+    "minutes": 64.3
+   },
+   {
+    "id": "471306",
+    "minutes": 68.8
+   },
+   {
+    "id": "47001F",
+    "minutes": 80.6
+   },
+   {
+    "id": "301308",
+    "minutes": 81.6
+   },
+   {
+    "id": "301305",
+    "minutes": 83.9
+   },
+   {
+    "id": "471302",
+    "minutes": 84.4
+   },
+   {
+    "id": "470012",
+    "minutes": 86.6
+   },
+   {
+    "id": "471300",
+    "minutes": 87.3
+   }
+  ]
+ },
+ {
+  "id": "470011",
+  "name": "Brattleboro Memorial Hospital",
+  "state": "VT",
+  "address": "17 Belmont Ave",
+  "city": "Brattleboro",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 164,
+  "lat": 42.842342978937,
+  "lon": -72.565762657309,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220016",
+    "minutes": 25.4
+   },
+   {
+    "id": "471300",
+    "minutes": 33.7
+   },
+   {
+    "id": "300019",
+    "minutes": 35.8
+   },
+   {
+    "id": "220015",
+    "minutes": 48.2
+   },
+   {
+    "id": "471306",
+    "minutes": 52.1
+   },
+   {
+    "id": "221303",
+    "minutes": 57.0
+   },
+   {
+    "id": "220024",
+    "minutes": 59.7
+   },
+   {
+    "id": "301308",
+    "minutes": 60.5
+   },
+   {
+    "id": "471302",
+    "minutes": 62.0
+   },
+   {
+    "id": "220077",
+    "minutes": 67.9
+   },
+   {
+    "id": "220095",
+    "minutes": 68.2
+   },
+   {
+    "id": "220066",
+    "minutes": 69.5
+   }
+  ]
+ },
+ {
+  "id": "470012",
+  "name": "Southwestern Vermont Medical Center",
+  "state": "VT",
+  "address": "100 Hospital Drive",
+  "city": "Bennington",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 213,
+  "lat": 42.873352569755,
+  "lon": -73.206869339494,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "221304",
+    "minutes": 36.1
+   },
+   {
+    "id": "220046",
+    "minutes": 58.8
+   },
+   {
+    "id": "470011",
+    "minutes": 73.8
+   },
+   {
+    "id": "471300",
+    "minutes": 82.9
+   },
+   {
+    "id": "470005",
+    "minutes": 86.4
+   },
+   {
+    "id": "220016",
+    "minutes": 88.5
+   }
+  ]
+ },
+ {
+  "id": "47001F",
+  "name": "White River Jct VA Medical Center",
+  "state": "VT",
+  "address": "163 Veterans Drive",
+  "city": "White River Junction",
+  "edv": "low",
+  "edvReported": false,
+  "op18b": null,
+  "lat": 43.648029874599,
+  "lon": -72.342670308748,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "301305",
+    "minutes": 10.0
+   },
+   {
+    "id": "300003",
+    "minutes": 17.5
+   },
+   {
+    "id": "471302",
+    "minutes": 23.7
+   },
+   {
+    "id": "301308",
+    "minutes": 32.8
+   },
+   {
+    "id": "301304",
+    "minutes": 38.8
+   },
+   {
+    "id": "471301",
+    "minutes": 44.6
+   },
+   {
+    "id": "471306",
+    "minutes": 45.6
+   },
+   {
+    "id": "301301",
+    "minutes": 57.3
+   },
+   {
+    "id": "470001",
+    "minutes": 64.1
+   },
+   {
+    "id": "300019",
+    "minutes": 73.4
+   },
+   {
+    "id": "471303",
+    "minutes": 75.2
+   },
+   {
+    "id": "470011",
+    "minutes": 77.3
+   }
+  ]
+ },
+ {
+  "id": "470024",
+  "name": "Northwestern Medical Center Inc",
+  "state": "VT",
+  "address": "133 Fairfield Street",
+  "city": "Saint Albans",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 177,
+  "lat": 44.806565934848,
+  "lon": -73.072678611826,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "470003",
+    "minutes": 32.8
+   },
+   {
+    "id": "471305",
+    "minutes": 66.6
+   },
+   {
+    "id": "470001",
+    "minutes": 89.0
+   },
+   {
+    "id": "471307",
+    "minutes": 89.5
+   }
+  ]
+ },
+ {
+  "id": "471300",
+  "name": "Grace Cottage Hospital",
+  "state": "VT",
+  "address": "Po Box 216",
+  "city": "Townshend",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 112,
+  "lat": 43.0494541,
+  "lon": -72.6679864,
+  "geocoder": "nominatim",
+  "neighbors": [
+   {
+    "id": "470011",
+    "minutes": 33.3
+   },
+   {
+    "id": "471306",
+    "minutes": 51.3
+   },
+   {
+    "id": "220016",
+    "minutes": 57.9
+   },
+   {
+    "id": "300019",
+    "minutes": 62.8
+   },
+   {
+    "id": "301308",
+    "minutes": 70.5
+   },
+   {
+    "id": "471302",
+    "minutes": 72.1
+   },
+   {
+    "id": "220015",
+    "minutes": 80.7
+   },
+   {
+    "id": "470012",
+    "minutes": 83.1
+   },
+   {
+    "id": "47001F",
+    "minutes": 86.1
+   },
+   {
+    "id": "470005",
+    "minutes": 87.0
+   },
+   {
+    "id": "221304",
+    "minutes": 87.1
+   },
+   {
+    "id": "221303",
+    "minutes": 89.5
+   }
+  ]
+ },
+ {
+  "id": "471301",
+  "name": "Gifford Medical Center",
+  "state": "VT",
+  "address": "44 South Main Street",
+  "city": "Randolph",
+  "edv": "low",
+  "edvReported": false,
+  "op18b": null,
+  "lat": 43.915407242738,
+  "lon": -72.665290093874,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "470001",
+    "minutes": 33.3
+   },
+   {
+    "id": "47001F",
+    "minutes": 45.0
+   },
+   {
+    "id": "301305",
+    "minutes": 47.8
+   },
+   {
+    "id": "300003",
+    "minutes": 55.3
+   },
+   {
+    "id": "471302",
+    "minutes": 62.6
+   },
+   {
+    "id": "470005",
+    "minutes": 64.2
+   },
+   {
+    "id": "301308",
+    "minutes": 71.7
+   },
+   {
+    "id": "301304",
+    "minutes": 76.5
+   },
+   {
+    "id": "471307",
+    "minutes": 76.9
+   },
+   {
+    "id": "470003",
+    "minutes": 78.0
+   },
+   {
+    "id": "471305",
+    "minutes": 79.1
+   },
+   {
+    "id": "471303",
+    "minutes": 83.3
+   }
+  ]
+ },
+ {
+  "id": "471302",
+  "name": "Mt Ascutney Hospital",
+  "state": "VT",
+  "address": "289 County Road",
+  "city": "Windsor",
+  "edv": "low",
+  "edvReported": false,
+  "op18b": 133,
+  "lat": 43.488407541878,
+  "lon": -72.401689207303,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "301308",
+    "minutes": 19.4
+   },
+   {
+    "id": "47001F",
+    "minutes": 19.7
+   },
+   {
+    "id": "301305",
+    "minutes": 23.7
+   },
+   {
+    "id": "300003",
+    "minutes": 31.2
+   },
+   {
+    "id": "471306",
+    "minutes": 33.8
+   },
+   {
+    "id": "301304",
+    "minutes": 54.7
+   },
+   {
+    "id": "471301",
+    "minutes": 59.7
+   },
+   {
+    "id": "300019",
+    "minutes": 61.6
+   },
+   {
+    "id": "470011",
+    "minutes": 65.5
+   },
+   {
+    "id": "301301",
+    "minutes": 73.1
+   },
+   {
+    "id": "471300",
+    "minutes": 75.2
+   },
+   {
+    "id": "470001",
+    "minutes": 79.2
+   }
+  ]
+ },
+ {
+  "id": "471303",
+  "name": "Northeastern Vermont Regional Hospital",
+  "state": "VT",
+  "address": "1315 Hospital Drive",
+  "city": "Saint Johnsbury",
+  "edv": "low",
+  "edvReported": false,
+  "op18b": null,
+  "lat": 44.445336691614,
+  "lon": -72.009428698173,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "301302",
+    "minutes": 25.4
+   },
+   {
+    "id": "301301",
+    "minutes": 36.7
+   },
+   {
+    "id": "301303",
+    "minutes": 51.1
+   },
+   {
+    "id": "470001",
+    "minutes": 53.8
+   },
+   {
+    "id": "471304",
+    "minutes": 54.1
+   },
+   {
+    "id": "471305",
+    "minutes": 59.4
+   },
+   {
+    "id": "47001F",
+    "minutes": 75.8
+   },
+   {
+    "id": "300003",
+    "minutes": 79.6
+   },
+   {
+    "id": "301311",
+    "minutes": 80.9
+   },
+   {
+    "id": "301305",
+    "minutes": 81.5
+   },
+   {
+    "id": "471301",
+    "minutes": 83.6
+   }
+  ]
+ },
+ {
+  "id": "471304",
+  "name": "North Country Hospital and Health Center",
+  "state": "VT",
+  "address": "189 Prouty Drive",
+  "city": "Newport",
+  "edv": "low",
+  "edvReported": false,
+  "op18b": null,
+  "lat": 44.954666822519,
+  "lon": -72.200380343219,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "471303",
+    "minutes": 53.9
+   },
+   {
+    "id": "471305",
+    "minutes": 69.6
+   },
+   {
+    "id": "301302",
+    "minutes": 77.4
+   },
+   {
+    "id": "301300",
+    "minutes": 84.3
+   },
+   {
+    "id": "301301",
+    "minutes": 86.3
+   }
+  ]
+ },
+ {
+  "id": "471305",
+  "name": "Copley Hospital",
+  "state": "VT",
+  "address": "528 Washington Highway",
+  "city": "Morrisville",
+  "edv": "low",
+  "edvReported": false,
+  "op18b": 140,
+  "lat": 44.554107592219,
+  "lon": -72.591230672736,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "471303",
+    "minutes": 59.2
+   },
+   {
+    "id": "470001",
+    "minutes": 62.4
+   },
+   {
+    "id": "470024",
+    "minutes": 66.3
+   },
+   {
+    "id": "470003",
+    "minutes": 67.4
+   },
+   {
+    "id": "471304",
+    "minutes": 69.2
+   },
+   {
+    "id": "301302",
+    "minutes": 77.8
+   },
+   {
+    "id": "471301",
+    "minutes": 79.2
+   },
+   {
+    "id": "301301",
+    "minutes": 86.8
+   }
+  ]
+ },
+ {
+  "id": "471306",
+  "name": "Springfield Hospital",
+  "state": "VT",
+  "address": "Po Box 2003",
+  "city": "Springfield",
+  "edv": "low",
+  "edvReported": false,
+  "op18b": null,
+  "lat": 43.2978462,
+  "lon": -72.4952582,
+  "geocoder": "nominatim",
+  "neighbors": [
+   {
+    "id": "301308",
+    "minutes": 30.9
+   },
+   {
+    "id": "471302",
+    "minutes": 32.8
+   },
+   {
+    "id": "47001F",
+    "minutes": 46.8
+   },
+   {
+    "id": "300019",
+    "minutes": 48.8
+   },
+   {
+    "id": "301305",
+    "minutes": 50.8
+   },
+   {
+    "id": "471300",
+    "minutes": 52.1
+   },
+   {
+    "id": "470011",
+    "minutes": 52.6
+   },
+   {
+    "id": "300003",
+    "minutes": 58.3
+   },
+   {
+    "id": "301304",
+    "minutes": 64.5
+   },
+   {
+    "id": "470005",
+    "minutes": 69.6
+   },
+   {
+    "id": "220016",
+    "minutes": 73.4
+   },
+   {
+    "id": "471301",
+    "minutes": 86.8
+   }
+  ]
+ },
+ {
+  "id": "471307",
+  "name": "Porter Hospital Inc",
+  "state": "VT",
+  "address": "115 Porter Drive",
+  "city": "Middlebury",
+  "edv": "low",
+  "edvReported": false,
+  "op18b": 165,
+  "lat": 43.99931592265,
+  "lon": -73.169140689279,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "470005",
+    "minutes": 60.0
+   },
+   {
+    "id": "470003",
+    "minutes": 61.4
+   },
+   {
+    "id": "471301",
+    "minutes": 76.7
+   },
+   {
+    "id": "470024",
+    "minutes": 89.9
+   }
+  ]
+ },
+ {
+  "id": "200001",
+  "name": "St Joseph Hospital",
+  "state": "ME",
+  "address": "360 Broadway",
+  "city": "Bangor",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 176,
+  "lat": 44.814649349413,
+  "lon": -68.771409926738,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "200033",
+    "minutes": 5.0
+   },
+   {
+    "id": "201313",
+    "minutes": 42.4
+   },
+   {
+    "id": "200050",
+    "minutes": 46.7
+   },
+   {
+    "id": "201303",
+    "minutes": 53.2
+   },
+   {
+    "id": "201300",
+    "minutes": 57.4
+   },
+   {
+    "id": "201309",
+    "minutes": 58.1
+   },
+   {
+    "id": "201312",
+    "minutes": 64.9
+   },
+   {
+    "id": "201314",
+    "minutes": 70.0
+   },
+   {
+    "id": "201307",
+    "minutes": 83.0
+   },
+   {
+    "id": "200039",
+    "minutes": 83.4
+   },
+   {
+    "id": "201304",
+    "minutes": 84.5
+   }
+  ]
+ },
+ {
+  "id": "200008",
+  "name": "Northern Light Mercy Hospital",
+  "state": "ME",
+  "address": "144 State Street",
+  "city": "Portland",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 206,
+  "lat": 43.651987905644,
+  "lon": -70.26515326702,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "200009",
+    "minutes": 2.7
+   },
+   {
+    "id": "200021",
+    "minutes": 43.6
+   },
+   {
+    "id": "200024",
+    "minutes": 47.3
+   },
+   {
+    "id": "200034",
+    "minutes": 49.0
+   },
+   {
+    "id": "200020",
+    "minutes": 54.4
+   },
+   {
+    "id": "201310",
+    "minutes": 58.0
+   },
+   {
+    "id": "300029",
+    "minutes": 63.9
+   },
+   {
+    "id": "300018",
+    "minutes": 69.0
+   },
+   {
+    "id": "201315",
+    "minutes": 69.7
+   },
+   {
+    "id": "200039",
+    "minutes": 69.7
+   },
+   {
+    "id": "20003F",
+    "minutes": 71.1
+   },
+   {
+    "id": "300014",
+    "minutes": 74.3
+   }
+  ]
+ },
+ {
+  "id": "200009",
+  "name": "Mainehealth Maine Medical Center",
+  "state": "ME",
+  "address": "22 Bramhall St",
+  "city": "Portland",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 212,
+  "lat": 43.652660792751,
+  "lon": -70.274635949306,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "200008",
+    "minutes": 3.1
+   },
+   {
+    "id": "200021",
+    "minutes": 45.7
+   },
+   {
+    "id": "200024",
+    "minutes": 48.8
+   },
+   {
+    "id": "200034",
+    "minutes": 50.5
+   },
+   {
+    "id": "200020",
+    "minutes": 55.4
+   },
+   {
+    "id": "201310",
+    "minutes": 59.5
+   },
+   {
+    "id": "300029",
+    "minutes": 64.9
+   },
+   {
+    "id": "300018",
+    "minutes": 69.9
+   },
+   {
+    "id": "201315",
+    "minutes": 71.2
+   },
+   {
+    "id": "200039",
+    "minutes": 71.8
+   },
+   {
+    "id": "20003F",
+    "minutes": 73.3
+   },
+   {
+    "id": "300014",
+    "minutes": 75.3
+   }
+  ]
+ },
+ {
+  "id": "200018",
+  "name": "Northern Light A R Gould Hospital",
+  "state": "ME",
+  "address": "Po Box 151",
+  "city": "Presque Isle",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 200,
+  "lat": 46.6743549,
+  "lon": -67.9987016,
+  "geocoder": "nominatim",
+  "neighbors": [
+   {
+    "id": "200031",
+    "minutes": 25.1
+   },
+   {
+    "id": "201308",
+    "minutes": 68.6
+   }
+  ]
+ },
+ {
+  "id": "200020",
+  "name": "York Hospital",
+  "state": "ME",
+  "address": "15 Hospital Drive",
+  "city": "York",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 158,
+  "lat": 43.142422874634,
+  "lon": -70.650946274178,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "300029",
+    "minutes": 19.9
+   },
+   {
+    "id": "300018",
+    "minutes": 31.0
+   },
+   {
+    "id": "300023",
+    "minutes": 34.3
+   },
+   {
+    "id": "220029",
+    "minutes": 41.6
+   },
+   {
+    "id": "300014",
+    "minutes": 44.9
+   },
+   {
+    "id": "200008",
+    "minutes": 53.3
+   },
+   {
+    "id": "200009",
+    "minutes": 53.4
+   },
+   {
+    "id": "220080",
+    "minutes": 56.7
+   },
+   {
+    "id": "220010",
+    "minutes": 57.2
+   },
+   {
+    "id": "220033",
+    "minutes": 67.7
+   },
+   {
+    "id": "300012",
+    "minutes": 67.9
+   },
+   {
+    "id": "300034",
+    "minutes": 70.3
+   }
+  ]
+ },
+ {
+  "id": "200021",
+  "name": "Mainehealth Mid Coast Hospital",
+  "state": "ME",
+  "address": "123 Medical Center Drive",
+  "city": "Brunswick",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 190,
+  "lat": 43.90633468993,
+  "lon": -69.891472205641,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "200024",
+    "minutes": 38.3
+   },
+   {
+    "id": "200034",
+    "minutes": 39.3
+   },
+   {
+    "id": "201302",
+    "minutes": 41.4
+   },
+   {
+    "id": "200008",
+    "minutes": 44.3
+   },
+   {
+    "id": "200009",
+    "minutes": 45.3
+   },
+   {
+    "id": "200039",
+    "minutes": 50.9
+   },
+   {
+    "id": "20003F",
+    "minutes": 52.3
+   },
+   {
+    "id": "201315",
+    "minutes": 75.1
+   },
+   {
+    "id": "200063",
+    "minutes": 85.1
+   }
+  ]
+ },
+ {
+  "id": "200024",
+  "name": "Central Maine Medical Center",
+  "state": "ME",
+  "address": "300 Main Street",
+  "city": "Lewiston",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 237,
+  "lat": 44.102837332263,
+  "lon": -70.212964912931,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "200034",
+    "minutes": 2.4
+   },
+   {
+    "id": "201315",
+    "minutes": 37.9
+   },
+   {
+    "id": "200021",
+    "minutes": 38.2
+   },
+   {
+    "id": "200039",
+    "minutes": 40.2
+   },
+   {
+    "id": "20003F",
+    "minutes": 45.3
+   },
+   {
+    "id": "200008",
+    "minutes": 47.6
+   },
+   {
+    "id": "200009",
+    "minutes": 47.9
+   },
+   {
+    "id": "201316",
+    "minutes": 54.3
+   },
+   {
+    "id": "201310",
+    "minutes": 59.9
+   },
+   {
+    "id": "201306",
+    "minutes": 61.3
+   },
+   {
+    "id": "201302",
+    "minutes": 72.1
+   },
+   {
+    "id": "201314",
+    "minutes": 80.5
+   }
+  ]
+ },
+ {
+  "id": "200031",
+  "name": "Cary Medical Center",
+  "state": "ME",
+  "address": "163 Van Buren Rd, Suite 1",
+  "city": "Caribou",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 146,
+  "lat": 46.871162269105,
+  "lon": -67.999531048601,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "200018",
+    "minutes": 25.3
+   },
+   {
+    "id": "201317",
+    "minutes": 66.5
+   },
+   {
+    "id": "201308",
+    "minutes": 88.5
+   }
+  ]
+ },
+ {
+  "id": "200033",
+  "name": "Northern Light Eastern Maine Medical Center",
+  "state": "ME",
+  "address": "489 State Street",
+  "city": "Bangor",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 217,
+  "lat": 44.809980863383,
+  "lon": -68.749452587598,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "200001",
+    "minutes": 4.6
+   },
+   {
+    "id": "201313",
+    "minutes": 46.8
+   },
+   {
+    "id": "200050",
+    "minutes": 47.2
+   },
+   {
+    "id": "201303",
+    "minutes": 53.7
+   },
+   {
+    "id": "201300",
+    "minutes": 58.0
+   },
+   {
+    "id": "201309",
+    "minutes": 62.5
+   },
+   {
+    "id": "201312",
+    "minutes": 65.5
+   },
+   {
+    "id": "201314",
+    "minutes": 74.4
+   },
+   {
+    "id": "201307",
+    "minutes": 83.5
+   },
+   {
+    "id": "201304",
+    "minutes": 85.1
+   },
+   {
+    "id": "200039",
+    "minutes": 87.8
+   }
+  ]
+ },
+ {
+  "id": "200034",
+  "name": "St Mary's Regional Medical Center",
+  "state": "ME",
+  "address": "93 Campus Avenue -Po Box 291",
+  "city": "Lewiston",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 135,
+  "lat": 44.102042393853,
+  "lon": -70.199609444744,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "200024",
+    "minutes": 2.2
+   },
+   {
+    "id": "200021",
+    "minutes": 38.9
+   },
+   {
+    "id": "201315",
+    "minutes": 39.8
+   },
+   {
+    "id": "200039",
+    "minutes": 42.4
+   },
+   {
+    "id": "20003F",
+    "minutes": 46.0
+   },
+   {
+    "id": "200008",
+    "minutes": 48.3
+   },
+   {
+    "id": "200009",
+    "minutes": 48.6
+   },
+   {
+    "id": "201316",
+    "minutes": 55.7
+   },
+   {
+    "id": "201310",
+    "minutes": 61.8
+   },
+   {
+    "id": "201306",
+    "minutes": 62.7
+   },
+   {
+    "id": "201302",
+    "minutes": 72.8
+   },
+   {
+    "id": "201314",
+    "minutes": 82.7
+   }
+  ]
+ },
+ {
+  "id": "200039",
+  "name": "Maine General Medical Center",
+  "state": "ME",
+  "address": "35 Medical Center Parkway",
+  "city": "Augusta",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 186,
+  "lat": 44.3637461,
+  "lon": -69.7803281,
+  "geocoder": "nominatim",
+  "neighbors": [
+   {
+    "id": "20003F",
+    "minutes": 19.6
+   },
+   {
+    "id": "200024",
+    "minutes": 39.5
+   },
+   {
+    "id": "200034",
+    "minutes": 41.7
+   },
+   {
+    "id": "201314",
+    "minutes": 46.9
+   },
+   {
+    "id": "201313",
+    "minutes": 47.2
+   },
+   {
+    "id": "200021",
+    "minutes": 52.0
+   },
+   {
+    "id": "201316",
+    "minutes": 53.8
+   },
+   {
+    "id": "201302",
+    "minutes": 57.5
+   },
+   {
+    "id": "201312",
+    "minutes": 63.0
+   },
+   {
+    "id": "200008",
+    "minutes": 70.6
+   },
+   {
+    "id": "200009",
+    "minutes": 71.6
+   },
+   {
+    "id": "200063",
+    "minutes": 72.9
+   }
+  ]
+ },
+ {
+  "id": "20003F",
+  "name": "Togus VA Medical Center",
+  "state": "ME",
+  "address": "1 VA Center",
+  "city": "Augusta",
+  "edv": "low",
+  "edvReported": false,
+  "op18b": null,
+  "lat": 44.273742160668,
+  "lon": -69.70183050907,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "200039",
+    "minutes": 19.6
+   },
+   {
+    "id": "200024",
+    "minutes": 45.3
+   },
+   {
+    "id": "200034",
+    "minutes": 45.7
+   },
+   {
+    "id": "201302",
+    "minutes": 50.5
+   },
+   {
+    "id": "200021",
+    "minutes": 53.0
+   },
+   {
+    "id": "200063",
+    "minutes": 58.9
+   },
+   {
+    "id": "201314",
+    "minutes": 60.7
+   },
+   {
+    "id": "201313",
+    "minutes": 61.0
+   },
+   {
+    "id": "201312",
+    "minutes": 65.4
+   },
+   {
+    "id": "201316",
+    "minutes": 69.2
+   },
+   {
+    "id": "200008",
+    "minutes": 71.5
+   },
+   {
+    "id": "200009",
+    "minutes": 72.5
+   }
+  ]
+ },
+ {
+  "id": "200050",
+  "name": "Northern Light Maine Coast Hospital",
+  "state": "ME",
+  "address": "50 Union Street",
+  "city": "Ellsworth",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 208,
+  "lat": 44.547149145356,
+  "lon": -68.415358729117,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "201300",
+    "minutes": 27.7
+   },
+   {
+    "id": "201304",
+    "minutes": 40.5
+   },
+   {
+    "id": "200001",
+    "minutes": 46.6
+   },
+   {
+    "id": "200033",
+    "minutes": 46.8
+   },
+   {
+    "id": "201312",
+    "minutes": 63.6
+   },
+   {
+    "id": "201313",
+    "minutes": 82.0
+   }
+  ]
+ },
+ {
+  "id": "200063",
+  "name": "Mainehealth Pen Bay Hospital",
+  "state": "ME",
+  "address": "6 Glen Cove Drive",
+  "city": "Rockport",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 156,
+  "lat": 44.14456887273,
+  "lon": -69.083537567748,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "201312",
+    "minutes": 37.9
+   },
+   {
+    "id": "201302",
+    "minutes": 48.5
+   },
+   {
+    "id": "20003F",
+    "minutes": 58.8
+   },
+   {
+    "id": "200039",
+    "minutes": 72.8
+   },
+   {
+    "id": "200021",
+    "minutes": 85.4
+   }
+  ]
+ },
+ {
+  "id": "201300",
+  "name": "Northern Light Blue Hill Memorial Hospital",
+  "state": "ME",
+  "address": "57 Water Street",
+  "city": "Blue Hill",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 110,
+  "lat": 44.411686629803,
+  "lon": -68.586515451408,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "200050",
+    "minutes": 27.8
+   },
+   {
+    "id": "200001",
+    "minutes": 57.6
+   },
+   {
+    "id": "200033",
+    "minutes": 57.6
+   },
+   {
+    "id": "201312",
+    "minutes": 59.0
+   },
+   {
+    "id": "201304",
+    "minutes": 65.7
+   }
+  ]
+ },
+ {
+  "id": "201301",
+  "name": "Northern Light C A Dean Hospital",
+  "state": "ME",
+  "address": "364 Pritham Ave",
+  "city": "Greenville",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 86,
+  "lat": 45.459977315975,
+  "lon": -69.611652328117,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "201309",
+    "minutes": 51.5
+   },
+   {
+    "id": "201313",
+    "minutes": 89.7
+   }
+  ]
+ },
+ {
+  "id": "201302",
+  "name": "Lincolnhealth",
+  "state": "ME",
+  "address": "35 Miles Street",
+  "city": "Damariscotta",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 132,
+  "lat": 44.026601661152,
+  "lon": -69.530410025421,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "200021",
+    "minutes": 41.7
+   },
+   {
+    "id": "200063",
+    "minutes": 48.5
+   },
+   {
+    "id": "20003F",
+    "minutes": 50.2
+   },
+   {
+    "id": "200039",
+    "minutes": 57.3
+   },
+   {
+    "id": "200024",
+    "minutes": 71.6
+   },
+   {
+    "id": "200034",
+    "minutes": 72.6
+   },
+   {
+    "id": "201312",
+    "minutes": 73.2
+   },
+   {
+    "id": "200008",
+    "minutes": 77.7
+   },
+   {
+    "id": "200009",
+    "minutes": 78.7
+   }
+  ]
+ },
+ {
+  "id": "201303",
+  "name": "Penobscot Valley Hospital",
+  "state": "ME",
+  "address": "7 Transalpine Road, Po Box 368",
+  "city": "Lincoln",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 130,
+  "lat": 45.348170488909,
+  "lon": -68.515833899279,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "201307",
+    "minutes": 48.1
+   },
+   {
+    "id": "200001",
+    "minutes": 54.0
+   },
+   {
+    "id": "200033",
+    "minutes": 54.7
+   },
+   {
+    "id": "201309",
+    "minutes": 74.0
+   },
+   {
+    "id": "201308",
+    "minutes": 85.3
+   }
+  ]
+ },
+ {
+  "id": "201304",
+  "name": "Mount Desert Island Hospital",
+  "state": "ME",
+  "address": "10 Wayman Lane",
+  "city": "Bar Harbor",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 131,
+  "lat": 44.384469478809,
+  "lon": -68.202366389357,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "200050",
+    "minutes": 41.4
+   },
+   {
+    "id": "201300",
+    "minutes": 66.0
+   },
+   {
+    "id": "200001",
+    "minutes": 85.4
+   },
+   {
+    "id": "200033",
+    "minutes": 85.6
+   }
+  ]
+ },
+ {
+  "id": "201305",
+  "name": "Calais Community Hospital",
+  "state": "ME",
+  "address": "24 Hospital Lane",
+  "city": "Calais",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 154,
+  "lat": 45.1779654011,
+  "lon": -67.267036989981,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "201311",
+    "minutes": 76.9
+   }
+  ]
+ },
+ {
+  "id": "201306",
+  "name": "Rumford Hospital",
+  "state": "ME",
+  "address": "420 Franklin Street",
+  "city": "Rumford",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 109,
+  "lat": 44.551523037264,
+  "lon": -70.556818458691,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "201316",
+    "minutes": 45.1
+   },
+   {
+    "id": "201315",
+    "minutes": 53.2
+   },
+   {
+    "id": "200024",
+    "minutes": 61.5
+   },
+   {
+    "id": "200034",
+    "minutes": 63.2
+   },
+   {
+    "id": "201314",
+    "minutes": 79.6
+   },
+   {
+    "id": "201310",
+    "minutes": 82.1
+   },
+   {
+    "id": "200039",
+    "minutes": 83.2
+   }
+  ]
+ },
+ {
+  "id": "201307",
+  "name": "Millinocket Regional Hospital",
+  "state": "ME",
+  "address": "200 Somerset Street",
+  "city": "Millinocket",
+  "edv": "low",
+  "edvReported": false,
+  "op18b": null,
+  "lat": 45.652687373281,
+  "lon": -68.715129600989,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "201303",
+    "minutes": 48.7
+   },
+   {
+    "id": "201309",
+    "minutes": 77.5
+   },
+   {
+    "id": "201308",
+    "minutes": 81.6
+   },
+   {
+    "id": "200001",
+    "minutes": 83.2
+   },
+   {
+    "id": "200033",
+    "minutes": 83.9
+   }
+  ]
+ },
+ {
+  "id": "201308",
+  "name": "Houlton Regional Hospital",
+  "state": "ME",
+  "address": "20 Hartford Street",
+  "city": "Houlton",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 167,
+  "lat": 46.132322096092,
+  "lon": -67.842938659066,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "200018",
+    "minutes": 68.7
+   },
+   {
+    "id": "201307",
+    "minutes": 81.3
+   },
+   {
+    "id": "201303",
+    "minutes": 86.3
+   },
+   {
+    "id": "200031",
+    "minutes": 88.4
+   }
+  ]
+ },
+ {
+  "id": "201309",
+  "name": "Northern Light Mayo Hospital",
+  "state": "ME",
+  "address": "897 West Main Street",
+  "city": "Dover Foxcroft",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 153,
+  "lat": 45.186637290858,
+  "lon": -69.2378673252,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "201301",
+    "minutes": 51.5
+   },
+   {
+    "id": "201313",
+    "minutes": 54.3
+   },
+   {
+    "id": "200001",
+    "minutes": 58.2
+   },
+   {
+    "id": "200033",
+    "minutes": 63.0
+   },
+   {
+    "id": "201303",
+    "minutes": 74.0
+   },
+   {
+    "id": "201307",
+    "minutes": 77.7
+   },
+   {
+    "id": "201314",
+    "minutes": 77.7
+   }
+  ]
+ },
+ {
+  "id": "201310",
+  "name": "Bridgton Hospital",
+  "state": "ME",
+  "address": "10 Hospital Drive",
+  "city": "Bridgton",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 113,
+  "lat": 44.046740138231,
+  "lon": -70.713833825739,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "201315",
+    "minutes": 29.4
+   },
+   {
+    "id": "301307",
+    "minutes": 43.7
+   },
+   {
+    "id": "200008",
+    "minutes": 57.3
+   },
+   {
+    "id": "200009",
+    "minutes": 57.6
+   },
+   {
+    "id": "200024",
+    "minutes": 59.7
+   },
+   {
+    "id": "200034",
+    "minutes": 61.4
+   },
+   {
+    "id": "201306",
+    "minutes": 82.0
+   }
+  ]
+ },
+ {
+  "id": "201311",
+  "name": "Down East Community Hospital",
+  "state": "ME",
+  "address": "11 Hospital Drive",
+  "city": "Machias",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 193,
+  "lat": 44.7143892,
+  "lon": -67.4756518,
+  "geocoder": "nominatim",
+  "neighbors": [
+   {
+    "id": "201305",
+    "minutes": 76.9
+   }
+  ]
+ },
+ {
+  "id": "201312",
+  "name": "Mainehealth Waldo Hospital",
+  "state": "ME",
+  "address": "118 Northport Ave",
+  "city": "Belfast",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 145,
+  "lat": 44.4126661,
+  "lon": -68.9938242,
+  "geocoder": "nominatim",
+  "neighbors": [
+   {
+    "id": "200063",
+    "minutes": 38.2
+   },
+   {
+    "id": "201300",
+    "minutes": 58.4
+   },
+   {
+    "id": "200039",
+    "minutes": 62.9
+   },
+   {
+    "id": "200050",
+    "minutes": 63.0
+   },
+   {
+    "id": "200001",
+    "minutes": 64.6
+   },
+   {
+    "id": "200033",
+    "minutes": 64.7
+   },
+   {
+    "id": "20003F",
+    "minutes": 65.5
+   },
+   {
+    "id": "201313",
+    "minutes": 69.2
+   },
+   {
+    "id": "201302",
+    "minutes": 73.3
+   }
+  ]
+ },
+ {
+  "id": "201313",
+  "name": "Northern Light Sebasticook Valley Hospital",
+  "state": "ME",
+  "address": "447 North Main Street",
+  "city": "Pittsfield",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 183,
+  "lat": 44.790709856802,
+  "lon": -69.371652230044,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "201314",
+    "minutes": 33.0
+   },
+   {
+    "id": "200001",
+    "minutes": 41.3
+   },
+   {
+    "id": "200033",
+    "minutes": 45.3
+   },
+   {
+    "id": "200039",
+    "minutes": 46.8
+   },
+   {
+    "id": "201309",
+    "minutes": 54.4
+   },
+   {
+    "id": "20003F",
+    "minutes": 61.5
+   },
+   {
+    "id": "201312",
+    "minutes": 69.2
+   },
+   {
+    "id": "201316",
+    "minutes": 69.8
+   },
+   {
+    "id": "200050",
+    "minutes": 79.8
+   },
+   {
+    "id": "200024",
+    "minutes": 79.9
+   },
+   {
+    "id": "200034",
+    "minutes": 82.2
+   },
+   {
+    "id": "201301",
+    "minutes": 89.9
+   }
+  ]
+ },
+ {
+  "id": "201314",
+  "name": "Redington Fairview General Hospital",
+  "state": "ME",
+  "address": "46 Fairview Ave Po Box 468",
+  "city": "Skowhegan",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 134,
+  "lat": 44.759927722155,
+  "lon": -69.715130420603,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "201313",
+    "minutes": 33.0
+   },
+   {
+    "id": "201316",
+    "minutes": 37.7
+   },
+   {
+    "id": "200039",
+    "minutes": 46.3
+   },
+   {
+    "id": "20003F",
+    "minutes": 61.0
+   },
+   {
+    "id": "200001",
+    "minutes": 69.7
+   },
+   {
+    "id": "200033",
+    "minutes": 73.7
+   },
+   {
+    "id": "201309",
+    "minutes": 77.6
+   },
+   {
+    "id": "200024",
+    "minutes": 79.4
+   },
+   {
+    "id": "201306",
+    "minutes": 80.0
+   },
+   {
+    "id": "200034",
+    "minutes": 81.6
+   }
+  ]
+ },
+ {
+  "id": "201315",
+  "name": "Mainehealth Stephens Hospital",
+  "state": "ME",
+  "address": "181 Main Street",
+  "city": "Norway",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 129,
+  "lat": 44.209567249995,
+  "lon": -70.532878516942,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "201310",
+    "minutes": 29.4
+   },
+   {
+    "id": "200024",
+    "minutes": 37.9
+   },
+   {
+    "id": "200034",
+    "minutes": 39.6
+   },
+   {
+    "id": "201306",
+    "minutes": 53.2
+   },
+   {
+    "id": "200008",
+    "minutes": 68.6
+   },
+   {
+    "id": "200009",
+    "minutes": 68.9
+   },
+   {
+    "id": "201316",
+    "minutes": 69.6
+   },
+   {
+    "id": "301307",
+    "minutes": 69.8
+   },
+   {
+    "id": "200021",
+    "minutes": 74.7
+   },
+   {
+    "id": "200039",
+    "minutes": 78.1
+   },
+   {
+    "id": "20003F",
+    "minutes": 81.8
+   },
+   {
+    "id": "301310",
+    "minutes": 89.0
+   }
+  ]
+ },
+ {
+  "id": "201316",
+  "name": "Mainehealth Franklin Hospital",
+  "state": "ME",
+  "address": "111 Franklin Health Commons",
+  "city": "Farmington",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 174,
+  "lat": 44.62629232933,
+  "lon": -70.161669742369,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "201314",
+    "minutes": 37.6
+   },
+   {
+    "id": "201306",
+    "minutes": 45.3
+   },
+   {
+    "id": "200039",
+    "minutes": 53.8
+   },
+   {
+    "id": "200024",
+    "minutes": 55.0
+   },
+   {
+    "id": "200034",
+    "minutes": 56.6
+   },
+   {
+    "id": "20003F",
+    "minutes": 69.0
+   },
+   {
+    "id": "201313",
+    "minutes": 69.8
+   },
+   {
+    "id": "201315",
+    "minutes": 70.0
+   }
+  ]
+ },
+ {
+  "id": "201317",
+  "name": "Northern Maine Medical Center",
+  "state": "ME",
+  "address": "194 E Main Street",
+  "city": "Fort Kent",
+  "edv": "low",
+  "edvReported": false,
+  "op18b": 137,
+  "lat": 47.265148923668,
+  "lon": -68.591225335846,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "200031",
+    "minutes": 66.8
+   },
+   {
+    "id": "200018",
+    "minutes": 89.8
+   }
+  ]
+ },
+ {
+  "id": "220001",
+  "name": "UMass Memorial Healthalliance Hospitals",
+  "state": "MA",
+  "address": "60 Hospital Road",
+  "city": "Leominster",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 250,
+  "lat": 42.541518896373,
+  "lon": -71.762912292914,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220095",
+    "minutes": 23.8
+   },
+   {
+    "id": "220176",
+    "minutes": 30.1
+   },
+   {
+    "id": "220163",
+    "minutes": 33.8
+   },
+   {
+    "id": "220049",
+    "minutes": 35.2
+   },
+   {
+    "id": "220084",
+    "minutes": 35.2
+   },
+   {
+    "id": "221303",
+    "minutes": 38.2
+   },
+   {
+    "id": "220063",
+    "minutes": 42.7
+   },
+   {
+    "id": "220175",
+    "minutes": 51.3
+   },
+   {
+    "id": "220090",
+    "minutes": 52.1
+   },
+   {
+    "id": "220010",
+    "minutes": 52.9
+   },
+   {
+    "id": "220171",
+    "minutes": 53.2
+   },
+   {
+    "id": "300011",
+    "minutes": 54.1
+   }
+  ]
+ },
+ {
+  "id": "220002",
+  "name": "Mount Auburn Hospital",
+  "state": "MA",
+  "address": "330 Mount Auburn Street",
+  "city": "Cambridge",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 205,
+  "lat": 42.374803457052,
+  "lon": -71.133140462612,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220011",
+    "minutes": 6.5
+   },
+   {
+    "id": "220036",
+    "minutes": 9.0
+   },
+   {
+    "id": "220086",
+    "minutes": 10.6
+   },
+   {
+    "id": "223302",
+    "minutes": 11.4
+   },
+   {
+    "id": "220075",
+    "minutes": 11.4
+   },
+   {
+    "id": "220071",
+    "minutes": 11.9
+   },
+   {
+    "id": "220116",
+    "minutes": 12.4
+   },
+   {
+    "id": "220031",
+    "minutes": 12.6
+   },
+   {
+    "id": "220110",
+    "minutes": 12.8
+   },
+   {
+    "id": "22010F",
+    "minutes": 14.2
+   },
+   {
+    "id": "220101",
+    "minutes": 15.4
+   },
+   {
+    "id": "220105",
+    "minutes": 17.3
+   }
+  ]
+ },
+ {
+  "id": "220008",
+  "name": "Sturdy Memorial Hospital",
+  "state": "MA",
+  "address": "211 Park Street",
+  "city": "Attleboro",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 193,
+  "lat": 41.942667602734,
+  "lon": -71.275525782995,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "410012",
+    "minutes": 16.7
+   },
+   {
+    "id": "410005",
+    "minutes": 20.2
+   },
+   {
+    "id": "410004",
+    "minutes": 20.9
+   },
+   {
+    "id": "41005F",
+    "minutes": 21.1
+   },
+   {
+    "id": "410007",
+    "minutes": 21.1
+   },
+   {
+    "id": "410010",
+    "minutes": 21.3
+   },
+   {
+    "id": "220073",
+    "minutes": 23.4
+   },
+   {
+    "id": "410011",
+    "minutes": 25.2
+   },
+   {
+    "id": "220111",
+    "minutes": 33.4
+   },
+   {
+    "id": "410009",
+    "minutes": 35.0
+   },
+   {
+    "id": "220090",
+    "minutes": 36.9
+   },
+   {
+    "id": "220052",
+    "minutes": 37.3
+   }
+  ]
+ },
+ {
+  "id": "220010",
+  "name": "Merrimack Health Lawrence Hospital",
+  "state": "MA",
+  "address": "One General Street",
+  "city": "Lawrence",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 242,
+  "lat": 42.709074425161,
+  "lon": -71.147971846583,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220080",
+    "minutes": 4.1
+   },
+   {
+    "id": "220063",
+    "minutes": 22.8
+   },
+   {
+    "id": "300017",
+    "minutes": 28.4
+   },
+   {
+    "id": "220105",
+    "minutes": 28.6
+   },
+   {
+    "id": "220029",
+    "minutes": 29.6
+   },
+   {
+    "id": "220171",
+    "minutes": 31.3
+   },
+   {
+    "id": "220070",
+    "minutes": 32.5
+   },
+   {
+    "id": "300012",
+    "minutes": 36.8
+   },
+   {
+    "id": "300011",
+    "minutes": 36.9
+   },
+   {
+    "id": "220075",
+    "minutes": 37.6
+   },
+   {
+    "id": "220071",
+    "minutes": 38.1
+   },
+   {
+    "id": "220033",
+    "minutes": 38.4
+   }
+  ]
+ },
+ {
+  "id": "220011",
+  "name": "Cambridge Health Alliance",
+  "state": "MA",
+  "address": "1493 Cambridge Street",
+  "city": "Cambridge",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 155,
+  "lat": 42.374132616139,
+  "lon": -71.103486492492,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220002",
+    "minutes": 6.5
+   },
+   {
+    "id": "220075",
+    "minutes": 7.6
+   },
+   {
+    "id": "220071",
+    "minutes": 8.2
+   },
+   {
+    "id": "220036",
+    "minutes": 10.7
+   },
+   {
+    "id": "220086",
+    "minutes": 11.0
+   },
+   {
+    "id": "220116",
+    "minutes": 11.7
+   },
+   {
+    "id": "223302",
+    "minutes": 11.7
+   },
+   {
+    "id": "220031",
+    "minutes": 12.3
+   },
+   {
+    "id": "220110",
+    "minutes": 13.2
+   },
+   {
+    "id": "22010F",
+    "minutes": 14.5
+   },
+   {
+    "id": "220070",
+    "minutes": 15.1
+   },
+   {
+    "id": "220105",
+    "minutes": 16.8
+   }
+  ]
+ },
+ {
+  "id": "220012",
+  "name": "Cape Cod Hospital",
+  "state": "MA",
+  "address": "27 Park Street",
+  "city": "Hyannis",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 199,
+  "lat": 41.654621855611,
+  "lon": -70.273549227747,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220135",
+    "minutes": 38.8
+   },
+   {
+    "id": "220060",
+    "minutes": 46.9
+   },
+   {
+    "id": "220073",
+    "minutes": 76.8
+   },
+   {
+    "id": "220100",
+    "minutes": 78.7
+   },
+   {
+    "id": "220020",
+    "minutes": 83.1
+   },
+   {
+    "id": "220052",
+    "minutes": 83.9
+   },
+   {
+    "id": "220074",
+    "minutes": 83.9
+   },
+   {
+    "id": "220111",
+    "minutes": 84.5
+   }
+  ]
+ },
+ {
+  "id": "220015",
+  "name": "Cooley Dickinson Hospital Inc",
+  "state": "MA",
+  "address": "30 Locust Street",
+  "city": "Northampton",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 266,
+  "lat": 42.332970088752,
+  "lon": -72.657998435231,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220024",
+    "minutes": 18.2
+   },
+   {
+    "id": "220077",
+    "minutes": 26.4
+   },
+   {
+    "id": "220066",
+    "minutes": 28.1
+   },
+   {
+    "id": "220016",
+    "minutes": 29.1
+   },
+   {
+    "id": "220065",
+    "minutes": 36.2
+   },
+   {
+    "id": "220030",
+    "minutes": 47.9
+   },
+   {
+    "id": "470011",
+    "minutes": 48.0
+   },
+   {
+    "id": "070008",
+    "minutes": 53.5
+   },
+   {
+    "id": "073300",
+    "minutes": 62.1
+   },
+   {
+    "id": "070025",
+    "minutes": 62.1
+   },
+   {
+    "id": "070002",
+    "minutes": 62.2
+   },
+   {
+    "id": "221303",
+    "minutes": 65.1
+   }
+  ]
+ },
+ {
+  "id": "220016",
+  "name": "Baystate Franklin Medical Center",
+  "state": "MA",
+  "address": "164 High Street",
+  "city": "Greenfield",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 200,
+  "lat": 42.596200509507,
+  "lon": -72.590706627444,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "470011",
+    "minutes": 25.0
+   },
+   {
+    "id": "220015",
+    "minutes": 29.1
+   },
+   {
+    "id": "220024",
+    "minutes": 40.5
+   },
+   {
+    "id": "221303",
+    "minutes": 41.4
+   },
+   {
+    "id": "220077",
+    "minutes": 48.7
+   },
+   {
+    "id": "220066",
+    "minutes": 50.4
+   },
+   {
+    "id": "300019",
+    "minutes": 54.7
+   },
+   {
+    "id": "471300",
+    "minutes": 57.8
+   },
+   {
+    "id": "220095",
+    "minutes": 59.2
+   },
+   {
+    "id": "220065",
+    "minutes": 60.0
+   },
+   {
+    "id": "220030",
+    "minutes": 68.6
+   },
+   {
+    "id": "221304",
+    "minutes": 71.8
+   }
+  ]
+ },
+ {
+  "id": "220019",
+  "name": "UMass Memorial Health -Harrington Hospital",
+  "state": "MA",
+  "address": "100 South Street",
+  "city": "Southbridge",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 209,
+  "lat": 42.07712891313,
+  "lon": -72.042866402776,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "070003",
+    "minutes": 28.3
+   },
+   {
+    "id": "220030",
+    "minutes": 32.3
+   },
+   {
+    "id": "220176",
+    "minutes": 33.3
+   },
+   {
+    "id": "220163",
+    "minutes": 36.3
+   },
+   {
+    "id": "070008",
+    "minutes": 41.6
+   },
+   {
+    "id": "070027",
+    "minutes": 49.9
+   },
+   {
+    "id": "220066",
+    "minutes": 50.0
+   },
+   {
+    "id": "220077",
+    "minutes": 51.1
+   },
+   {
+    "id": "220024",
+    "minutes": 51.9
+   },
+   {
+    "id": "070021",
+    "minutes": 53.6
+   },
+   {
+    "id": "220049",
+    "minutes": 53.9
+   },
+   {
+    "id": "220175",
+    "minutes": 56.2
+   }
+  ]
+ },
+ {
+  "id": "220020",
+  "name": "Saint Anne's Hospital",
+  "state": "MA",
+  "address": "795 Middle Street",
+  "city": "Fall River",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 200,
+  "lat": 41.693132363219,
+  "lon": -71.16299335778,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220074",
+    "minutes": 4.1
+   },
+   {
+    "id": "410007",
+    "minutes": 24.3
+   },
+   {
+    "id": "410010",
+    "minutes": 24.6
+   },
+   {
+    "id": "220073",
+    "minutes": 26.5
+   },
+   {
+    "id": "410004",
+    "minutes": 28.2
+   },
+   {
+    "id": "41005F",
+    "minutes": 28.3
+   },
+   {
+    "id": "410012",
+    "minutes": 29.0
+   },
+   {
+    "id": "410005",
+    "minutes": 31.5
+   },
+   {
+    "id": "410006",
+    "minutes": 34.1
+   },
+   {
+    "id": "410009",
+    "minutes": 37.8
+   },
+   {
+    "id": "220008",
+    "minutes": 38.0
+   },
+   {
+    "id": "220111",
+    "minutes": 39.0
+   }
+  ]
+ },
+ {
+  "id": "220024",
+  "name": "Holyoke Medical Center",
+  "state": "MA",
+  "address": "575 Beech Street",
+  "city": "Holyoke",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 248,
+  "lat": 42.199381903366,
+  "lon": -72.628559910602,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220077",
+    "minutes": 10.6
+   },
+   {
+    "id": "220066",
+    "minutes": 12.4
+   },
+   {
+    "id": "220015",
+    "minutes": 18.1
+   },
+   {
+    "id": "220065",
+    "minutes": 21.9
+   },
+   {
+    "id": "220030",
+    "minutes": 30.2
+   },
+   {
+    "id": "070008",
+    "minutes": 37.8
+   },
+   {
+    "id": "220016",
+    "minutes": 40.0
+   },
+   {
+    "id": "073300",
+    "minutes": 46.4
+   },
+   {
+    "id": "070025",
+    "minutes": 46.4
+   },
+   {
+    "id": "070002",
+    "minutes": 46.5
+   },
+   {
+    "id": "070027",
+    "minutes": 51.4
+   },
+   {
+    "id": "220019",
+    "minutes": 52.8
+   }
+  ]
+ },
+ {
+  "id": "220029",
+  "name": "Anna Jaques Hospital",
+  "state": "MA",
+  "address": "25 Highland Avenue",
+  "city": "Newburyport",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 192,
+  "lat": 42.814647871044,
+  "lon": -70.89039295929,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "300023",
+    "minutes": 26.4
+   },
+   {
+    "id": "300029",
+    "minutes": 26.9
+   },
+   {
+    "id": "220080",
+    "minutes": 29.0
+   },
+   {
+    "id": "220010",
+    "minutes": 29.4
+   },
+   {
+    "id": "220033",
+    "minutes": 33.6
+   },
+   {
+    "id": "220035",
+    "minutes": 38.5
+   },
+   {
+    "id": "220070",
+    "minutes": 40.4
+   },
+   {
+    "id": "200020",
+    "minutes": 40.8
+   },
+   {
+    "id": "300018",
+    "minutes": 44.0
+   },
+   {
+    "id": "220105",
+    "minutes": 47.2
+   },
+   {
+    "id": "220063",
+    "minutes": 48.6
+   },
+   {
+    "id": "220171",
+    "minutes": 49.0
+   }
+  ]
+ },
+ {
+  "id": "220030",
+  "name": "Baystate Wing Hospital",
+  "state": "MA",
+  "address": "40 Wright Street",
+  "city": "Palmer",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 216,
+  "lat": 42.16853098608,
+  "lon": -72.341357729236,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220066",
+    "minutes": 27.3
+   },
+   {
+    "id": "220077",
+    "minutes": 28.3
+   },
+   {
+    "id": "220024",
+    "minutes": 29.2
+   },
+   {
+    "id": "220019",
+    "minutes": 32.2
+   },
+   {
+    "id": "070008",
+    "minutes": 33.4
+   },
+   {
+    "id": "220065",
+    "minutes": 39.8
+   },
+   {
+    "id": "220015",
+    "minutes": 47.1
+   },
+   {
+    "id": "220176",
+    "minutes": 48.1
+   },
+   {
+    "id": "220163",
+    "minutes": 51.1
+   },
+   {
+    "id": "070027",
+    "minutes": 59.1
+   },
+   {
+    "id": "070003",
+    "minutes": 59.7
+   },
+   {
+    "id": "073300",
+    "minutes": 62.1
+   }
+  ]
+ },
+ {
+  "id": "220031",
+  "name": "Boston Medical Center",
+  "state": "MA",
+  "address": "1 Boston Medical Center Place",
+  "city": "Boston",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 223,
+  "lat": 42.33469528367,
+  "lon": -71.075400577107,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220116",
+    "minutes": 4.6
+   },
+   {
+    "id": "223302",
+    "minutes": 6.1
+   },
+   {
+    "id": "220110",
+    "minutes": 6.7
+   },
+   {
+    "id": "220086",
+    "minutes": 6.8
+   },
+   {
+    "id": "220075",
+    "minutes": 8.0
+   },
+   {
+    "id": "22010F",
+    "minutes": 8.2
+   },
+   {
+    "id": "220071",
+    "minutes": 8.4
+   },
+   {
+    "id": "220002",
+    "minutes": 12.1
+   },
+   {
+    "id": "220011",
+    "minutes": 12.4
+   },
+   {
+    "id": "220036",
+    "minutes": 12.5
+   },
+   {
+    "id": "220119",
+    "minutes": 13.3
+   },
+   {
+    "id": "220108",
+    "minutes": 15.2
+   }
+  ]
+ },
+ {
+  "id": "220033",
+  "name": "Northeast Hospital Corporation",
+  "state": "MA",
+  "address": "85 Herrick Street",
+  "city": "Beverly",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 188,
+  "lat": 42.565085961612,
+  "lon": -70.877183023794,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220035",
+    "minutes": 8.3
+   },
+   {
+    "id": "220070",
+    "minutes": 24.8
+   },
+   {
+    "id": "220105",
+    "minutes": 29.6
+   },
+   {
+    "id": "220171",
+    "minutes": 31.4
+   },
+   {
+    "id": "220029",
+    "minutes": 33.5
+   },
+   {
+    "id": "220075",
+    "minutes": 35.0
+   },
+   {
+    "id": "220071",
+    "minutes": 35.5
+   },
+   {
+    "id": "220116",
+    "minutes": 37.3
+   },
+   {
+    "id": "220011",
+    "minutes": 37.9
+   },
+   {
+    "id": "220010",
+    "minutes": 38.1
+   },
+   {
+    "id": "220031",
+    "minutes": 39.8
+   },
+   {
+    "id": "220080",
+    "minutes": 40.7
+   }
+  ]
+ },
+ {
+  "id": "220035",
+  "name": "North Shore Medical Center",
+  "state": "MA",
+  "address": "81 Highland Avenue",
+  "city": "Salem",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 269,
+  "lat": 42.512388061456,
+  "lon": -70.908119292405,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220033",
+    "minutes": 8.0
+   },
+   {
+    "id": "220070",
+    "minutes": 19.2
+   },
+   {
+    "id": "220105",
+    "minutes": 26.2
+   },
+   {
+    "id": "220075",
+    "minutes": 26.7
+   },
+   {
+    "id": "220071",
+    "minutes": 27.2
+   },
+   {
+    "id": "220116",
+    "minutes": 29.0
+   },
+   {
+    "id": "220011",
+    "minutes": 29.6
+   },
+   {
+    "id": "220171",
+    "minutes": 30.3
+   },
+   {
+    "id": "220031",
+    "minutes": 31.5
+   },
+   {
+    "id": "220086",
+    "minutes": 32.7
+   },
+   {
+    "id": "223302",
+    "minutes": 33.4
+   },
+   {
+    "id": "220110",
+    "minutes": 34.8
+   }
+  ]
+ },
+ {
+  "id": "220036",
+  "name": "Boston Medical Center-Brighton",
+  "state": "MA",
+  "address": "736 Cambridge Street, Nevins Building",
+  "city": "Brighton",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 150,
+  "lat": 42.349962297061,
+  "lon": -71.147460845705,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220002",
+    "minutes": 8.0
+   },
+   {
+    "id": "223302",
+    "minutes": 8.1
+   },
+   {
+    "id": "220086",
+    "minutes": 8.1
+   },
+   {
+    "id": "220110",
+    "minutes": 9.6
+   },
+   {
+    "id": "22010F",
+    "minutes": 9.6
+   },
+   {
+    "id": "220011",
+    "minutes": 10.3
+   },
+   {
+    "id": "220116",
+    "minutes": 12.0
+   },
+   {
+    "id": "220075",
+    "minutes": 12.1
+   },
+   {
+    "id": "220071",
+    "minutes": 12.5
+   },
+   {
+    "id": "220031",
+    "minutes": 12.9
+   },
+   {
+    "id": "220101",
+    "minutes": 13.1
+   },
+   {
+    "id": "220119",
+    "minutes": 13.5
+   }
+  ]
+ },
+ {
+  "id": "220046",
+  "name": "Berkshire Medical Center",
+  "state": "MA",
+  "address": "725 North Street",
+  "city": "Pittsfield",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 265,
+  "lat": 42.459210423219,
+  "lon": -73.248546979036,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "221304",
+    "minutes": 38.8
+   },
+   {
+    "id": "221302",
+    "minutes": 43.2
+   },
+   {
+    "id": "470012",
+    "minutes": 59.4
+   },
+   {
+    "id": "220065",
+    "minutes": 67.4
+   },
+   {
+    "id": "220015",
+    "minutes": 71.0
+   },
+   {
+    "id": "220024",
+    "minutes": 72.8
+   },
+   {
+    "id": "220077",
+    "minutes": 75.4
+   },
+   {
+    "id": "220066",
+    "minutes": 77.1
+   },
+   {
+    "id": "070004",
+    "minutes": 85.9
+   }
+  ]
+ },
+ {
+  "id": "220049",
+  "name": "Marlborough Hospital",
+  "state": "MA",
+  "address": "157 Union Street",
+  "city": "Marlborough",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 226,
+  "lat": 42.354331059338,
+  "lon": -71.553972993944,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220175",
+    "minutes": 20.3
+   },
+   {
+    "id": "220163",
+    "minutes": 22.9
+   },
+   {
+    "id": "220176",
+    "minutes": 23.6
+   },
+   {
+    "id": "220090",
+    "minutes": 24.9
+   },
+   {
+    "id": "220084",
+    "minutes": 27.5
+   },
+   {
+    "id": "220101",
+    "minutes": 31.9
+   },
+   {
+    "id": "220001",
+    "minutes": 35.2
+   },
+   {
+    "id": "220083",
+    "minutes": 37.3
+   },
+   {
+    "id": "220036",
+    "minutes": 40.2
+   },
+   {
+    "id": "220063",
+    "minutes": 40.6
+   },
+   {
+    "id": "410011",
+    "minutes": 41.5
+   },
+   {
+    "id": "220002",
+    "minutes": 42.1
+   }
+  ]
+ },
+ {
+  "id": "220052",
+  "name": "Signature Healthcare Brockton Hospital",
+  "state": "MA",
+  "address": "680 Center Street",
+  "city": "Brockton",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 212,
+  "lat": 42.086227520236,
+  "lon": -70.991389528098,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220111",
+    "minutes": 8.4
+   },
+   {
+    "id": "220100",
+    "minutes": 12.9
+   },
+   {
+    "id": "220108",
+    "minutes": 24.3
+   },
+   {
+    "id": "220073",
+    "minutes": 29.9
+   },
+   {
+    "id": "220083",
+    "minutes": 33.3
+   },
+   {
+    "id": "220031",
+    "minutes": 35.2
+   },
+   {
+    "id": "220116",
+    "minutes": 36.5
+   },
+   {
+    "id": "220119",
+    "minutes": 37.1
+   },
+   {
+    "id": "220101",
+    "minutes": 37.2
+   },
+   {
+    "id": "220008",
+    "minutes": 37.8
+   },
+   {
+    "id": "220075",
+    "minutes": 40.0
+   },
+   {
+    "id": "220071",
+    "minutes": 40.4
+   }
+  ]
+ },
+ {
+  "id": "220060",
+  "name": "Beth Israel Deaconess Hospital Plymouth",
+  "state": "MA",
+  "address": "275 Sandwich Street",
+  "city": "Plymouth",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 233,
+  "lat": 41.944769018939,
+  "lon": -70.645604341572,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220073",
+    "minutes": 36.4
+   },
+   {
+    "id": "220100",
+    "minutes": 37.9
+   },
+   {
+    "id": "220052",
+    "minutes": 43.1
+   },
+   {
+    "id": "220111",
+    "minutes": 45.3
+   },
+   {
+    "id": "220012",
+    "minutes": 47.3
+   },
+   {
+    "id": "220135",
+    "minutes": 47.3
+   },
+   {
+    "id": "220108",
+    "minutes": 50.7
+   },
+   {
+    "id": "220074",
+    "minutes": 50.8
+   },
+   {
+    "id": "220008",
+    "minutes": 51.4
+   },
+   {
+    "id": "220020",
+    "minutes": 52.2
+   },
+   {
+    "id": "220031",
+    "minutes": 55.3
+   },
+   {
+    "id": "220116",
+    "minutes": 56.5
+   }
+  ]
+ },
+ {
+  "id": "220063",
+  "name": "Lowell General Hospital",
+  "state": "MA",
+  "address": "295 Varnum Avenue",
+  "city": "Lowell",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 258,
+  "lat": 42.64621286516,
+  "lon": -71.342107580766,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "300011",
+    "minutes": 21.4
+   },
+   {
+    "id": "220080",
+    "minutes": 22.3
+   },
+   {
+    "id": "300020",
+    "minutes": 22.5
+   },
+   {
+    "id": "220010",
+    "minutes": 23.7
+   },
+   {
+    "id": "220171",
+    "minutes": 24.9
+   },
+   {
+    "id": "220084",
+    "minutes": 32.5
+   },
+   {
+    "id": "220105",
+    "minutes": 33.5
+   },
+   {
+    "id": "300017",
+    "minutes": 37.1
+   },
+   {
+    "id": "220101",
+    "minutes": 37.6
+   },
+   {
+    "id": "220070",
+    "minutes": 38.9
+   },
+   {
+    "id": "220002",
+    "minutes": 40.9
+   },
+   {
+    "id": "220049",
+    "minutes": 41.6
+   }
+  ]
+ },
+ {
+  "id": "220065",
+  "name": "Baystate Noble Hospital",
+  "state": "MA",
+  "address": "115 West Silver Street",
+  "city": "Westfield",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 216,
+  "lat": 42.116656308961,
+  "lon": -72.757996458916,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220066",
+    "minutes": 19.9
+   },
+   {
+    "id": "220077",
+    "minutes": 20.5
+   },
+   {
+    "id": "220024",
+    "minutes": 22.0
+   },
+   {
+    "id": "220015",
+    "minutes": 36.6
+   },
+   {
+    "id": "220030",
+    "minutes": 39.3
+   },
+   {
+    "id": "070008",
+    "minutes": 45.7
+   },
+   {
+    "id": "070002",
+    "minutes": 52.2
+   },
+   {
+    "id": "073300",
+    "minutes": 52.6
+   },
+   {
+    "id": "070025",
+    "minutes": 52.6
+   },
+   {
+    "id": "070027",
+    "minutes": 58.1
+   },
+   {
+    "id": "220016",
+    "minutes": 59.7
+   },
+   {
+    "id": "220019",
+    "minutes": 61.9
+   }
+  ]
+ },
+ {
+  "id": "220066",
+  "name": "Mercy Medical Ctr",
+  "state": "MA",
+  "address": "271 Carew Street",
+  "city": "Springfield",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 269,
+  "lat": 42.116657302558,
+  "lon": -72.595141767541,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220077",
+    "minutes": 1.4
+   },
+   {
+    "id": "220024",
+    "minutes": 11.4
+   },
+   {
+    "id": "220065",
+    "minutes": 19.7
+   },
+   {
+    "id": "220015",
+    "minutes": 27.4
+   },
+   {
+    "id": "220030",
+    "minutes": 27.6
+   },
+   {
+    "id": "070008",
+    "minutes": 27.9
+   },
+   {
+    "id": "073300",
+    "minutes": 37.2
+   },
+   {
+    "id": "070025",
+    "minutes": 37.2
+   },
+   {
+    "id": "070002",
+    "minutes": 37.2
+   },
+   {
+    "id": "070027",
+    "minutes": 42.1
+   },
+   {
+    "id": "070036",
+    "minutes": 48.6
+   },
+   {
+    "id": "220016",
+    "minutes": 49.3
+   }
+  ]
+ },
+ {
+  "id": "220070",
+  "name": "Melrosewakefield Healthcare",
+  "state": "MA",
+  "address": "585 Lebanon Street",
+  "city": "Melrose",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 178,
+  "lat": 42.460255380505,
+  "lon": -71.061897650328,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220105",
+    "minutes": 9.7
+   },
+   {
+    "id": "220011",
+    "minutes": 15.0
+   },
+   {
+    "id": "220075",
+    "minutes": 15.3
+   },
+   {
+    "id": "220071",
+    "minutes": 15.8
+   },
+   {
+    "id": "220116",
+    "minutes": 17.9
+   },
+   {
+    "id": "220171",
+    "minutes": 18.2
+   },
+   {
+    "id": "220035",
+    "minutes": 19.4
+   },
+   {
+    "id": "220031",
+    "minutes": 20.4
+   },
+   {
+    "id": "220002",
+    "minutes": 20.8
+   },
+   {
+    "id": "220086",
+    "minutes": 21.3
+   },
+   {
+    "id": "223302",
+    "minutes": 22.1
+   },
+   {
+    "id": "220110",
+    "minutes": 23.5
+   }
+  ]
+ },
+ {
+  "id": "220071",
+  "name": "Massachusetts General Hospital",
+  "state": "MA",
+  "address": "55 Fruit Street",
+  "city": "Boston",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 298,
+  "lat": 42.362487398688,
+  "lon": -71.069834500173,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220075",
+    "minutes": 0.2
+   },
+   {
+    "id": "220116",
+    "minutes": 6.3
+   },
+   {
+    "id": "220011",
+    "minutes": 7.7
+   },
+   {
+    "id": "220031",
+    "minutes": 8.8
+   },
+   {
+    "id": "220086",
+    "minutes": 9.6
+   },
+   {
+    "id": "223302",
+    "minutes": 10.3
+   },
+   {
+    "id": "220110",
+    "minutes": 11.7
+   },
+   {
+    "id": "22010F",
+    "minutes": 13.3
+   },
+   {
+    "id": "220002",
+    "minutes": 13.7
+   },
+   {
+    "id": "220036",
+    "minutes": 14.5
+   },
+   {
+    "id": "220070",
+    "minutes": 14.7
+   },
+   {
+    "id": "220105",
+    "minutes": 15.0
+   }
+  ]
+ },
+ {
+  "id": "220073",
+  "name": "Brown University Health Morton Hospital",
+  "state": "MA",
+  "address": "88 Washington Street",
+  "city": "Taunton",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 206,
+  "lat": 41.905822068202,
+  "lon": -71.094166833917,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220008",
+    "minutes": 23.3
+   },
+   {
+    "id": "220074",
+    "minutes": 25.3
+   },
+   {
+    "id": "220111",
+    "minutes": 25.6
+   },
+   {
+    "id": "220020",
+    "minutes": 26.8
+   },
+   {
+    "id": "220052",
+    "minutes": 30.3
+   },
+   {
+    "id": "410007",
+    "minutes": 32.3
+   },
+   {
+    "id": "410010",
+    "minutes": 32.6
+   },
+   {
+    "id": "410012",
+    "minutes": 34.3
+   },
+   {
+    "id": "410004",
+    "minutes": 36.2
+   },
+   {
+    "id": "41005F",
+    "minutes": 36.3
+   },
+   {
+    "id": "220060",
+    "minutes": 37.0
+   },
+   {
+    "id": "410005",
+    "minutes": 39.5
+   }
+  ]
+ },
+ {
+  "id": "220074",
+  "name": "Southcoast Hospitals Group",
+  "state": "MA",
+  "address": "363 Highland Avenue",
+  "city": "Fall River",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 186,
+  "lat": 41.710498310379,
+  "lon": -71.146279452039,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220020",
+    "minutes": 4.3
+   },
+   {
+    "id": "220073",
+    "minutes": 25.6
+   },
+   {
+    "id": "410007",
+    "minutes": 25.7
+   },
+   {
+    "id": "410010",
+    "minutes": 25.9
+   },
+   {
+    "id": "410004",
+    "minutes": 29.6
+   },
+   {
+    "id": "41005F",
+    "minutes": 29.7
+   },
+   {
+    "id": "410012",
+    "minutes": 30.4
+   },
+   {
+    "id": "410005",
+    "minutes": 32.9
+   },
+   {
+    "id": "410006",
+    "minutes": 37.8
+   },
+   {
+    "id": "220111",
+    "minutes": 38.0
+   },
+   {
+    "id": "410009",
+    "minutes": 39.1
+   },
+   {
+    "id": "220008",
+    "minutes": 39.4
+   }
+  ]
+ },
+ {
+  "id": "220075",
+  "name": "Massachusetts Eye and Ear Infirmary",
+  "state": "MA",
+  "address": "243 Charles Street",
+  "city": "Boston",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 174,
+  "lat": 42.362571234279,
+  "lon": -71.070581356781,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220071",
+    "minutes": 1.8
+   },
+   {
+    "id": "220116",
+    "minutes": 6.1
+   },
+   {
+    "id": "220011",
+    "minutes": 7.5
+   },
+   {
+    "id": "220031",
+    "minutes": 8.6
+   },
+   {
+    "id": "220086",
+    "minutes": 9.4
+   },
+   {
+    "id": "223302",
+    "minutes": 10.1
+   },
+   {
+    "id": "220110",
+    "minutes": 11.5
+   },
+   {
+    "id": "22010F",
+    "minutes": 13.0
+   },
+   {
+    "id": "220002",
+    "minutes": 13.5
+   },
+   {
+    "id": "220036",
+    "minutes": 14.3
+   },
+   {
+    "id": "220070",
+    "minutes": 14.5
+   },
+   {
+    "id": "220105",
+    "minutes": 14.8
+   }
+  ]
+ },
+ {
+  "id": "220077",
+  "name": "Baystate Medical Center",
+  "state": "MA",
+  "address": "759 Chestnut Street",
+  "city": "Springfield",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 274,
+  "lat": 42.119020963245,
+  "lon": -72.604093646013,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220066",
+    "minutes": 2.0
+   },
+   {
+    "id": "220024",
+    "minutes": 10.0
+   },
+   {
+    "id": "220065",
+    "minutes": 20.0
+   },
+   {
+    "id": "220015",
+    "minutes": 26.0
+   },
+   {
+    "id": "070008",
+    "minutes": 28.4
+   },
+   {
+    "id": "220030",
+    "minutes": 28.8
+   },
+   {
+    "id": "073300",
+    "minutes": 38.0
+   },
+   {
+    "id": "070025",
+    "minutes": 38.0
+   },
+   {
+    "id": "070002",
+    "minutes": 38.0
+   },
+   {
+    "id": "070027",
+    "minutes": 42.9
+   },
+   {
+    "id": "220016",
+    "minutes": 47.9
+   },
+   {
+    "id": "070036",
+    "minutes": 49.4
+   }
+  ]
+ },
+ {
+  "id": "220080",
+  "name": "Holy Family Hospital",
+  "state": "MA",
+  "address": "70 East Street",
+  "city": "Methuen",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 232,
+  "lat": 42.726115333005,
+  "lon": -71.16405375448,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220010",
+    "minutes": 4.1
+   },
+   {
+    "id": "220063",
+    "minutes": 22.1
+   },
+   {
+    "id": "300017",
+    "minutes": 25.1
+   },
+   {
+    "id": "220029",
+    "minutes": 28.6
+   },
+   {
+    "id": "220105",
+    "minutes": 30.1
+   },
+   {
+    "id": "220171",
+    "minutes": 32.8
+   },
+   {
+    "id": "300012",
+    "minutes": 33.5
+   },
+   {
+    "id": "220070",
+    "minutes": 34.0
+   },
+   {
+    "id": "300020",
+    "minutes": 35.4
+   },
+   {
+    "id": "300034",
+    "minutes": 37.9
+   },
+   {
+    "id": "300011",
+    "minutes": 38.9
+   },
+   {
+    "id": "220075",
+    "minutes": 39.1
+   }
+  ]
+ },
+ {
+  "id": "220083",
+  "name": "Beth Israel Deaconess Hospital -Needham",
+  "state": "MA",
+  "address": "148 Chestnut Street",
+  "city": "Needham",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 194,
+  "lat": 42.27750580087,
+  "lon": -71.23730341243,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220101",
+    "minutes": 8.6
+   },
+   {
+    "id": "220119",
+    "minutes": 14.6
+   },
+   {
+    "id": "220036",
+    "minutes": 16.3
+   },
+   {
+    "id": "22010F",
+    "minutes": 18.3
+   },
+   {
+    "id": "220110",
+    "minutes": 19.1
+   },
+   {
+    "id": "220086",
+    "minutes": 19.2
+   },
+   {
+    "id": "223302",
+    "minutes": 19.3
+   },
+   {
+    "id": "220175",
+    "minutes": 21.6
+   },
+   {
+    "id": "220002",
+    "minutes": 21.7
+   },
+   {
+    "id": "220108",
+    "minutes": 23.1
+   },
+   {
+    "id": "220031",
+    "minutes": 24.3
+   },
+   {
+    "id": "220011",
+    "minutes": 24.8
+   }
+  ]
+ },
+ {
+  "id": "220084",
+  "name": "Emerson Hospital",
+  "state": "MA",
+  "address": "133 Old Road To 9 Acre Corner",
+  "city": "W Concord",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 202,
+  "lat": 42.452547612269,
+  "lon": -71.377201920743,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220101",
+    "minutes": 22.1
+   },
+   {
+    "id": "220171",
+    "minutes": 22.4
+   },
+   {
+    "id": "220002",
+    "minutes": 24.0
+   },
+   {
+    "id": "220105",
+    "minutes": 26.8
+   },
+   {
+    "id": "220083",
+    "minutes": 27.5
+   },
+   {
+    "id": "220011",
+    "minutes": 27.6
+   },
+   {
+    "id": "220049",
+    "minutes": 27.8
+   },
+   {
+    "id": "220036",
+    "minutes": 28.8
+   },
+   {
+    "id": "220175",
+    "minutes": 29.6
+   },
+   {
+    "id": "220075",
+    "minutes": 32.3
+   },
+   {
+    "id": "220071",
+    "minutes": 32.8
+   },
+   {
+    "id": "220063",
+    "minutes": 32.9
+   }
+  ]
+ },
+ {
+  "id": "220086",
+  "name": "Beth Israel Deaconess Medical Center",
+  "state": "MA",
+  "address": "330 Brookline Avenue",
+  "city": "Boston",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 326,
+  "lat": 42.339823034879,
+  "lon": -71.106234940319,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "223302",
+    "minutes": 0.7
+   },
+   {
+    "id": "220110",
+    "minutes": 2.2
+   },
+   {
+    "id": "22010F",
+    "minutes": 3.9
+   },
+   {
+    "id": "220031",
+    "minutes": 6.9
+   },
+   {
+    "id": "220075",
+    "minutes": 7.6
+   },
+   {
+    "id": "220071",
+    "minutes": 8.0
+   },
+   {
+    "id": "220036",
+    "minutes": 8.2
+   },
+   {
+    "id": "220116",
+    "minutes": 9.2
+   },
+   {
+    "id": "220119",
+    "minutes": 10.1
+   },
+   {
+    "id": "220002",
+    "minutes": 10.2
+   },
+   {
+    "id": "220011",
+    "minutes": 11.4
+   },
+   {
+    "id": "220101",
+    "minutes": 17.0
+   }
+  ]
+ },
+ {
+  "id": "220090",
+  "name": "Milford Regional Medical Center",
+  "state": "MA",
+  "address": "14 Prospect Street",
+  "city": "Milford",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 283,
+  "lat": 42.1343767,
+  "lon": -71.5281512,
+  "geocoder": "nominatim",
+  "neighbors": [
+   {
+    "id": "410011",
+    "minutes": 22.7
+   },
+   {
+    "id": "220049",
+    "minutes": 25.6
+   },
+   {
+    "id": "220175",
+    "minutes": 29.4
+   },
+   {
+    "id": "220163",
+    "minutes": 34.4
+   },
+   {
+    "id": "220176",
+    "minutes": 35.9
+   },
+   {
+    "id": "220008",
+    "minutes": 36.0
+   },
+   {
+    "id": "410005",
+    "minutes": 37.5
+   },
+   {
+    "id": "410004",
+    "minutes": 38.8
+   },
+   {
+    "id": "41005F",
+    "minutes": 38.9
+   },
+   {
+    "id": "410012",
+    "minutes": 39.5
+   },
+   {
+    "id": "410007",
+    "minutes": 40.0
+   },
+   {
+    "id": "410010",
+    "minutes": 40.2
+   }
+  ]
+ },
+ {
+  "id": "220095",
+  "name": "Heywood Hospital",
+  "state": "MA",
+  "address": "242 Green Street",
+  "city": "Gardner",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 202,
+  "lat": 42.586888677912,
+  "lon": -71.986396919761,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "221303",
+    "minutes": 22.1
+   },
+   {
+    "id": "220001",
+    "minutes": 24.2
+   },
+   {
+    "id": "300019",
+    "minutes": 42.0
+   },
+   {
+    "id": "220176",
+    "minutes": 45.9
+   },
+   {
+    "id": "301309",
+    "minutes": 46.4
+   },
+   {
+    "id": "220163",
+    "minutes": 49.6
+   },
+   {
+    "id": "220049",
+    "minutes": 55.6
+   },
+   {
+    "id": "220084",
+    "minutes": 55.7
+   },
+   {
+    "id": "220016",
+    "minutes": 58.7
+   },
+   {
+    "id": "220063",
+    "minutes": 63.2
+   },
+   {
+    "id": "470011",
+    "minutes": 69.5
+   },
+   {
+    "id": "220175",
+    "minutes": 71.8
+   }
+  ]
+ },
+ {
+  "id": "220100",
+  "name": "South Shore Hospital",
+  "state": "MA",
+  "address": "55 Fogg Road",
+  "city": "South Weymouth",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 248,
+  "lat": 42.174795556375,
+  "lon": -70.954560875051,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220052",
+    "minutes": 12.9
+   },
+   {
+    "id": "220111",
+    "minutes": 17.5
+   },
+   {
+    "id": "220108",
+    "minutes": 18.5
+   },
+   {
+    "id": "220031",
+    "minutes": 23.2
+   },
+   {
+    "id": "220116",
+    "minutes": 24.4
+   },
+   {
+    "id": "220075",
+    "minutes": 28.0
+   },
+   {
+    "id": "220071",
+    "minutes": 28.3
+   },
+   {
+    "id": "223302",
+    "minutes": 28.9
+   },
+   {
+    "id": "220110",
+    "minutes": 29.5
+   },
+   {
+    "id": "220086",
+    "minutes": 29.6
+   },
+   {
+    "id": "220119",
+    "minutes": 29.8
+   },
+   {
+    "id": "220083",
+    "minutes": 30.7
+   }
+  ]
+ },
+ {
+  "id": "220101",
+  "name": "Newton-Wellesley Hospital",
+  "state": "MA",
+  "address": "2014 Washington Street",
+  "city": "Newton",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 259,
+  "lat": 42.330666562631,
+  "lon": -71.247920704038,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220083",
+    "minutes": 8.4
+   },
+   {
+    "id": "220036",
+    "minutes": 12.9
+   },
+   {
+    "id": "220002",
+    "minutes": 15.4
+   },
+   {
+    "id": "220119",
+    "minutes": 16.4
+   },
+   {
+    "id": "223302",
+    "minutes": 16.8
+   },
+   {
+    "id": "220086",
+    "minutes": 16.8
+   },
+   {
+    "id": "22010F",
+    "minutes": 16.8
+   },
+   {
+    "id": "220110",
+    "minutes": 17.6
+   },
+   {
+    "id": "220011",
+    "minutes": 18.0
+   },
+   {
+    "id": "220116",
+    "minutes": 18.7
+   },
+   {
+    "id": "220031",
+    "minutes": 19.6
+   },
+   {
+    "id": "220075",
+    "minutes": 19.7
+   }
+  ]
+ },
+ {
+  "id": "220105",
+  "name": "Winchester Hospital",
+  "state": "MA",
+  "address": "41 Highland Avenue",
+  "city": "Winchester",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 225,
+  "lat": 42.465472017071,
+  "lon": -71.121512890379,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220070",
+    "minutes": 9.7
+   },
+   {
+    "id": "220171",
+    "minutes": 12.6
+   },
+   {
+    "id": "220075",
+    "minutes": 15.4
+   },
+   {
+    "id": "220071",
+    "minutes": 15.9
+   },
+   {
+    "id": "220011",
+    "minutes": 16.2
+   },
+   {
+    "id": "220002",
+    "minutes": 17.6
+   },
+   {
+    "id": "220116",
+    "minutes": 18.0
+   },
+   {
+    "id": "220031",
+    "minutes": 20.5
+   },
+   {
+    "id": "220086",
+    "minutes": 21.4
+   },
+   {
+    "id": "223302",
+    "minutes": 22.1
+   },
+   {
+    "id": "220110",
+    "minutes": 23.5
+   },
+   {
+    "id": "220036",
+    "minutes": 23.8
+   }
+  ]
+ },
+ {
+  "id": "220108",
+  "name": "Beth Israel Deaconess Hospital -Milton",
+  "state": "MA",
+  "address": "199 Reedsdale Road",
+  "city": "Milton",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 201,
+  "lat": 42.252577489783,
+  "lon": -71.075535844718,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220119",
+    "minutes": 15.9
+   },
+   {
+    "id": "220031",
+    "minutes": 16.1
+   },
+   {
+    "id": "220100",
+    "minutes": 17.2
+   },
+   {
+    "id": "220111",
+    "minutes": 17.2
+   },
+   {
+    "id": "220116",
+    "minutes": 17.3
+   },
+   {
+    "id": "22010F",
+    "minutes": 17.8
+   },
+   {
+    "id": "220110",
+    "minutes": 20.8
+   },
+   {
+    "id": "220075",
+    "minutes": 20.8
+   },
+   {
+    "id": "223302",
+    "minutes": 21.0
+   },
+   {
+    "id": "220071",
+    "minutes": 21.2
+   },
+   {
+    "id": "220086",
+    "minutes": 21.4
+   },
+   {
+    "id": "220083",
+    "minutes": 22.7
+   }
+  ]
+ },
+ {
+  "id": "22010F",
+  "name": "VA Boston Healthcare System -Jamaica Plain",
+  "state": "MA",
+  "address": "150 S. Huntington Avenue",
+  "city": "Jamaica Plain",
+  "edv": "low",
+  "edvReported": false,
+  "op18b": null,
+  "lat": 42.327440551062,
+  "lon": -71.110902872489,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220110",
+    "minutes": 3.0
+   },
+   {
+    "id": "220086",
+    "minutes": 3.6
+   },
+   {
+    "id": "223302",
+    "minutes": 3.6
+   },
+   {
+    "id": "220119",
+    "minutes": 7.2
+   },
+   {
+    "id": "220031",
+    "minutes": 8.0
+   },
+   {
+    "id": "220036",
+    "minutes": 9.6
+   },
+   {
+    "id": "220075",
+    "minutes": 10.6
+   },
+   {
+    "id": "220116",
+    "minutes": 10.6
+   },
+   {
+    "id": "220071",
+    "minutes": 11.1
+   },
+   {
+    "id": "220002",
+    "minutes": 13.4
+   },
+   {
+    "id": "220011",
+    "minutes": 14.6
+   },
+   {
+    "id": "220101",
+    "minutes": 16.6
+   }
+  ]
+ },
+ {
+  "id": "220110",
+  "name": "Brigham and Women's Hospital",
+  "state": "MA",
+  "address": "75 Francis Street",
+  "city": "Boston",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 310,
+  "lat": 42.335007029256,
+  "lon": -71.106074767352,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "223302",
+    "minutes": 1.3
+   },
+   {
+    "id": "220086",
+    "minutes": 1.9
+   },
+   {
+    "id": "22010F",
+    "minutes": 2.6
+   },
+   {
+    "id": "220031",
+    "minutes": 6.4
+   },
+   {
+    "id": "220075",
+    "minutes": 8.9
+   },
+   {
+    "id": "220116",
+    "minutes": 8.9
+   },
+   {
+    "id": "220071",
+    "minutes": 9.3
+   },
+   {
+    "id": "220036",
+    "minutes": 9.5
+   },
+   {
+    "id": "220119",
+    "minutes": 9.8
+   },
+   {
+    "id": "220002",
+    "minutes": 12.0
+   },
+   {
+    "id": "220011",
+    "minutes": 13.2
+   },
+   {
+    "id": "220101",
+    "minutes": 16.9
+   }
+  ]
+ },
+ {
+  "id": "220111",
+  "name": "Good Samaritan Medical Center",
+  "state": "MA",
+  "address": "235 North Pearl Street",
+  "city": "Brockton",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 288,
+  "lat": 42.098473680716,
+  "lon": -71.065954281037,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220052",
+    "minutes": 8.6
+   },
+   {
+    "id": "220100",
+    "minutes": 17.4
+   },
+   {
+    "id": "220108",
+    "minutes": 18.6
+   },
+   {
+    "id": "220073",
+    "minutes": 23.6
+   },
+   {
+    "id": "220083",
+    "minutes": 27.6
+   },
+   {
+    "id": "220031",
+    "minutes": 29.8
+   },
+   {
+    "id": "220116",
+    "minutes": 31.0
+   },
+   {
+    "id": "220119",
+    "minutes": 31.4
+   },
+   {
+    "id": "220101",
+    "minutes": 31.5
+   },
+   {
+    "id": "220008",
+    "minutes": 32.3
+   },
+   {
+    "id": "220075",
+    "minutes": 34.6
+   },
+   {
+    "id": "220071",
+    "minutes": 34.9
+   }
+  ]
+ },
+ {
+  "id": "220116",
+  "name": "Tufts Medical Center",
+  "state": "MA",
+  "address": "800 Washington Street",
+  "city": "Boston",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 210,
+  "lat": 42.35023901492,
+  "lon": -71.063324842253,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220075",
+    "minutes": 4.6
+   },
+   {
+    "id": "220071",
+    "minutes": 5.1
+   },
+   {
+    "id": "220031",
+    "minutes": 5.1
+   },
+   {
+    "id": "223302",
+    "minutes": 8.5
+   },
+   {
+    "id": "220086",
+    "minutes": 8.9
+   },
+   {
+    "id": "220110",
+    "minutes": 9.1
+   },
+   {
+    "id": "22010F",
+    "minutes": 10.7
+   },
+   {
+    "id": "220002",
+    "minutes": 11.4
+   },
+   {
+    "id": "220011",
+    "minutes": 11.6
+   },
+   {
+    "id": "220036",
+    "minutes": 11.8
+   },
+   {
+    "id": "220108",
+    "minutes": 16.1
+   },
+   {
+    "id": "220119",
+    "minutes": 17.6
+   }
+  ]
+ },
+ {
+  "id": "220119",
+  "name": "Brigham and Women Faulkner Hospital",
+  "state": "MA",
+  "address": "1153 Centre Street",
+  "city": "Jamaica Plain",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 269,
+  "lat": 42.301478915439,
+  "lon": -71.12667530195,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "22010F",
+    "minutes": 8.7
+   },
+   {
+    "id": "220110",
+    "minutes": 11.3
+   },
+   {
+    "id": "220086",
+    "minutes": 11.5
+   },
+   {
+    "id": "223302",
+    "minutes": 11.6
+   },
+   {
+    "id": "220036",
+    "minutes": 13.1
+   },
+   {
+    "id": "220083",
+    "minutes": 14.2
+   },
+   {
+    "id": "220031",
+    "minutes": 14.8
+   },
+   {
+    "id": "220101",
+    "minutes": 15.5
+   },
+   {
+    "id": "220108",
+    "minutes": 15.6
+   },
+   {
+    "id": "220075",
+    "minutes": 18.9
+   },
+   {
+    "id": "220116",
+    "minutes": 18.9
+   },
+   {
+    "id": "220071",
+    "minutes": 19.4
+   }
+  ]
+ },
+ {
+  "id": "220135",
+  "name": "Falmouth Hospital",
+  "state": "MA",
+  "address": "67 & 100 Ter Heun Drive",
+  "city": "Falmouth",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 159,
+  "lat": 41.565635746705,
+  "lon": -70.623035930167,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220012",
+    "minutes": 37.9
+   },
+   {
+    "id": "220060",
+    "minutes": 46.4
+   },
+   {
+    "id": "221300",
+    "minutes": 60.6
+   },
+   {
+    "id": "220073",
+    "minutes": 62.2
+   },
+   {
+    "id": "220020",
+    "minutes": 68.5
+   },
+   {
+    "id": "220074",
+    "minutes": 69.3
+   },
+   {
+    "id": "220111",
+    "minutes": 69.8
+   },
+   {
+    "id": "220052",
+    "minutes": 74.7
+   },
+   {
+    "id": "220008",
+    "minutes": 75.9
+   },
+   {
+    "id": "220100",
+    "minutes": 78.2
+   },
+   {
+    "id": "220108",
+    "minutes": 84.5
+   },
+   {
+    "id": "410007",
+    "minutes": 89.3
+   }
+  ]
+ },
+ {
+  "id": "220163",
+  "name": "UMass Memorial Medical Center/university Campus",
+  "state": "MA",
+  "address": "55 Lake Avenue North",
+  "city": "Worcester",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 306,
+  "lat": 42.277715444685,
+  "lon": -71.759326448173,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220176",
+    "minutes": 4.9
+   },
+   {
+    "id": "220049",
+    "minutes": 23.6
+   },
+   {
+    "id": "220175",
+    "minutes": 31.2
+   },
+   {
+    "id": "220090",
+    "minutes": 33.8
+   },
+   {
+    "id": "220001",
+    "minutes": 34.0
+   },
+   {
+    "id": "220019",
+    "minutes": 36.7
+   },
+   {
+    "id": "070003",
+    "minutes": 38.7
+   },
+   {
+    "id": "410011",
+    "minutes": 42.3
+   },
+   {
+    "id": "220101",
+    "minutes": 42.9
+   },
+   {
+    "id": "220084",
+    "minutes": 44.6
+   },
+   {
+    "id": "220083",
+    "minutes": 48.2
+   },
+   {
+    "id": "220095",
+    "minutes": 48.9
+   }
+  ]
+ },
+ {
+  "id": "220171",
+  "name": "Lahey Hospital & Medical Center, Burlington",
+  "state": "MA",
+  "address": "41 & 45 Mall Road",
+  "city": "Burlington",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 226,
+  "lat": 42.4846439,
+  "lon": -71.2042249,
+  "geocoder": "nominatim",
+  "neighbors": [
+   {
+    "id": "220105",
+    "minutes": 12.6
+   },
+   {
+    "id": "220070",
+    "minutes": 18.5
+   },
+   {
+    "id": "220002",
+    "minutes": 20.5
+   },
+   {
+    "id": "220075",
+    "minutes": 22.2
+   },
+   {
+    "id": "220071",
+    "minutes": 22.7
+   },
+   {
+    "id": "220011",
+    "minutes": 22.8
+   },
+   {
+    "id": "220084",
+    "minutes": 23.1
+   },
+   {
+    "id": "220101",
+    "minutes": 24.3
+   },
+   {
+    "id": "220116",
+    "minutes": 24.8
+   },
+   {
+    "id": "220063",
+    "minutes": 25.0
+   },
+   {
+    "id": "220036",
+    "minutes": 26.1
+   },
+   {
+    "id": "220031",
+    "minutes": 27.3
+   }
+  ]
+ },
+ {
+  "id": "220175",
+  "name": "Metrowest Medical Center",
+  "state": "MA",
+  "address": "115 Lincoln Street",
+  "city": "Framingham",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 195,
+  "lat": 42.284536504699,
+  "lon": -71.420122031253,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220101",
+    "minutes": 20.0
+   },
+   {
+    "id": "220049",
+    "minutes": 20.5
+   },
+   {
+    "id": "220083",
+    "minutes": 21.8
+   },
+   {
+    "id": "220036",
+    "minutes": 28.2
+   },
+   {
+    "id": "220090",
+    "minutes": 29.0
+   },
+   {
+    "id": "220084",
+    "minutes": 30.1
+   },
+   {
+    "id": "220002",
+    "minutes": 30.1
+   },
+   {
+    "id": "220163",
+    "minutes": 31.2
+   },
+   {
+    "id": "220011",
+    "minutes": 32.6
+   },
+   {
+    "id": "220119",
+    "minutes": 32.8
+   },
+   {
+    "id": "22010F",
+    "minutes": 33.3
+   },
+   {
+    "id": "220116",
+    "minutes": 33.4
+   }
+  ]
+ },
+ {
+  "id": "220176",
+  "name": "St Vincent Hospital",
+  "state": "MA",
+  "address": "123 Summer Street",
+  "city": "Worcester",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 196,
+  "lat": 42.265427802446,
+  "lon": -71.795423776148,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220163",
+    "minutes": 4.8
+   },
+   {
+    "id": "220049",
+    "minutes": 24.4
+   },
+   {
+    "id": "220001",
+    "minutes": 31.1
+   },
+   {
+    "id": "220019",
+    "minutes": 32.5
+   },
+   {
+    "id": "220175",
+    "minutes": 34.5
+   },
+   {
+    "id": "070003",
+    "minutes": 34.6
+   },
+   {
+    "id": "220090",
+    "minutes": 35.7
+   },
+   {
+    "id": "410011",
+    "minutes": 38.1
+   },
+   {
+    "id": "220101",
+    "minutes": 43.7
+   },
+   {
+    "id": "220084",
+    "minutes": 45.4
+   },
+   {
+    "id": "220095",
+    "minutes": 45.9
+   },
+   {
+    "id": "410005",
+    "minutes": 47.4
+   }
+  ]
+ },
+ {
+  "id": "220177",
+  "name": "Nantucket Cottage Hospital",
+  "state": "MA",
+  "address": "57 Prospect Street",
+  "city": "Nantucket",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 115,
+  "lat": 41.278141065972,
+  "lon": -70.103662112867,
+  "geocoder": "census",
+  "neighbors": []
+ },
+ {
+  "id": "221300",
+  "name": "Martha's Vineyard Hospital Inc",
+  "state": "MA",
+  "address": "One Hospital Road, First Fl, Wing 5, Po Box 1477",
+  "city": "Oak Bluffs",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 164,
+  "lat": 41.460380821013,
+  "lon": -70.58084650586,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220135",
+    "minutes": 60.4
+   }
+  ]
+ },
+ {
+  "id": "221302",
+  "name": "Fairview Hospital",
+  "state": "MA",
+  "address": "29 Lewis Avenue",
+  "city": "Great Barrington",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 114,
+  "lat": 42.191906350426,
+  "lon": -73.372355670017,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220046",
+    "minutes": 43.6
+   },
+   {
+    "id": "070004",
+    "minutes": 48.4
+   },
+   {
+    "id": "070011",
+    "minutes": 63.3
+   },
+   {
+    "id": "220065",
+    "minutes": 68.0
+   },
+   {
+    "id": "220024",
+    "minutes": 73.3
+   },
+   {
+    "id": "220077",
+    "minutes": 75.9
+   },
+   {
+    "id": "220066",
+    "minutes": 77.6
+   },
+   {
+    "id": "221304",
+    "minutes": 79.5
+   },
+   {
+    "id": "070029",
+    "minutes": 85.8
+   },
+   {
+    "id": "070005",
+    "minutes": 86.0
+   },
+   {
+    "id": "070016",
+    "minutes": 88.1
+   },
+   {
+    "id": "220015",
+    "minutes": 89.1
+   }
+  ]
+ },
+ {
+  "id": "221303",
+  "name": "Athol Memorial Hospital",
+  "state": "MA",
+  "address": "2033 Main Street",
+  "city": "Athol",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 163,
+  "lat": 42.586347583603,
+  "lon": -72.209133407594,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220095",
+    "minutes": 22.7
+   },
+   {
+    "id": "220001",
+    "minutes": 38.3
+   },
+   {
+    "id": "220016",
+    "minutes": 41.3
+   },
+   {
+    "id": "300019",
+    "minutes": 54.2
+   },
+   {
+    "id": "470011",
+    "minutes": 55.9
+   },
+   {
+    "id": "220176",
+    "minutes": 59.9
+   },
+   {
+    "id": "301309",
+    "minutes": 60.5
+   },
+   {
+    "id": "220030",
+    "minutes": 62.0
+   },
+   {
+    "id": "220163",
+    "minutes": 63.6
+   },
+   {
+    "id": "220015",
+    "minutes": 65.6
+   },
+   {
+    "id": "220049",
+    "minutes": 69.7
+   },
+   {
+    "id": "220084",
+    "minutes": 69.7
+   }
+  ]
+ },
+ {
+  "id": "221304",
+  "name": "North Adams Regional Hospital Corporation",
+  "state": "MA",
+  "address": "71 Hospital Avenue",
+  "city": "North Adams",
+  "edv": "low",
+  "edvReported": false,
+  "op18b": 156,
+  "lat": 42.70583615789,
+  "lon": -73.109468835469,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "470012",
+    "minutes": 36.0
+   },
+   {
+    "id": "220046",
+    "minutes": 38.6
+   },
+   {
+    "id": "220016",
+    "minutes": 71.9
+   },
+   {
+    "id": "470011",
+    "minutes": 77.8
+   },
+   {
+    "id": "220015",
+    "minutes": 78.7
+   },
+   {
+    "id": "221302",
+    "minutes": 79.4
+   },
+   {
+    "id": "471300",
+    "minutes": 87.4
+   }
+  ]
+ },
+ {
+  "id": "223302",
+  "name": "Boston Children's Hospital",
+  "state": "MA",
+  "address": "300 Longwood Avenue",
+  "city": "Boston",
+  "edv": "low",
+  "edvReported": false,
+  "op18b": null,
+  "lat": 42.337945238478,
+  "lon": -71.105702666936,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220086",
+    "minutes": 0.7
+   },
+   {
+    "id": "220110",
+    "minutes": 1.8
+   },
+   {
+    "id": "22010F",
+    "minutes": 3.7
+   },
+   {
+    "id": "220031",
+    "minutes": 6.2
+   },
+   {
+    "id": "220075",
+    "minutes": 8.3
+   },
+   {
+    "id": "220036",
+    "minutes": 8.3
+   },
+   {
+    "id": "220116",
+    "minutes": 8.5
+   },
+   {
+    "id": "220071",
+    "minutes": 8.7
+   },
+   {
+    "id": "220119",
+    "minutes": 10.2
+   },
+   {
+    "id": "220002",
+    "minutes": 10.8
+   },
+   {
+    "id": "220011",
+    "minutes": 12.0
+   },
+   {
+    "id": "220101",
+    "minutes": 17.0
+   }
+  ]
+ },
+ {
+  "id": "410004",
+  "name": "Roger Williams Medical Center",
+  "state": "RI",
+  "address": "825 Chalkstone Avenue",
+  "city": "Providence",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 208,
+  "lat": 41.8340485775,
+  "lon": -71.434324466013,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "41005F",
+    "minutes": 0.1
+   },
+   {
+    "id": "410005",
+    "minutes": 4.6
+   },
+   {
+    "id": "410007",
+    "minutes": 5.8
+   },
+   {
+    "id": "410010",
+    "minutes": 6.1
+   },
+   {
+    "id": "410012",
+    "minutes": 7.2
+   },
+   {
+    "id": "410011",
+    "minutes": 18.6
+   },
+   {
+    "id": "410009",
+    "minutes": 19.4
+   },
+   {
+    "id": "220008",
+    "minutes": 20.4
+   },
+   {
+    "id": "220020",
+    "minutes": 28.3
+   },
+   {
+    "id": "220074",
+    "minutes": 29.2
+   },
+   {
+    "id": "220073",
+    "minutes": 34.8
+   },
+   {
+    "id": "220090",
+    "minutes": 39.2
+   }
+  ]
+ },
+ {
+  "id": "410005",
+  "name": "Our Lady of Fatima Hospital",
+  "state": "RI",
+  "address": "200 High Service Avenue",
+  "city": "North Providence",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 193,
+  "lat": 41.856684008685,
+  "lon": -71.460662326516,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "410004",
+    "minutes": 4.5
+   },
+   {
+    "id": "41005F",
+    "minutes": 4.7
+   },
+   {
+    "id": "410012",
+    "minutes": 8.9
+   },
+   {
+    "id": "410007",
+    "minutes": 9.3
+   },
+   {
+    "id": "410010",
+    "minutes": 9.5
+   },
+   {
+    "id": "410011",
+    "minutes": 18.3
+   },
+   {
+    "id": "220008",
+    "minutes": 19.7
+   },
+   {
+    "id": "410009",
+    "minutes": 22.9
+   },
+   {
+    "id": "220020",
+    "minutes": 31.7
+   },
+   {
+    "id": "220074",
+    "minutes": 32.6
+   },
+   {
+    "id": "220073",
+    "minutes": 38.2
+   },
+   {
+    "id": "220090",
+    "minutes": 38.8
+   }
+  ]
+ },
+ {
+  "id": "410006",
+  "name": "Newport Hospital",
+  "state": "RI",
+  "address": "11 Friendship Street",
+  "city": "Newport",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 174,
+  "lat": 41.497625124605,
+  "lon": -71.305999334297,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "410008",
+    "minutes": 29.3
+   },
+   {
+    "id": "220020",
+    "minutes": 33.0
+   },
+   {
+    "id": "410009",
+    "minutes": 36.4
+   },
+   {
+    "id": "220074",
+    "minutes": 36.6
+   },
+   {
+    "id": "410007",
+    "minutes": 48.2
+   },
+   {
+    "id": "410010",
+    "minutes": 48.2
+   },
+   {
+    "id": "410004",
+    "minutes": 51.5
+   },
+   {
+    "id": "41005F",
+    "minutes": 51.6
+   },
+   {
+    "id": "410012",
+    "minutes": 52.9
+   },
+   {
+    "id": "410013",
+    "minutes": 53.4
+   },
+   {
+    "id": "410005",
+    "minutes": 54.5
+   },
+   {
+    "id": "220073",
+    "minutes": 57.8
+   }
+  ]
+ },
+ {
+  "id": "410007",
+  "name": "Rhode Island Hospital",
+  "state": "RI",
+  "address": "593 Eddy Street",
+  "city": "Providence",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 254,
+  "lat": 41.8110744,
+  "lon": -71.4089995,
+  "geocoder": "nominatim",
+  "neighbors": [
+   {
+    "id": "410010",
+    "minutes": 0.5
+   },
+   {
+    "id": "410004",
+    "minutes": 6.9
+   },
+   {
+    "id": "41005F",
+    "minutes": 7.0
+   },
+   {
+    "id": "410012",
+    "minutes": 8.8
+   },
+   {
+    "id": "410005",
+    "minutes": 10.5
+   },
+   {
+    "id": "410009",
+    "minutes": 16.8
+   },
+   {
+    "id": "410011",
+    "minutes": 20.6
+   },
+   {
+    "id": "220008",
+    "minutes": 21.8
+   },
+   {
+    "id": "220020",
+    "minutes": 25.7
+   },
+   {
+    "id": "220074",
+    "minutes": 26.6
+   },
+   {
+    "id": "220073",
+    "minutes": 32.2
+   },
+   {
+    "id": "220090",
+    "minutes": 41.2
+   }
+  ]
+ },
+ {
+  "id": "410008",
+  "name": "South County Hospital Inc",
+  "state": "RI",
+  "address": "100 Kenyon Ave",
+  "city": "Wakefield",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 217,
+  "lat": 41.432224310496,
+  "lon": -71.496753304018,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "410013",
+    "minutes": 26.2
+   },
+   {
+    "id": "410006",
+    "minutes": 29.1
+   },
+   {
+    "id": "410009",
+    "minutes": 32.7
+   },
+   {
+    "id": "410007",
+    "minutes": 44.5
+   },
+   {
+    "id": "410010",
+    "minutes": 44.6
+   },
+   {
+    "id": "410004",
+    "minutes": 47.8
+   },
+   {
+    "id": "41005F",
+    "minutes": 48.0
+   },
+   {
+    "id": "410012",
+    "minutes": 49.2
+   },
+   {
+    "id": "410005",
+    "minutes": 50.8
+   },
+   {
+    "id": "070007",
+    "minutes": 54.0
+   },
+   {
+    "id": "220020",
+    "minutes": 58.0
+   },
+   {
+    "id": "070024",
+    "minutes": 58.5
+   }
+  ]
+ },
+ {
+  "id": "410009",
+  "name": "Kent County Memorial Hospital",
+  "state": "RI",
+  "address": "455 Toll Gate Rd",
+  "city": "Warwick",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 256,
+  "lat": 41.704627817484,
+  "lon": -71.478100692995,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "410007",
+    "minutes": 17.2
+   },
+   {
+    "id": "410010",
+    "minutes": 17.3
+   },
+   {
+    "id": "410004",
+    "minutes": 20.5
+   },
+   {
+    "id": "41005F",
+    "minutes": 20.7
+   },
+   {
+    "id": "410012",
+    "minutes": 21.9
+   },
+   {
+    "id": "410005",
+    "minutes": 22.5
+   },
+   {
+    "id": "410008",
+    "minutes": 30.8
+   },
+   {
+    "id": "410011",
+    "minutes": 32.1
+   },
+   {
+    "id": "220008",
+    "minutes": 34.9
+   },
+   {
+    "id": "410006",
+    "minutes": 35.6
+   },
+   {
+    "id": "220020",
+    "minutes": 38.0
+   },
+   {
+    "id": "220074",
+    "minutes": 38.9
+   }
+  ]
+ },
+ {
+  "id": "410010",
+  "name": "Women & Infants Hospital of Rhode Island",
+  "state": "RI",
+  "address": "101 Dudley Street",
+  "city": "Providence",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 244,
+  "lat": 41.810273845304,
+  "lon": -71.411296751357,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "410007",
+    "minutes": 0.8
+   },
+   {
+    "id": "410004",
+    "minutes": 6.3
+   },
+   {
+    "id": "41005F",
+    "minutes": 6.4
+   },
+   {
+    "id": "410012",
+    "minutes": 8.3
+   },
+   {
+    "id": "410005",
+    "minutes": 10.0
+   },
+   {
+    "id": "410009",
+    "minutes": 16.7
+   },
+   {
+    "id": "410011",
+    "minutes": 20.1
+   },
+   {
+    "id": "220008",
+    "minutes": 21.2
+   },
+   {
+    "id": "220020",
+    "minutes": 25.2
+   },
+   {
+    "id": "220074",
+    "minutes": 26.1
+   },
+   {
+    "id": "220073",
+    "minutes": 31.7
+   },
+   {
+    "id": "220090",
+    "minutes": 40.7
+   }
+  ]
+ },
+ {
+  "id": "410011",
+  "name": "Landmark Medical Center",
+  "state": "RI",
+  "address": "115 Cass Avenue",
+  "city": "Woonsocket",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 218,
+  "lat": 42.005241861839,
+  "lon": -71.496284308135,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "410005",
+    "minutes": 16.9
+   },
+   {
+    "id": "410004",
+    "minutes": 18.1
+   },
+   {
+    "id": "41005F",
+    "minutes": 18.3
+   },
+   {
+    "id": "410012",
+    "minutes": 18.8
+   },
+   {
+    "id": "410007",
+    "minutes": 19.3
+   },
+   {
+    "id": "410010",
+    "minutes": 19.5
+   },
+   {
+    "id": "220090",
+    "minutes": 22.4
+   },
+   {
+    "id": "220008",
+    "minutes": 25.5
+   },
+   {
+    "id": "410009",
+    "minutes": 29.9
+   },
+   {
+    "id": "220176",
+    "minutes": 39.8
+   },
+   {
+    "id": "220049",
+    "minutes": 41.6
+   },
+   {
+    "id": "220020",
+    "minutes": 41.8
+   }
+  ]
+ },
+ {
+  "id": "410012",
+  "name": "The Miriam Hospital",
+  "state": "RI",
+  "address": "164 Summit Avenue",
+  "city": "Providence",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 298,
+  "lat": 41.851210858072,
+  "lon": -71.397911186154,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "410004",
+    "minutes": 7.1
+   },
+   {
+    "id": "41005F",
+    "minutes": 7.2
+   },
+   {
+    "id": "410007",
+    "minutes": 7.8
+   },
+   {
+    "id": "410010",
+    "minutes": 8.1
+   },
+   {
+    "id": "410005",
+    "minutes": 8.7
+   },
+   {
+    "id": "220008",
+    "minutes": 16.1
+   },
+   {
+    "id": "410011",
+    "minutes": 18.6
+   },
+   {
+    "id": "410009",
+    "minutes": 21.7
+   },
+   {
+    "id": "220020",
+    "minutes": 30.2
+   },
+   {
+    "id": "220074",
+    "minutes": 31.2
+   },
+   {
+    "id": "220073",
+    "minutes": 35.5
+   },
+   {
+    "id": "220090",
+    "minutes": 39.1
+   }
+  ]
+ },
+ {
+  "id": "410013",
+  "name": "Westerly Hospital",
+  "state": "RI",
+  "address": "25 Wells Street",
+  "city": "Westerly",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 143,
+  "lat": 41.362834173182,
+  "lon": -71.824789051267,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "410008",
+    "minutes": 26.0
+   },
+   {
+    "id": "070007",
+    "minutes": 30.3
+   },
+   {
+    "id": "070024",
+    "minutes": 35.5
+   },
+   {
+    "id": "410009",
+    "minutes": 46.9
+   },
+   {
+    "id": "410006",
+    "minutes": 51.9
+   },
+   {
+    "id": "410007",
+    "minutes": 58.7
+   },
+   {
+    "id": "410010",
+    "minutes": 58.8
+   },
+   {
+    "id": "070021",
+    "minutes": 61.6
+   },
+   {
+    "id": "410004",
+    "minutes": 62.0
+   },
+   {
+    "id": "41005F",
+    "minutes": 62.1
+   },
+   {
+    "id": "410012",
+    "minutes": 63.4
+   },
+   {
+    "id": "070003",
+    "minutes": 64.3
+   }
+  ]
+ },
+ {
+  "id": "41005F",
+  "name": "Providence VA Medical Center",
+  "state": "RI",
+  "address": "830 Chalkstone Avenue",
+  "city": "Providence",
+  "edv": "low",
+  "edvReported": false,
+  "op18b": null,
+  "lat": 41.833575206798,
+  "lon": -71.435659970153,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "410004",
+    "minutes": 0.1
+   },
+   {
+    "id": "410005",
+    "minutes": 4.7
+   },
+   {
+    "id": "410007",
+    "minutes": 6.0
+   },
+   {
+    "id": "410010",
+    "minutes": 6.2
+   },
+   {
+    "id": "410012",
+    "minutes": 7.4
+   },
+   {
+    "id": "410011",
+    "minutes": 18.8
+   },
+   {
+    "id": "410009",
+    "minutes": 19.5
+   },
+   {
+    "id": "220008",
+    "minutes": 20.6
+   },
+   {
+    "id": "220020",
+    "minutes": 28.4
+   },
+   {
+    "id": "220074",
+    "minutes": 29.3
+   },
+   {
+    "id": "220073",
+    "minutes": 34.9
+   },
+   {
+    "id": "220090",
+    "minutes": 39.3
+   }
+  ]
+ },
+ {
+  "id": "070002",
+  "name": "St Francis Hospital & Medical Center",
+  "state": "CT",
+  "address": "114 Woodland Street & 500 Blue Hills Avenue",
+  "city": "Hartford",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 272,
+  "lat": 41.77488084546,
+  "lon": -72.69946139602,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "073300",
+    "minutes": 4.9
+   },
+   {
+    "id": "070025",
+    "minutes": 5.9
+   },
+   {
+    "id": "070036",
+    "minutes": 13.4
+   },
+   {
+    "id": "070027",
+    "minutes": 16.9
+   },
+   {
+    "id": "070035",
+    "minutes": 18.8
+   },
+   {
+    "id": "070029",
+    "minutes": 26.9
+   },
+   {
+    "id": "070020",
+    "minutes": 27.3
+   },
+   {
+    "id": "070017",
+    "minutes": 27.6
+   },
+   {
+    "id": "220066",
+    "minutes": 38.4
+   },
+   {
+    "id": "070016",
+    "minutes": 38.4
+   },
+   {
+    "id": "220077",
+    "minutes": 38.9
+   },
+   {
+    "id": "070021",
+    "minutes": 41.1
+   }
+  ]
+ },
+ {
+  "id": "070003",
+  "name": "Day Kimball Hospital",
+  "state": "CT",
+  "address": "320 Pomfret Street",
+  "city": "Putnam",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 210,
+  "lat": 41.907713783968,
+  "lon": -71.91461742772,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220019",
+    "minutes": 28.5
+   },
+   {
+    "id": "220176",
+    "minutes": 35.2
+   },
+   {
+    "id": "220163",
+    "minutes": 38.2
+   },
+   {
+    "id": "410005",
+    "minutes": 40.5
+   },
+   {
+    "id": "070021",
+    "minutes": 42.4
+   },
+   {
+    "id": "070024",
+    "minutes": 42.9
+   },
+   {
+    "id": "410011",
+    "minutes": 43.1
+   },
+   {
+    "id": "410004",
+    "minutes": 43.6
+   },
+   {
+    "id": "41005F",
+    "minutes": 43.8
+   },
+   {
+    "id": "410007",
+    "minutes": 47.5
+   },
+   {
+    "id": "410010",
+    "minutes": 47.7
+   },
+   {
+    "id": "410012",
+    "minutes": 48.1
+   }
+  ]
+ },
+ {
+  "id": "070004",
+  "name": "Sharon Hospital",
+  "state": "CT",
+  "address": "50 Hospital Hill Road",
+  "city": "Sharon",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 124,
+  "lat": 41.880231807903,
+  "lon": -73.482586004247,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "070011",
+    "minutes": 42.2
+   },
+   {
+    "id": "221302",
+    "minutes": 48.5
+   },
+   {
+    "id": "070029",
+    "minutes": 64.7
+   },
+   {
+    "id": "070005",
+    "minutes": 64.9
+   },
+   {
+    "id": "070016",
+    "minutes": 67.0
+   },
+   {
+    "id": "070033",
+    "minutes": 67.9
+   },
+   {
+    "id": "070036",
+    "minutes": 74.3
+   },
+   {
+    "id": "070035",
+    "minutes": 77.3
+   },
+   {
+    "id": "070002",
+    "minutes": 78.1
+   },
+   {
+    "id": "073300",
+    "minutes": 82.3
+   },
+   {
+    "id": "070025",
+    "minutes": 82.6
+   },
+   {
+    "id": "070017",
+    "minutes": 84.4
+   }
+  ]
+ },
+ {
+  "id": "070005",
+  "name": "Uconn Health Waterbury Hospital",
+  "state": "CT",
+  "address": "64 Robbins St",
+  "city": "Waterbury",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 221,
+  "lat": 41.558130118846,
+  "lon": -73.060108047316,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "070016",
+    "minutes": 3.7
+   },
+   {
+    "id": "070017",
+    "minutes": 22.2
+   },
+   {
+    "id": "070031",
+    "minutes": 22.5
+   },
+   {
+    "id": "070029",
+    "minutes": 23.7
+   },
+   {
+    "id": "070011",
+    "minutes": 27.6
+   },
+   {
+    "id": "070035",
+    "minutes": 30.4
+   },
+   {
+    "id": "070036",
+    "minutes": 34.2
+   },
+   {
+    "id": "070022",
+    "minutes": 35.3
+   },
+   {
+    "id": "07003F",
+    "minutes": 35.4
+   },
+   {
+    "id": "070033",
+    "minutes": 36.2
+   },
+   {
+    "id": "070020",
+    "minutes": 36.4
+   },
+   {
+    "id": "070028",
+    "minutes": 38.5
+   }
+  ]
+ },
+ {
+  "id": "070006",
+  "name": "Stamford Hospital",
+  "state": "CT",
+  "address": "One Hospital Plaza",
+  "city": "Stamford",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 204,
+  "lat": 41.0545138,
+  "lon": -73.5522992,
+  "geocoder": "nominatim",
+  "neighbors": [
+   {
+    "id": "070018",
+    "minutes": 11.7
+   },
+   {
+    "id": "070034",
+    "minutes": 16.7
+   },
+   {
+    "id": "070028",
+    "minutes": 36.2
+   },
+   {
+    "id": "070010",
+    "minutes": 38.4
+   },
+   {
+    "id": "070031",
+    "minutes": 52.1
+   },
+   {
+    "id": "07003F",
+    "minutes": 55.8
+   },
+   {
+    "id": "070033",
+    "minutes": 59.6
+   },
+   {
+    "id": "070022",
+    "minutes": 60.0
+   },
+   {
+    "id": "070016",
+    "minutes": 73.3
+   },
+   {
+    "id": "070005",
+    "minutes": 73.4
+   },
+   {
+    "id": "070017",
+    "minutes": 83.8
+   }
+  ]
+ },
+ {
+  "id": "070007",
+  "name": "Lawrence & Memorial Hospital",
+  "state": "CT",
+  "address": "365 Montauk Ave",
+  "city": "New London",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 126,
+  "lat": 41.337018669068,
+  "lon": -72.103676312485,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "070024",
+    "minutes": 26.4
+   },
+   {
+    "id": "410013",
+    "minutes": 28.1
+   },
+   {
+    "id": "070021",
+    "minutes": 49.8
+   },
+   {
+    "id": "070020",
+    "minutes": 52.2
+   },
+   {
+    "id": "410008",
+    "minutes": 52.9
+   },
+   {
+    "id": "410009",
+    "minutes": 60.7
+   },
+   {
+    "id": "070003",
+    "minutes": 61.8
+   },
+   {
+    "id": "070022",
+    "minutes": 62.8
+   },
+   {
+    "id": "07003F",
+    "minutes": 64.3
+   },
+   {
+    "id": "070017",
+    "minutes": 66.5
+   },
+   {
+    "id": "070035",
+    "minutes": 67.4
+   },
+   {
+    "id": "070027",
+    "minutes": 68.1
+   }
+  ]
+ },
+ {
+  "id": "070008",
+  "name": "Johnson Memorial Hospital",
+  "state": "CT",
+  "address": "201 Chestnut Hill Road",
+  "city": "Stafford Springs",
+  "edv": "low",
+  "edvReported": true,
+  "op18b": 180,
+  "lat": 41.977450966275,
+  "lon": -72.390215477799,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "220066",
+    "minutes": 27.1
+   },
+   {
+    "id": "220077",
+    "minutes": 27.5
+   },
+   {
+    "id": "070027",
+    "minutes": 31.8
+   },
+   {
+    "id": "220030",
+    "minutes": 32.8
+   },
+   {
+    "id": "220024",
+    "minutes": 36.9
+   },
+   {
+    "id": "220019",
+    "minutes": 38.3
+   },
+   {
+    "id": "070025",
+    "minutes": 40.9
+   },
+   {
+    "id": "073300",
+    "minutes": 40.9
+   },
+   {
+    "id": "070002",
+    "minutes": 41.0
+   },
+   {
+    "id": "070021",
+    "minutes": 41.5
+   },
+   {
+    "id": "220065",
+    "minutes": 44.8
+   },
+   {
+    "id": "070036",
+    "minutes": 52.2
+   }
+  ]
+ },
+ {
+  "id": "070010",
+  "name": "Bridgeport Hospital",
+  "state": "CT",
+  "address": "267 Grant Street",
+  "city": "Bridgeport",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 152,
+  "lat": 41.188839619392,
+  "lon": -73.165693295241,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "070028",
+    "minutes": 5.9
+   },
+   {
+    "id": "070031",
+    "minutes": 19.9
+   },
+   {
+    "id": "07003F",
+    "minutes": 22.2
+   },
+   {
+    "id": "070034",
+    "minutes": 24.9
+   },
+   {
+    "id": "070022",
+    "minutes": 26.4
+   },
+   {
+    "id": "070006",
+    "minutes": 38.3
+   },
+   {
+    "id": "070016",
+    "minutes": 41.1
+   },
+   {
+    "id": "070005",
+    "minutes": 41.3
+   },
+   {
+    "id": "070018",
+    "minutes": 43.5
+   },
+   {
+    "id": "070033",
+    "minutes": 50.0
+   },
+   {
+    "id": "070017",
+    "minutes": 50.3
+   },
+   {
+    "id": "070020",
+    "minutes": 59.7
+   }
+  ]
+ },
+ {
+  "id": "070011",
+  "name": "Charlotte Hungerford Hospital",
+  "state": "CT",
+  "address": "540 Litchfield St",
+  "city": "Torrington",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 146,
+  "lat": 41.790848889427,
+  "lon": -73.132690085185,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "070029",
+    "minutes": 26.9
+   },
+   {
+    "id": "070005",
+    "minutes": 27.0
+   },
+   {
+    "id": "070016",
+    "minutes": 29.1
+   },
+   {
+    "id": "070036",
+    "minutes": 37.7
+   },
+   {
+    "id": "070035",
+    "minutes": 39.5
+   },
+   {
+    "id": "070002",
+    "minutes": 41.5
+   },
+   {
+    "id": "070004",
+    "minutes": 42.6
+   },
+   {
+    "id": "073300",
+    "minutes": 45.7
+   },
+   {
+    "id": "070025",
+    "minutes": 45.9
+   },
+   {
+    "id": "070017",
+    "minutes": 46.5
+   },
+   {
+    "id": "070031",
+    "minutes": 47.1
+   },
+   {
+    "id": "070033",
+    "minutes": 54.8
+   }
+  ]
+ },
+ {
+  "id": "070016",
+  "name": "Saint Mary's Hospital",
+  "state": "CT",
+  "address": "56 Franklin Street",
+  "city": "Waterbury",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 238,
+  "lat": 41.5527794,
+  "lon": -73.0363478,
+  "geocoder": "nominatim",
+  "neighbors": [
+   {
+    "id": "070005",
+    "minutes": 3.6
+   },
+   {
+    "id": "070017",
+    "minutes": 20.0
+   },
+   {
+    "id": "070029",
+    "minutes": 21.4
+   },
+   {
+    "id": "070031",
+    "minutes": 22.7
+   },
+   {
+    "id": "070035",
+    "minutes": 28.1
+   },
+   {
+    "id": "070011",
+    "minutes": 29.3
+   },
+   {
+    "id": "070036",
+    "minutes": 32.0
+   },
+   {
+    "id": "070020",
+    "minutes": 34.2
+   },
+   {
+    "id": "070022",
+    "minutes": 35.6
+   },
+   {
+    "id": "07003F",
+    "minutes": 35.6
+   },
+   {
+    "id": "070033",
+    "minutes": 37.2
+   },
+   {
+    "id": "070028",
+    "minutes": 38.7
+   }
+  ]
+ },
+ {
+  "id": "070017",
+  "name": "Midstate Medical Center",
+  "state": "CT",
+  "address": "435 Lewis Avenue",
+  "city": "Meriden",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 212,
+  "lat": 41.550126874112,
+  "lon": -72.803716829568,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "070035",
+    "minutes": 16.2
+   },
+   {
+    "id": "070020",
+    "minutes": 16.9
+   },
+   {
+    "id": "070016",
+    "minutes": 19.4
+   },
+   {
+    "id": "070005",
+    "minutes": 22.1
+   },
+   {
+    "id": "070029",
+    "minutes": 23.8
+   },
+   {
+    "id": "073300",
+    "minutes": 24.4
+   },
+   {
+    "id": "070025",
+    "minutes": 24.6
+   },
+   {
+    "id": "070036",
+    "minutes": 27.1
+   },
+   {
+    "id": "070002",
+    "minutes": 27.5
+   },
+   {
+    "id": "070022",
+    "minutes": 30.4
+   },
+   {
+    "id": "07003F",
+    "minutes": 32.9
+   },
+   {
+    "id": "070027",
+    "minutes": 35.3
+   }
+  ]
+ },
+ {
+  "id": "070018",
+  "name": "Greenwich Hospital Association",
+  "state": "CT",
+  "address": "5 Perryridge Rd",
+  "city": "Greenwich",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 180,
+  "lat": 41.034894708519,
+  "lon": -73.629302176174,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "070006",
+    "minutes": 11.8
+   },
+   {
+    "id": "070034",
+    "minutes": 22.2
+   },
+   {
+    "id": "070028",
+    "minutes": 41.7
+   },
+   {
+    "id": "070010",
+    "minutes": 43.9
+   },
+   {
+    "id": "070031",
+    "minutes": 57.5
+   },
+   {
+    "id": "070033",
+    "minutes": 60.0
+   },
+   {
+    "id": "07003F",
+    "minutes": 61.2
+   },
+   {
+    "id": "070022",
+    "minutes": 65.5
+   },
+   {
+    "id": "070016",
+    "minutes": 78.7
+   },
+   {
+    "id": "070005",
+    "minutes": 78.9
+   },
+   {
+    "id": "070017",
+    "minutes": 89.2
+   }
+  ]
+ },
+ {
+  "id": "070020",
+  "name": "Middlesex Hospital",
+  "state": "CT",
+  "address": "28 Crescent St",
+  "city": "Middletown",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 154,
+  "lat": 41.5543991,
+  "lon": -72.6472261,
+  "geocoder": "nominatim",
+  "neighbors": [
+   {
+    "id": "070017",
+    "minutes": 17.2
+   },
+   {
+    "id": "070035",
+    "minutes": 19.2
+   },
+   {
+    "id": "070025",
+    "minutes": 25.5
+   },
+   {
+    "id": "073300",
+    "minutes": 25.5
+   },
+   {
+    "id": "070002",
+    "minutes": 26.9
+   },
+   {
+    "id": "070036",
+    "minutes": 28.8
+   },
+   {
+    "id": "070029",
+    "minutes": 31.7
+   },
+   {
+    "id": "070016",
+    "minutes": 33.7
+   },
+   {
+    "id": "070027",
+    "minutes": 33.8
+   },
+   {
+    "id": "070005",
+    "minutes": 36.4
+   },
+   {
+    "id": "070022",
+    "minutes": 40.8
+   },
+   {
+    "id": "07003F",
+    "minutes": 43.3
+   }
+  ]
+ },
+ {
+  "id": "070021",
+  "name": "Windham Community Memorial Hospital",
+  "state": "CT",
+  "address": "112 Mansfield Avenue",
+  "city": "Willimantic",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 137,
+  "lat": 41.717157722135,
+  "lon": -72.223939001746,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "070024",
+    "minutes": 30.0
+   },
+   {
+    "id": "070027",
+    "minutes": 30.6
+   },
+   {
+    "id": "070025",
+    "minutes": 41.4
+   },
+   {
+    "id": "073300",
+    "minutes": 41.4
+   },
+   {
+    "id": "070002",
+    "minutes": 41.5
+   },
+   {
+    "id": "070008",
+    "minutes": 41.9
+   },
+   {
+    "id": "070003",
+    "minutes": 43.0
+   },
+   {
+    "id": "070020",
+    "minutes": 47.8
+   },
+   {
+    "id": "070007",
+    "minutes": 48.9
+   },
+   {
+    "id": "220019",
+    "minutes": 50.4
+   },
+   {
+    "id": "070036",
+    "minutes": 52.7
+   },
+   {
+    "id": "070035",
+    "minutes": 54.9
+   }
+  ]
+ },
+ {
+  "id": "070022",
+  "name": "Yale-New Haven Hospital",
+  "state": "CT",
+  "address": "20 York St",
+  "city": "New Haven",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 212,
+  "lat": 41.3046035,
+  "lon": -72.9355941,
+  "geocoder": "nominatim",
+  "neighbors": [
+   {
+    "id": "07003F",
+    "minutes": 4.2
+   },
+   {
+    "id": "070031",
+    "minutes": 19.2
+   },
+   {
+    "id": "070010",
+    "minutes": 26.4
+   },
+   {
+    "id": "070028",
+    "minutes": 29.5
+   },
+   {
+    "id": "070017",
+    "minutes": 30.0
+   },
+   {
+    "id": "070016",
+    "minutes": 35.4
+   },
+   {
+    "id": "070005",
+    "minutes": 35.8
+   },
+   {
+    "id": "070020",
+    "minutes": 39.4
+   },
+   {
+    "id": "070035",
+    "minutes": 41.9
+   },
+   {
+    "id": "070029",
+    "minutes": 43.1
+   },
+   {
+    "id": "070034",
+    "minutes": 46.8
+   },
+   {
+    "id": "073300",
+    "minutes": 48.7
+   }
+  ]
+ },
+ {
+  "id": "070024",
+  "name": "William W Backus Hospital",
+  "state": "CT",
+  "address": "326 Washington St",
+  "city": "Norwich",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 181,
+  "lat": 41.5427325,
+  "lon": -72.0886873,
+  "geocoder": "nominatim",
+  "neighbors": [
+   {
+    "id": "070007",
+    "minutes": 27.6
+   },
+   {
+    "id": "070021",
+    "minutes": 30.8
+   },
+   {
+    "id": "410013",
+    "minutes": 35.7
+   },
+   {
+    "id": "070003",
+    "minutes": 44.7
+   },
+   {
+    "id": "070027",
+    "minutes": 52.4
+   },
+   {
+    "id": "070025",
+    "minutes": 52.5
+   },
+   {
+    "id": "073300",
+    "minutes": 52.6
+   },
+   {
+    "id": "070002",
+    "minutes": 53.3
+   },
+   {
+    "id": "070020",
+    "minutes": 55.6
+   },
+   {
+    "id": "410008",
+    "minutes": 60.1
+   },
+   {
+    "id": "410005",
+    "minutes": 62.3
+   },
+   {
+    "id": "41005F",
+    "minutes": 63.0
+   }
+  ]
+ },
+ {
+  "id": "070025",
+  "name": "Hartford Hospital",
+  "state": "CT",
+  "address": "80 Seymour Street",
+  "city": "Hartford",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 270,
+  "lat": 41.753898131932,
+  "lon": -72.680678122998,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "073300",
+    "minutes": 1.3
+   },
+   {
+    "id": "070002",
+    "minutes": 5.8
+   },
+   {
+    "id": "070036",
+    "minutes": 16.1
+   },
+   {
+    "id": "070027",
+    "minutes": 16.5
+   },
+   {
+    "id": "070035",
+    "minutes": 18.8
+   },
+   {
+    "id": "070017",
+    "minutes": 24.7
+   },
+   {
+    "id": "070020",
+    "minutes": 25.1
+   },
+   {
+    "id": "070029",
+    "minutes": 28.4
+   },
+   {
+    "id": "220066",
+    "minutes": 37.2
+   },
+   {
+    "id": "220077",
+    "minutes": 37.7
+   },
+   {
+    "id": "070016",
+    "minutes": 39.9
+   },
+   {
+    "id": "070021",
+    "minutes": 40.7
+   }
+  ]
+ },
+ {
+  "id": "070027",
+  "name": "Manchester Memorial Hospital",
+  "state": "CT",
+  "address": "71 Haynes St",
+  "city": "Manchester",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 218,
+  "lat": 41.781214150036,
+  "lon": -72.524779557014,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "070025",
+    "minutes": 17.1
+   },
+   {
+    "id": "073300",
+    "minutes": 17.2
+   },
+   {
+    "id": "070002",
+    "minutes": 17.2
+   },
+   {
+    "id": "070036",
+    "minutes": 28.5
+   },
+   {
+    "id": "070021",
+    "minutes": 29.8
+   },
+   {
+    "id": "070035",
+    "minutes": 30.6
+   },
+   {
+    "id": "070008",
+    "minutes": 31.7
+   },
+   {
+    "id": "070020",
+    "minutes": 34.2
+   },
+   {
+    "id": "070017",
+    "minutes": 36.2
+   },
+   {
+    "id": "070029",
+    "minutes": 40.4
+   },
+   {
+    "id": "220066",
+    "minutes": 42.2
+   },
+   {
+    "id": "220077",
+    "minutes": 42.7
+   }
+  ]
+ },
+ {
+  "id": "070028",
+  "name": "St Vincent's Medical Center",
+  "state": "CT",
+  "address": "2800 Main St",
+  "city": "Bridgeport",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 227,
+  "lat": 41.200139800929,
+  "lon": -73.202550634951,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "070010",
+    "minutes": 6.0
+   },
+   {
+    "id": "070031",
+    "minutes": 18.0
+   },
+   {
+    "id": "070034",
+    "minutes": 23.0
+   },
+   {
+    "id": "07003F",
+    "minutes": 25.0
+   },
+   {
+    "id": "070022",
+    "minutes": 29.3
+   },
+   {
+    "id": "070006",
+    "minutes": 36.5
+   },
+   {
+    "id": "070016",
+    "minutes": 39.2
+   },
+   {
+    "id": "070005",
+    "minutes": 39.3
+   },
+   {
+    "id": "070018",
+    "minutes": 41.7
+   },
+   {
+    "id": "070033",
+    "minutes": 48.0
+   },
+   {
+    "id": "070017",
+    "minutes": 49.7
+   },
+   {
+    "id": "070029",
+    "minutes": 59.1
+   }
+  ]
+ },
+ {
+  "id": "070029",
+  "name": "Bristol Hospital",
+  "state": "CT",
+  "address": "41 Brewster Rd",
+  "city": "Bristol",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 193,
+  "lat": 41.67636328988,
+  "lon": -72.934468567737,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "070035",
+    "minutes": 16.2
+   },
+   {
+    "id": "070036",
+    "minutes": 18.8
+   },
+   {
+    "id": "070016",
+    "minutes": 21.5
+   },
+   {
+    "id": "070005",
+    "minutes": 23.6
+   },
+   {
+    "id": "070017",
+    "minutes": 23.7
+   },
+   {
+    "id": "070011",
+    "minutes": 26.9
+   },
+   {
+    "id": "070002",
+    "minutes": 27.5
+   },
+   {
+    "id": "073300",
+    "minutes": 28.0
+   },
+   {
+    "id": "070025",
+    "minutes": 28.5
+   },
+   {
+    "id": "070020",
+    "minutes": 31.6
+   },
+   {
+    "id": "070027",
+    "minutes": 40.3
+   },
+   {
+    "id": "070022",
+    "minutes": 42.9
+   }
+  ]
+ },
+ {
+  "id": "070031",
+  "name": "Griffin Hospital",
+  "state": "CT",
+  "address": "130 Division St",
+  "city": "Derby",
+  "edv": "medium",
+  "edvReported": true,
+  "op18b": 162,
+  "lat": 41.3364349,
+  "lon": -73.0905123,
+  "geocoder": "nominatim",
+  "neighbors": [
+   {
+    "id": "07003F",
+    "minutes": 17.6
+   },
+   {
+    "id": "070028",
+    "minutes": 18.0
+   },
+   {
+    "id": "070022",
+    "minutes": 19.4
+   },
+   {
+    "id": "070010",
+    "minutes": 20.6
+   },
+   {
+    "id": "070016",
+    "minutes": 22.8
+   },
+   {
+    "id": "070005",
+    "minutes": 23.0
+   },
+   {
+    "id": "070034",
+    "minutes": 38.2
+   },
+   {
+    "id": "070017",
+    "minutes": 39.3
+   },
+   {
+    "id": "070029",
+    "minutes": 42.7
+   },
+   {
+    "id": "070033",
+    "minutes": 44.0
+   },
+   {
+    "id": "070035",
+    "minutes": 47.8
+   },
+   {
+    "id": "070011",
+    "minutes": 48.1
+   }
+  ]
+ },
+ {
+  "id": "070033",
+  "name": "Danbury Hospital",
+  "state": "CT",
+  "address": "24 Hospital Ave",
+  "city": "Danbury",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 207,
+  "lat": 41.406172579753,
+  "lon": -73.446009898541,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "070005",
+    "minutes": 36.0
+   },
+   {
+    "id": "070016",
+    "minutes": 36.7
+   },
+   {
+    "id": "070031",
+    "minutes": 44.0
+   },
+   {
+    "id": "070034",
+    "minutes": 44.5
+   },
+   {
+    "id": "070028",
+    "minutes": 48.6
+   },
+   {
+    "id": "070010",
+    "minutes": 51.2
+   },
+   {
+    "id": "070017",
+    "minutes": 54.0
+   },
+   {
+    "id": "070011",
+    "minutes": 54.8
+   },
+   {
+    "id": "070029",
+    "minutes": 57.2
+   },
+   {
+    "id": "07003F",
+    "minutes": 58.5
+   },
+   {
+    "id": "070006",
+    "minutes": 58.9
+   },
+   {
+    "id": "070022",
+    "minutes": 60.3
+   }
+  ]
+ },
+ {
+  "id": "070034",
+  "name": "Norwalk Hospital",
+  "state": "CT",
+  "address": "24 Stevens Street",
+  "city": "Norwalk",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 194,
+  "lat": 41.110683917702,
+  "lon": -73.420488009957,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "070006",
+    "minutes": 17.0
+   },
+   {
+    "id": "070018",
+    "minutes": 22.2
+   },
+   {
+    "id": "070028",
+    "minutes": 23.7
+   },
+   {
+    "id": "070010",
+    "minutes": 25.9
+   },
+   {
+    "id": "070031",
+    "minutes": 39.5
+   },
+   {
+    "id": "07003F",
+    "minutes": 43.2
+   },
+   {
+    "id": "070033",
+    "minutes": 45.2
+   },
+   {
+    "id": "070022",
+    "minutes": 47.5
+   },
+   {
+    "id": "070016",
+    "minutes": 60.7
+   },
+   {
+    "id": "070005",
+    "minutes": 60.9
+   },
+   {
+    "id": "070017",
+    "minutes": 71.3
+   },
+   {
+    "id": "070029",
+    "minutes": 80.6
+   }
+  ]
+ },
+ {
+  "id": "070035",
+  "name": "The Hospital of Central Connecticut",
+  "state": "CT",
+  "address": "100 Grand Street",
+  "city": "New Britain",
+  "edv": "very high",
+  "edvReported": true,
+  "op18b": 166,
+  "lat": 41.662055632927,
+  "lon": -72.785388382624,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "070036",
+    "minutes": 14.5
+   },
+   {
+    "id": "070029",
+    "minutes": 16.1
+   },
+   {
+    "id": "070017",
+    "minutes": 16.1
+   },
+   {
+    "id": "073300",
+    "minutes": 18.3
+   },
+   {
+    "id": "070025",
+    "minutes": 18.5
+   },
+   {
+    "id": "070002",
+    "minutes": 18.6
+   },
+   {
+    "id": "070020",
+    "minutes": 19.2
+   },
+   {
+    "id": "070016",
+    "minutes": 27.6
+   },
+   {
+    "id": "070027",
+    "minutes": 29.7
+   },
+   {
+    "id": "070005",
+    "minutes": 30.3
+   },
+   {
+    "id": "070011",
+    "minutes": 39.5
+   },
+   {
+    "id": "070022",
+    "minutes": 41.9
+   }
+  ]
+ },
+ {
+  "id": "070036",
+  "name": "John Dempsey Hospital of the University of Connect",
+  "state": "CT",
+  "address": "263 Farmington Ave",
+  "city": "Farmington",
+  "edv": "high",
+  "edvReported": true,
+  "op18b": 254,
+  "lat": 41.7334455,
+  "lon": -72.7923453,
+  "geocoder": "nominatim",
+  "neighbors": [
+   {
+    "id": "070002",
+    "minutes": 13.8
+   },
+   {
+    "id": "070035",
+    "minutes": 14.5
+   },
+   {
+    "id": "073300",
+    "minutes": 15.1
+   },
+   {
+    "id": "070025",
+    "minutes": 16.2
+   },
+   {
+    "id": "070029",
+    "minutes": 19.0
+   },
+   {
+    "id": "070017",
+    "minutes": 26.4
+   },
+   {
+    "id": "070027",
+    "minutes": 28.3
+   },
+   {
+    "id": "070020",
+    "minutes": 28.8
+   },
+   {
+    "id": "070016",
+    "minutes": 32.0
+   },
+   {
+    "id": "070005",
+    "minutes": 34.7
+   },
+   {
+    "id": "070011",
+    "minutes": 37.9
+   },
+   {
+    "id": "220066",
+    "minutes": 49.4
+   }
+  ]
+ },
+ {
+  "id": "07003F",
+  "name": "West Haven VA Medical Center",
+  "state": "CT",
+  "address": "950 Campbell Avenue",
+  "city": "West Haven",
+  "edv": "low",
+  "edvReported": false,
+  "op18b": null,
+  "lat": 41.284682926489,
+  "lon": -72.957475075687,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "070022",
+    "minutes": 4.4
+   },
+   {
+    "id": "070031",
+    "minutes": 17.7
+   },
+   {
+    "id": "070010",
+    "minutes": 22.1
+   },
+   {
+    "id": "070028",
+    "minutes": 25.3
+   },
+   {
+    "id": "070017",
+    "minutes": 33.5
+   },
+   {
+    "id": "070016",
+    "minutes": 35.6
+   },
+   {
+    "id": "070005",
+    "minutes": 35.9
+   },
+   {
+    "id": "070034",
+    "minutes": 42.5
+   },
+   {
+    "id": "070020",
+    "minutes": 43.0
+   },
+   {
+    "id": "070035",
+    "minutes": 45.4
+   },
+   {
+    "id": "070029",
+    "minutes": 46.3
+   },
+   {
+    "id": "070036",
+    "minutes": 52.1
+   }
+  ]
+ },
+ {
+  "id": "073300",
+  "name": "Connecticut Childrens Medical Center",
+  "state": "CT",
+  "address": "282 Washington Street",
+  "city": "Hartford",
+  "edv": "low",
+  "edvReported": false,
+  "op18b": null,
+  "lat": 41.754072038181,
+  "lon": -72.68268600566,
+  "geocoder": "census",
+  "neighbors": [
+   {
+    "id": "070025",
+    "minutes": 2.0
+   },
+   {
+    "id": "070002",
+    "minutes": 5.4
+   },
+   {
+    "id": "070036",
+    "minutes": 15.6
+   },
+   {
+    "id": "070027",
+    "minutes": 16.8
+   },
+   {
+    "id": "070035",
+    "minutes": 19.1
+   },
+   {
+    "id": "070017",
+    "minutes": 25.1
+   },
+   {
+    "id": "070020",
+    "minutes": 25.3
+   },
+   {
+    "id": "070029",
+    "minutes": 27.9
+   },
+   {
+    "id": "220066",
+    "minutes": 37.4
+   },
+   {
+    "id": "220077",
+    "minutes": 38.0
+   },
+   {
+    "id": "070016",
+    "minutes": 39.5
+   },
+   {
+    "id": "070021",
+    "minutes": 41.0
+   }
+  ]
+ }
+]
