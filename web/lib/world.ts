@@ -7,7 +7,7 @@ import { useHospitals } from "./store";
 
 let roads: Promise<Highways> | undefined;
 
-/** The sandbox lives in the URL next to the rest of the scenario. */
+
 export function useWorld() {
   const base = useHospitals();
   const params = useSearchParams();

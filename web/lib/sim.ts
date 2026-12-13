@@ -1,32 +1,48 @@
 import type { Hospital, Move, Result, Scenario } from "./types.ts";
 
-// ASSUMPTIONS, not yet checked against a source. The UI shows them as such.
+
 export const EDV_YEARLY_VISITS = { low: 10_000, medium: 30_000, high: 50_000, "very high": 70_000 };
 export const AMBULANCE_SHARE = 0.15;
 export const NEIGHBORS_USED = 8;
 export const MAX_MINUTES = 90;
 export const LOCAL_MINUTES = 45;
-export const FAR_MINUTES = 300; // nobody is driven farther than this, however full the map is
+export const FAR_MINUTES = 300; 
 
-/** Ambulance arrivals a hospital gets on a normal day. */
+type Drive = { minutes: number; path: string[] };
+const publicDriveCache = new WeakMap<Map<string, Hospital>, Map<string, Map<string, Drive>>>();
+const graphDriveCache = new WeakMap<Hospital[], Map<string, Map<string, Drive>>>();
+const MAX_CACHED_DRIVE_SOURCES = 16;
+
+const readDriveCache = (cache: Map<string, Map<string, Drive>>, from: string) => {
+  const result = cache.get(from);
+  if (!result) return undefined;
+  cache.delete(from);
+  cache.set(from, result);
+  return result;
+};
+
+const writeDriveCache = (cache: Map<string, Map<string, Drive>>, from: string, result: Map<string, Drive>) => {
+  cache.delete(from);
+  cache.set(from, result);
+  if (cache.size > MAX_CACHED_DRIVE_SOURCES) cache.delete(cache.keys().next().value!);
+};
+
+
 export const dailyAmbulances = (h: Hospital) => (EDV_YEARLY_VISITS[h.edv] / 365) * AMBULANCE_SHARE;
 
 const reachable = (h: Hospital, closed: Set<string>, slow: number) =>
   h.neighbors
-    // reach is judged on the normal drive: bad roads make a trip longer, they do not strand the patient
+    
     .filter((n) => !closed.has(n.id) && (n.base ?? n.minutes) <= MAX_MINUTES)
     .map((n) => ({ id: n.id, minutes: n.minutes * (1 + slow) }));
 
-/** Patients above normal a hospital can take before it diverts. */
+
 const spare = (h: Hospital, s: Scenario) =>
-  Math.max(0, s.threshold - s.demand - (h.surge ?? 0)) * dailyAmbulances(h) * (s.hours / 24);
+  Math.max(0, s.threshold - s.demand - (h.surge ?? 0)) * dailyAmbulances(h) * ((s.hours ?? 24) / 24);
 
-const displacedFrom = (h: Hospital, s: Scenario) => dailyAmbulances(h) * (s.hours / 24) * (1 + s.demand + (h.surge ?? 0));
+const displacedFrom = (h: Hospital, s: Scenario) => dailyAmbulances(h) * ((s.hours ?? 24) / 24) * (1 + s.demand + (h.surge ?? 0));
 
-/**
- * Cascade: ambulances from offline hospitals split over open neighbors, weighted
- * by size / drive time squared. A full hospital passes on only the excess.
- */
+
 export function runScenario(hospitals: Hospital[], s: Scenario): Result {
   const byId = new Map(hospitals.map((h) => [h.id, h]));
   const offline = new Set(s.offline.filter((id) => byId.has(id)));
@@ -36,7 +52,7 @@ export function runScenario(hospitals: Hospital[], s: Scenario): Result {
   let unserved = 0;
   let queue = [...offline].map((id) => [id, displacedFrom(byId.get(id)!, s)] as const);
 
-  // Every pass marks at least one more hospital full, so this ends.
+  
   for (let wave = 1; queue.length; wave++) {
     const closed = new Set([...offline, ...full]);
     for (const [from, patients] of queue) {
@@ -66,38 +82,98 @@ export function runScenario(hospitals: Hospital[], s: Scenario): Result {
   return { moves, overloaded: [...full], unserved };
 }
 
-/**
- * Quickest drive from one hospital to every other, hopping along the cached roads.
- * A far drive is the sum of legs between hospitals, so it runs a little long.
- */
-export function drives(byId: Map<string, Hospital>, from: string) {
-  const best = new Map([[from, { minutes: 0, path: [from] }]]);
-  const todo = new Set([from]);
-  while (todo.size) {
-    let at = "";
-    for (const id of todo) if (!at || best.get(id)!.minutes < best.get(at)!.minutes) at = id;
-    todo.delete(at);
+
+function calculateDrives(byId: Map<string, Hospital>, from: string) {
+  type Best = Drive & { order: number };
+  type Node = { id: string; minutes: number; order: number };
+  const best = new Map<string, Best>([[from, { minutes: 0, path: [from], order: 0 }]]);
+  const heap: Node[] = [{ id: from, minutes: 0, order: 0 }];
+  const settled = new Set<string>();
+  let nextOrder = 1;
+  const insert = (node: Node) => {
+    heap.push(node);
+    let i = heap.length - 1;
+    while (i > 0) {
+      const p = (i - 1) >> 1;
+      if (heap[p].minutes < node.minutes || (heap[p].minutes === node.minutes && heap[p].order <= node.order)) break;
+      heap[i] = heap[p];
+      i = p;
+    }
+    heap[i] = node;
+  };
+  const pop = () => {
+    const root = heap[0];
+    const last = heap.pop();
+    if (heap.length && last) {
+      let i = 0;
+      for (;;) {
+        const left = i * 2 + 1;
+        if (left >= heap.length) break;
+        const right = left + 1;
+        let child = left;
+        if (right < heap.length &&
+            (heap[right].minutes < heap[left].minutes ||
+              (heap[right].minutes === heap[left].minutes && heap[right].order < heap[left].order)))
+          child = right;
+        if (heap[child].minutes > last.minutes ||
+            (heap[child].minutes === last.minutes && heap[child].order >= last.order)) break;
+        heap[i] = heap[child];
+        i = child;
+      }
+      heap[i] = last;
+    }
+    return root!;
+  };
+  while (heap.length) {
+    const node = pop();
+    if (
+      settled.has(node.id) ||
+      best.get(node.id)?.minutes !== node.minutes ||
+      best.get(node.id)?.order !== node.order
+    )
+      continue;
+    settled.add(node.id);
+    const at = node.id;
     const here = best.get(at)!;
     for (const n of byId.get(at)!.neighbors) {
       if (!byId.has(n.id)) continue;
       const minutes = here.minutes + n.minutes;
-      if (minutes > FAR_MINUTES || minutes >= (best.get(n.id)?.minutes ?? Infinity)) continue;
-      best.set(n.id, { minutes, path: [...here.path, n.id] });
-      todo.add(n.id);
+      const previous = best.get(n.id);
+      if (minutes > FAR_MINUTES || minutes >= (previous?.minutes ?? Infinity)) continue;
+      const order = previous?.order ?? nextOrder++;
+      best.set(n.id, { minutes, path: [...here.path, n.id], order });
+      insert({ id: n.id, minutes, order });
     }
   }
   best.delete(from);
-  return best;
+  return new Map([...best].map(([id, d]) => [id, { minutes: d.minutes, path: [...d.path] }]));
 }
 
-/**
- * Reroute plan: share the load across all the local hospitals so each keeps headroom,
- * going as far as it takes to stay under the overload line. Only when no hospital
- * has room does anyone go past it. `pinned` are hand-placed ambulances; they stay,
- * even past the line, and only the rest is filled.
- * Shares by spare room, not a true optimum of drive time.
- * Swap in the linear program from sim/reroutePlan when it exists.
- */
+export function drives(byId: Map<string, Hospital>, from: string) {
+  let fromCache = publicDriveCache.get(byId);
+  if (!fromCache) publicDriveCache.set(byId, (fromCache = new Map()));
+  const cached = readDriveCache(fromCache, from);
+  if (cached)
+    return new Map([...cached].map(([id, d]) => [id, { minutes: d.minutes, path: [...d.path] }]));
+  const result = calculateDrives(byId, from);
+  const stored = new Map([...result].map(([id, d]) => [id, { minutes: d.minutes, path: [...d.path] }]));
+  writeDriveCache(fromCache, from, stored);
+  return new Map([...stored].map(([id, d]) => [id, { minutes: d.minutes, path: [...d.path] }]));
+}
+
+function cachedGraphDrives(hospitals: Hospital[], byId: Map<string, Hospital>, from: string) {
+  let fromCache = graphDriveCache.get(hospitals);
+  if (!fromCache) graphDriveCache.set(hospitals, (fromCache = new Map()));
+  const cached = readDriveCache(fromCache, from);
+  if (cached)
+    return new Map([...cached].map(([id, d]) => [id, { minutes: d.minutes, path: [...d.path] }]));
+  const result = calculateDrives(byId, from);
+  const stored = new Map([...result].map(([id, d]) => [id, { minutes: d.minutes, path: [...d.path] }]));
+  writeDriveCache(fromCache, from, stored);
+  return new Map([...stored].map(([id, d]) => [id, { minutes: d.minutes, path: [...d.path] }]));
+}
+
+
 export function reroutePlan(
   hospitals: Hospital[],
   s: Scenario,
@@ -109,7 +185,7 @@ export function reroutePlan(
   const room = new Map(hospitals.map((h) => [h.id, spare(h, s)]));
   const pairs = [...offline]
     .flatMap((from) =>
-      [...drives(byId, from)]
+      [...cachedGraphDrives(hospitals, byId, from)]
         .filter(([id]) => !offline.has(id))
         .map(([id, d]) => ({ from, id, minutes: d.minutes * (1 + s.roadSlowdown), path: d.path })),
     )
@@ -117,8 +193,9 @@ export function reroutePlan(
   const moves: Move[] = [];
   const over = new Set<string>();
   const place = (p: (typeof pairs)[number], wanted: number) => {
-    const patients = Math.min(left.get(p.from)!, wanted);
-    if (patients <= 1e-9) return;
+    if (!Number.isFinite(wanted)) return;
+    const patients = Math.min(left.get(p.from)!, Math.max(0, wanted));
+    if (!Number.isFinite(patients) || patients <= 1e-9) return;
     left.set(p.from, left.get(p.from)! - patients);
     room.set(p.id, room.get(p.id)! - patients);
     if (room.get(p.id)! < -1e-9) over.add(p.id);
@@ -130,8 +207,8 @@ export function reroutePlan(
     const p = pairs.find((x) => x.from === pin.from && x.id === pin.to);
     if (p) place(p, pin.patients);
   }
-  // every local hospital takes the same fraction of its spare room, so none is pushed to the edge.
-  // "local" widens only until that fraction is half or less.
+  
+  
   for (const from of offline) {
     const open = pairs.filter((p) => p.from === from && room.get(p.id)! > 1e-9);
     const wanted = left.get(from)!;
@@ -146,21 +223,22 @@ export function reroutePlan(
     const share = Math.min(1, wanted / free);
     for (const p of local) place(p, room.get(p.id)! * share);
   }
-  for (const p of pairs) place(p, Math.max(0, room.get(p.id)!)); // rounding leftovers
-  // no room anywhere: the patients still have to go, so every local hospital goes over by the same amount
+  for (const p of pairs) place(p, Math.max(0, room.get(p.id)!)); 
+  
   for (const from of offline) {
     const mine = pairs.filter((p) => p.from === from);
     const close = mine.filter((p) => p.minutes <= LOCAL_MINUTES * (1 + s.roadSlowdown));
     const local = close.length ? close : mine;
     const size = local.reduce((a, p) => a + dailyAmbulances(byId.get(p.id)!), 0);
     const rest = left.get(from)!;
+    if (size <= 0) continue;
     for (const p of local) place(p, (rest * dailyAmbulances(byId.get(p.id)!)) / size);
   }
   const unserved = [...left.values()].reduce((a, b) => a + b, 0);
   return { moves, overloaded: [...over], unserved: unserved < 1e-9 ? 0 : unserved };
 }
 
-/** Ambulances a day each hospital ends up absorbing. A full one holds only its spare room. */
+
 export function received(result: Result, hospitals: Hospital[], s: Scenario) {
   const net = new Map<string, number>();
   for (const m of result.moves) net.set(m.to, (net.get(m.to) ?? 0) + m.patients);
@@ -169,56 +247,8 @@ export function received(result: Result, hospitals: Hospital[], s: Scenario) {
   return net;
 }
 
-/** ASSUMPTION: relative ambulance arrivals by hour, midnight first, with a daytime peak. Not yet sourced. */
-export const HOURLY_ARRIVALS = [
-  2, 1.6, 1.4, 1.3, 1.4, 1.8, 2.6, 3.6, 4.6, 5.5, 6, 6.1, 6, 5.9, 5.8, 5.8, 5.9, 6, 5.8, 5.4, 4.8, 4, 3.2, 2.5,
-];
-const DAY = HOURLY_ARRIVALS.reduce((a, b) => a + b, 0);
 
-/** Share of the day's ambulances that have arrived by this hour (0 to 24). */
-export function arrivedBy(hour: number) {
-  const t = Math.min(24, Math.max(0, hour));
-  const whole = Math.floor(t);
-  const done = HOURLY_ARRIVALS.slice(0, whole).reduce((a, b) => a + b, 0);
-  return (done + (HOURLY_ARRIVALS[whole] ?? 0) * (t - whole)) / DAY;
-}
-
-/**
- * The day's cascade as it stands at one hour: who is full (red), who has used half
- * their spare room (yellow), and which diversions are under way.
- */
-export function clockState(hospitals: Hospital[], result: Result, s: Scenario, hour: number) {
-  const f = arrivedBy(hour);
-  const inbound = new Map<string, number>();
-  for (const m of result.moves) inbound.set(m.to, (inbound.get(m.to) ?? 0) + m.patients);
-  const over = new Set(result.overloaded);
-  const full: string[] = [];
-  const near: string[] = [];
-  for (const h of hospitals) {
-    const got = (inbound.get(h.id) ?? 0) * f;
-    if (got <= 0) continue;
-    const room = spare(h, s);
-    if (over.has(h.id) && got >= room - 1e-9) full.push(h.id);
-    else if (got >= room / 2) near.push(h.id);
-  }
-  const offline = new Set(s.offline);
-  const moves = f > 0 ? result.moves.filter((m) => offline.has(m.from) || full.includes(m.from)) : [];
-  return { full, near, moves };
-}
-
-/** Patient-weighted drive per displaced ambulance, counting every leg when it is passed on. */
 export function averageDrive(r: Result) {
   const delivered = r.moves.filter((m) => m.wave === 1).reduce((a, m) => a + m.patients, 0);
   return delivered ? r.moves.reduce((a, m) => a + m.patients * m.addedMinutes, 0) / delivered : 0;
-}
-
-/** NH hospitals by the damage of losing each one: hospitals filled, then unserved, then drive. */
-export function rankCritical(hospitals: Hospital[], s: Scenario) {
-  return hospitals
-    .filter((h) => h.state === "NH")
-    .map((h) => {
-      const r = runScenario(hospitals, { ...s, offline: [h.id] });
-      return { id: h.id, full: r.overloaded.length, unserved: r.unserved, drive: averageDrive(r) };
-    })
-    .sort((a, b) => b.full - a.full || b.unserved - a.unserved || b.drive - a.drive);
 }
