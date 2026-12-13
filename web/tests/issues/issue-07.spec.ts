@@ -52,12 +52,12 @@ test("[BUG-02-03] clicking Catholic at the offline fit opens Catholic, not Ellio
     "Concord Hospital-Laconia, Open",
     "Concord Hospital-Franklin, Open",
   ]) {
-    await page.getByRole("button", { name: label, exact: true }).click();
+    await page.getByRole("button", { name: new RegExp(`^${label.replace(", Open", ",")}`) }).click();
     await page.getByRole("button", { name: "Take offline", exact: true }).click();
     await expect(page.getByRole("heading", { name: /\d+ hospitals? offline/ })).toBeVisible();
   }
 
-  await clickPinCenter(page, "Catholic Medical Center, Open");
+  await clickPinCenter(page, /^Catholic Medical Center,/); // it may already be taking extras
   await expect.poll(() => param(page, "sel")).toBe(CATHOLIC);
   await expect(page.getByRole("heading", { name: "Catholic Medical Center", exact: true })).toBeVisible();
   expect(param(page, "sel")).not.toBe(ELLIOT);
@@ -86,7 +86,9 @@ test("[BUG-07-02] each Wiregrass pin can be opened with a pointer click", async 
 
   const opened = new Set<string>();
   for (let i = 0; i < 2; i++) {
-    const box = await pins.nth(i).boundingBox();
+    // pick by screen position: rebuilt markers change DOM order
+    const boxes = (await Promise.all([0, 1].map((n) => pins.nth(n).boundingBox()))).sort((p, q) => p!.x - q!.x);
+    const box = boxes[i];
     expect(box).not.toBeNull();
     await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2);
     await expect.poll(() => param(page, "sel")).toMatch(/010062|011309/);
@@ -120,6 +122,6 @@ test("[BUG-07-01] Tuba City's hospital pin sits in Tuba City, not Kayenta", asyn
   await page.getByRole("button", { name: "Take offline", exact: true }).click();
   await expect(page.getByRole("heading", { name: "1 hospital offline" })).toBeVisible();
   await page.getByRole("button", { name: "Plan it for me", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Plan again", exact: true })).toBeVisible({ timeout: 15000 });
+  await expect(page.getByRole("button", { name: "Start over", exact: true })).toBeVisible({ timeout: 15000 });
   await expect(page.getByText(/0 min drive/i)).toHaveCount(0);
 });

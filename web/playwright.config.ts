@@ -16,7 +16,7 @@ export default defineConfig({
     { name: "mobile", use: { ...devices["Desktop Chrome"], viewport: { width: 375, height: 812 } } },
   ],
   webServer: {
-    command: "python -m http.server 4173 --directory out",
+    command: "node tests/issues/server.mjs 4173",
     url: "http://127.0.0.1:4173",
     reuseExistingServer: true,
   },

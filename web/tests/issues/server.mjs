@@ -17,4 +17,4 @@ createServer({ maxHeaderSize: 1 << 18 }, async (req, res) => {
   } catch {
     res.writeHead(404).end();
   }
-}).listen(4174, "127.0.0.1");
+}).listen(Number(process.argv[2] || 4174), "127.0.0.1");

@@ -10,7 +10,7 @@ const slider = (from: string, to: string) => `[id="${from}-${to}"]`;
 test("[BUG-03-01] slider row tenths sum to the placed headline total", async ({ page }) => {
   await open(page, `?off=${CONCORD},${LACONIA}`);
   await page.getByRole("button", { name: "Plan it for me", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Plan again", exact: true })).toBeVisible({ timeout: 30000 });
+  await expect(page.getByRole("button", { name: "Start over", exact: true })).toBeVisible({ timeout: 30000 });
 
   const headline = await page.getByText(/of .+ ambulances a day placed/i).innerText();
   const placed = Number(headline.match(/([\d.]+)\s+of/)?.[1]);
@@ -42,7 +42,7 @@ test("[BUG-04-01] ArrowLeft lowers a slider pinned at the full total", async ({ 
 test("[BUG-04-01a] plan URL stores one decimal matching the slider step", async ({ page }) => {
   await open(page, `?off=${CONCORD}`);
   await page.getByRole("button", { name: "Plan it for me", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Plan again", exact: true })).toBeVisible({ timeout: 30000 });
+  await expect(page.getByRole("button", { name: "Start over", exact: true })).toBeVisible({ timeout: 30000 });
 
   const plan = (param(page, "plan") ?? "").replaceAll("%3A", ":");
   expect(plan.length).toBeGreaterThan(0);
@@ -113,9 +113,6 @@ test("[UX-04c] One more steps by one tenth", async ({ page }) => {
 
 test("[UX-04d] headline names the hospital when exactly one is over its limit", async ({ page }) => {
   await open(page, `?off=${CONCORD}&plan=${CONCORD}:${FRANKLIN}:3`);
-  await page.getByRole("button", { name: "Plan it for me", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Plan again", exact: true })).toBeVisible({ timeout: 30000 });
-
   const over = page.locator(".plan b.red");
   await expect(over).toBeVisible();
   await expect(over).toContainText(/Franklin/i);

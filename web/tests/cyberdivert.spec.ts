@@ -71,7 +71,7 @@ test("offline hospital, plan controls, clear, and bring back online", async ({ p
   await expect(page).toHaveURL(/off=/);
 
   await page.getByRole("button", { name: "Plan it for me" }).click();
-  await expect(page.getByRole("button", { name: "Plan again" })).toBeVisible({ timeout: 5000 });
+  await expect(page.getByRole("button", { name: "Start over" })).toBeVisible({ timeout: 5000 });
   await expect(page).toHaveURL(/plan=/);
 
   const planRanges = page.locator(".plan input[type=range]");
@@ -106,6 +106,7 @@ test("every sandbox event adds and removes as circle and rectangle", async ({ pa
       await page.mouse.up();
 
       await expect(page).toHaveURL(/ev=/);
+      await openSandbox(page);
       await expect(page.getByRole("button", { name: `Remove ${name}` })).toBeVisible();
 
       const strength = page.locator(".popover.sandbox input[type=range]").first();

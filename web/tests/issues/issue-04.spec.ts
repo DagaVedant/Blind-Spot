@@ -25,7 +25,7 @@ test("[BUG-01-01] bringing a hospital back clears its plan for the next offline"
   await page.getByRole("button", { name: "Take offline", exact: true }).click();
   await expect(page.getByRole("heading", { name: "1 hospital offline" })).toBeVisible();
   await page.getByRole("button", { name: "Plan it for me", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Plan again", exact: true })).toBeVisible({ timeout: 15000 });
+  await expect(page.getByRole("button", { name: "Start over", exact: true })).toBeVisible({ timeout: 15000 });
 
   await page.getByLabel("Concord Hospital, Offline").click();
   await page.getByRole("button", { name: "Bring back online", exact: true }).click();
@@ -60,7 +60,7 @@ test("[BUG-04-03a] taking a receiving hospital offline drops it from the plan", 
   await open(page, `?off=${CONCORD}`);
   await expect(page.getByRole("heading", { name: "1 hospital offline" })).toBeVisible();
   await page.getByRole("button", { name: "Plan it for me", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Plan again", exact: true })).toBeVisible({ timeout: 15000 });
+  await expect(page.getByRole("button", { name: "Start over", exact: true })).toBeVisible({ timeout: 15000 });
   expect(param(page, "plan") ?? "").toContain(`:${LAWRENCE}:`);
 
   await page.getByRole("button", { name: /Merrimack Health Lawrence Hospital,/ }).click();
@@ -89,7 +89,7 @@ test("[BUG-06-05] empty line= uses the default capacity, not 10%", async ({ page
   await open(page, `?off=${CONCORD}&line=&flu=&snow=`);
   await expect(page.getByRole("heading", { name: "1 hospital offline" })).toBeVisible();
   await expect(
-    page.getByRole("listitem").filter({ hasText: "Catholic Medical Center" }).getByText(/Room for 2\.5 more/i),
+    page.getByRole("listitem").filter({ hasText: "Catholic Medical Center" }).getByText(/Room for 2\.[45] more/i) // slider room is rounded down to tenths,
   ).toBeVisible();
 });
 

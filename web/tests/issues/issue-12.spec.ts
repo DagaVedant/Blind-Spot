@@ -83,9 +83,15 @@ test("[LAG-04] opening view fetches at most 40 route files before Concord's pin"
 });
 
 test("[LAG-05] ambulances pause while the planning overlay is up", async ({ page }) => {
+  // hold the short planning overlay open long enough to sample two frames
+  await page.addInitScript(() => {
+    const real = window.setTimeout.bind(window);
+    window.setTimeout = ((fn: TimerHandler, ms?: number, ...rest: unknown[]) =>
+      real(fn, ms === 100 ? 5000 : ms, ...rest)) as typeof window.setTimeout;
+  });
   await open(page, `?off=${CONCORD}`);
   await page.getByRole("button", { name: "Plan it for me", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText(/optimizing|planning/i);
+  await expect(page.locator(".thinking")).toContainText(/optimizing|planning/i);
   await expect.poll(async () => (await canvasInk(page)).ink, { timeout: 10000 }).toBeGreaterThan(0);
   const first = await canvasInk(page);
   await page.waitForTimeout(500);
@@ -156,7 +162,7 @@ test("[LAG-12] selecting Laconia keeps Concord's offline pin mounted", async ({ 
   await expect(concord).toBeVisible();
   const node = await concord.elementHandle();
   expect(node).not.toBeNull();
-  await page.getByLabel("Concord Hospital-Laconia, Open").click();
+  await page.getByLabel(/^Concord Hospital-Laconia,/).click() // it may already be taking extras;
   await expect(page.getByRole("button", { name: "Take offline", exact: true })).toBeVisible();
   expect(await node!.evaluate((el) => el.isConnected)).toBe(true);
   expect(await page.getByLabel("Concord Hospital, Offline").evaluate((el, n) => el === n, node)).toBe(true);

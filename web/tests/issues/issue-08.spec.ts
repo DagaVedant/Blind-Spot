@@ -156,7 +156,7 @@ test("[UI-03] offline pins stay readable over yellow receiver halos", async ({ p
   await open(page, `?off=${FIFTEEN}`);
   await expect(page.getByRole("heading", { name: /15 hospitals offline/i })).toBeVisible();
   await page.getByRole("button", { name: "Plan it for me", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Plan again", exact: true })).toBeVisible({ timeout: 60000 });
+  await expect(page.getByRole("button", { name: "Start over", exact: true })).toBeVisible({ timeout: 60000 });
 
   const info = await haloInfo(page);
   expect(info.offlinePx).toBeGreaterThan(0);
@@ -199,7 +199,7 @@ test("[UI-07] zoomed-out hospital dots are colored by state", async ({ page }) =
 test("[UI-10] taking-extra pins are not the same shape as open pins", async ({ page }) => {
   await open(page, `?off=${CONCORD}`);
   await page.getByRole("button", { name: "Plan it for me", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Plan again", exact: true })).toBeVisible({ timeout: 30000 });
+  await expect(page.getByRole("button", { name: "Start over", exact: true })).toBeVisible({ timeout: 30000 });
 
   const shapes = await page.evaluate(() => {
     const openPin = document.querySelector(".pin-open");
@@ -222,7 +222,7 @@ test("[UI-10] taking-extra pins are not the same shape as open pins", async ({ p
 test("[UI-10b] white glyph on taking-extra pin meets 3:1 contrast", async ({ page }) => {
   await open(page, `?off=${CONCORD}`);
   await page.getByRole("button", { name: "Plan it for me", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Plan again", exact: true })).toBeVisible({ timeout: 30000 });
+  await expect(page.getByRole("button", { name: "Start over", exact: true })).toBeVisible({ timeout: 30000 });
 
   const color = await page.evaluate(() => {
     const near = document.querySelector(".pin-near");

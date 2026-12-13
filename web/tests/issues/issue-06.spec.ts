@@ -73,7 +73,7 @@ test("[BUG-10-01] Enter on a hospital pin moves focus to Take offline", async ({
 
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(new RegExp(`off=${CONCORD}`));
-  await expect(page.getByRole("button", { name: /Plan it for me|Plan again/ })).toBeFocused();
+  await expect(page.getByRole("button", { name: /Plan it for me|Start over/ })).toBeFocused();
 });
 
 test("[BUG-10-02] Sandbox menu traps Tab and Escape closes from anywhere", async ({ page }) => {
@@ -116,6 +116,7 @@ test("[BUG-10-05] Reduced motion freezes vans and the optimizing spinner", async
     .poll(async () => (await vanCanvasSample(page))?.ink ?? 0, { timeout: 20000 })
     .toBeGreaterThan(0);
 
+  await page.waitForTimeout(3000); // routes are still arriving, and each one adds vans
   const first = await vanCanvasSample(page);
   await page.waitForTimeout(700);
   const second = await vanCanvasSample(page);
@@ -144,7 +145,7 @@ test("[BUG-10-06] Plan it for me restores focus when planning finishes", async (
   const plan = page.getByRole("button", { name: "Plan it for me" });
   await plan.focus();
   await page.keyboard.press("Enter");
-  const again = page.getByRole("button", { name: "Plan again" });
+  const again = page.getByRole("button", { name: "Start over" });
   await expect(again).toBeVisible({ timeout: 10000 });
   await expect(again).toBeFocused();
 });

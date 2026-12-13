@@ -20,8 +20,8 @@ test("[BUG-03-02] sheet shows the plan as soon as the overlay closes", async ({ 
 
   await open(page, `?off=${OFF15}`);
   await page.getByRole("button", { name: "Plan it for me", exact: true }).click();
-  await expect(page.getByRole("status")).toBeVisible({ timeout: 15000 });
-  await expect(page.getByRole("status")).toBeHidden({ timeout: 60000 });
+  await expect(page.locator(".thinking")).toBeVisible({ timeout: 15000 });
+  await expect(page.locator(".thinking")).toBeHidden({ timeout: 60000 });
 
   await expect(page.getByText(/[\d.]+ of [\d.]+ ambulances a day placed/i)).toBeVisible({ timeout: 500 });
   await expect(page.getByRole("button", { name: /Plan again|Start over/i })).toBeVisible({ timeout: 500 });

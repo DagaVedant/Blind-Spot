@@ -178,6 +178,7 @@ test("[LAG-07] drawing a sandbox shape reuses one preview path", async ({ page }
   await page.getByRole("button", { name: "Flu outbreak", exact: true }).click();
   await expect(page.getByText(/Drag on the map to draw/i)).toBeVisible();
 
+  await page.waitForTimeout(2000); // let the first pins and roads finish drawing
   await page.evaluate(() => {
     const pane = document.querySelector(".leaflet-overlay-pane") || document.querySelector(".leaflet-map-pane");
     (window as any).__drawAdds = 0;
@@ -194,13 +195,16 @@ test("[LAG-07] drawing a sandbox shape reuses one preview path", async ({ page }
   });
 
   const start = await mapPoint(page, CONCORD_LAT + 0.05, CONCORD_LON - 0.05);
-  await dragMap(page, start.x, start.y, start.x + 120, start.y + 80, 10);
-  await expect.poll(() => param(page, "ev")).toMatch(/^flu:/);
-
+  // count while the button is still down: after the drop the map redraws its own layers
+  await page.mouse.move(start.x, start.y);
+  await page.mouse.down();
+  for (let i = 1; i <= 10; i++) await page.mouse.move(start.x + i * 12, start.y + i * 8);
   const adds = await page.evaluate(() => (window as any).__drawAdds as number);
+  await page.mouse.up();
+  await expect.poll(() => param(page, "ev")).toMatch(/^flu:/);
   expect(adds).toBeLessThanOrEqual(3);
 
-  await client.send("Emulation.setCPUThrottlingRate", { rate: 1 });
+await client.send("Emulation.setCPUThrottlingRate", { rate: 1 });
   await client.detach().catch(() => {});
 });
 
