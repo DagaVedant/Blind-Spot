@@ -7,6 +7,7 @@ import { EDV_YEARLY_VISITS, dailyAmbulances } from "../lib/sim.ts";
 import type { Hospital } from "../lib/types.ts";
 import { aerial } from "../lib/photo.ts";
 import { KINDS, type Kind, type Zone } from "../lib/events.ts";
+import { END_EVENTS, dragGesture } from "../lib/draw.ts";
 import { paintEvents } from "./effects.ts";
 import { bounds } from "../lib/events.ts";
 
@@ -312,27 +313,38 @@ export default function RoadMap(props: Props) {
       drawnSoFar?.remove();
       drawnSoFar = shape(area, { color, weight: 2, fillOpacity: 0.2, interactive: false }).addTo(m);
     };
-    const down = (e: PointerEvent) => {
-      box.setPointerCapture(e.pointerId);
-      start = m.mouseEventToLatLng(e);
-      show(start);
-    };
-    const move = (e: PointerEvent) => start && show(m.mouseEventToLatLng(e));
-    const up = () => {
-      if (!start) return;
+    const gesture = dragGesture<L.LatLng>(() => {
       drewAt.current = performance.now();
-      
       drawn.current?.(area);
       drawnSoFar?.remove();
       start = drawnSoFar = null;
+    });
+    const down = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      try {
+        box.setPointerCapture(e.pointerId);
+      } catch {}
+      start = m.mouseEventToLatLng(e);
+      gesture.start(start);
+      show(start);
     };
+    const move = (e: PointerEvent) => {
+      if (!start) return;
+      e.preventDefault();
+      gesture.move(m.mouseEventToLatLng(e));
+      show(m.mouseEventToLatLng(e));
+    };
+    const up = () => gesture.end();
+    const prevent = (e: Event) => e.cancelable && e.preventDefault();
     box.addEventListener("pointerdown", down);
     box.addEventListener("pointermove", move);
-    box.addEventListener("pointerup", up);
+    for (const name of END_EVENTS) box.addEventListener(name, up);
+    box.addEventListener("touchmove", prevent, { passive: false });
     return () => {
       box.removeEventListener("pointerdown", down);
       box.removeEventListener("pointermove", move);
-      box.removeEventListener("pointerup", up);
+      for (const name of END_EVENTS) box.removeEventListener(name, up);
+      box.removeEventListener("touchmove", prevent);
       box.classList.remove("drawing");
       drawnSoFar?.remove();
       m.dragging.enable();

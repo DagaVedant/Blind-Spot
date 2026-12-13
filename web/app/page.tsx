@@ -128,13 +128,13 @@ export default function MapPage() {
                 {h.state}
               </p>
               <StatusTag status={status} />
+              <button className={isOff ? "button primary wide offline-toggle" : "button danger wide offline-toggle"} onClick={() => toggle(h.id)}>
+                <Power aria-hidden="true" /> {isOff ? "Bring back online" : "Take offline"}
+              </button>
             </header>
 
             <div className="block">
               <Facts h={h} />
-              <button className={isOff ? "button primary wide" : "button danger wide"} onClick={() => toggle(h.id)}>
-                <Power aria-hidden="true" /> {isOff ? "Bring back online" : "Take offline"}
-              </button>
             </div>
 
             {!isOff && extra > 0 && (
