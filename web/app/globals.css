@@ -56,6 +56,7 @@ main:focus { outline: none; }
   background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
+.menu a.about { margin-left: auto; font-size: 14px; }
 .menu a {
   display: flex;
   align-items: center;
@@ -384,7 +385,7 @@ main { padding-top: var(--nav-h); min-height: 100dvh; }
 .leaflet-container .leaflet-bar { border: 0; box-shadow: var(--float); border-radius: 4px; overflow: hidden; }
 .leaflet-container .leaflet-bar.leaflet-bar a { width: 44px; height: 44px; line-height: 44px; color: var(--text); }
 .leaflet-container .leaflet-control-attribution {
-  background: rgb(255 255 255 / 0.72);
+  background: rgb(255 255 255 / 0.9);
   color: var(--muted);
   font-size: 11px;
 }
@@ -462,7 +463,7 @@ td a:hover { text-decoration: underline; }
   .popover { width: auto; left: 0; right: 0; max-height: calc(100% - 52px); }
   .popover.sandbox { max-width: 100%; }
   .map-error { right: 12px; left: 12px; }
-  .mapwrap .leaflet-bottom.leaflet-right { margin-bottom: 120px; }
+  .mapwrap .leaflet-bottom.leaflet-right { margin-bottom: 148px; }
   .place figure .photo { aspect-ratio: 16 / 6; }
   .place header { padding-bottom: 12px; }
   .mapscreen:not(:has(> .panel)) .mapwrap { height: calc(100dvh - var(--nav-h)); }
@@ -562,6 +563,8 @@ td a:hover { text-decoration: underline; }
 /* short screens: use the whole map height, and sit beside the Sandbox button when the map is full width */
 @media (max-height: 500px) {
   .popover.sandbox { gap: 6px; padding: 10px; }
+  /* no room for both: keep the drawing and highway buttons in view, sliders below */
+  .popover.sandbox .scenario-controls { order: 1; flex: none; }
   .mapscreen:not(:has(> .panel)) .popover.sandbox { top: 0; left: 148px; max-height: 100%; }
 }
 .sandbox .kinds { display: flex; flex-wrap: wrap; gap: 6px; }

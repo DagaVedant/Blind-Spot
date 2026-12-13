@@ -8,6 +8,9 @@ export default function Nav() {
       <Link className="brand" href="/">
         CyberDivert
       </Link>
+      <Link className="about" href="/about/">
+        About
+      </Link>
     </nav>
   );
 }

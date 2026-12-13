@@ -20,9 +20,18 @@ const sans = localFont({
   variable: "--sans",
 });
 
+// share previews need absolute URLs: set SITE_URL when building for a host other than Vercel
+const site =
+  process.env.SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+const description = "Where ambulances go when a cyberattack takes a hospital offline.";
+
 export const metadata = {
+  metadataBase: new URL(site),
   title: "CyberDivert",
-  description: "Where ambulances go when a cyberattack takes a hospital offline.",
+  description,
+  openGraph: { title: "CyberDivert", description, type: "website", images: [{ url: "/og.png", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image" },
 };
 export const viewport = { themeColor: "#ffffff" };
 

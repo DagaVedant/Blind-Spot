@@ -9,7 +9,8 @@ const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
 
 createServer({ maxHeaderSize: 1 << 18 }, async (req, res) => {
   const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^([\\/.])+/, "");
-  const file = join(root, path || "index.html");
+  // like a static host: a folder address serves its index.html
+  const file = join(root, path, extname(path) ? "" : "index.html");
   try {
     const body = await readFile(file);
     res.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" });
