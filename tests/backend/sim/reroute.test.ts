@@ -2,12 +2,9 @@ import { describe, expect, it } from "vitest";
 import { AMBULANCE_SHARE, YEARLY_VISITS } from "../../../backend/sim/assumptions";
 import { rankCritical } from "../../../backend/sim/rank";
 import { reroutePlan } from "../../../backend/sim/reroute";
-import { spare } from "../../../backend/sim/scenario";
 import { writeBriefing } from "../../../backend/sim/briefing";
-import { runScenario } from "../../../backend/sim/scenario";
+import { runScenario, spare } from "../../../backend/sim/scenario";
 import { h, opts } from "./fixtures";
-
-const day = (edv: keyof typeof YEARLY_VISITS) => (YEARLY_VISITS[edv] / 365) * AMBULANCE_SHARE;
 
 describe("reroutePlan", () => {
   const hs = [
@@ -23,7 +20,7 @@ describe("reroutePlan", () => {
       expect(inbound).toBeLessThanOrEqual((spare(hs.find((x) => x.id === id)!, o) * 2) + 1e-6);
     }
     const placed = r.moves.reduce((s, m) => s + m.patients, 0);
-    expect(placed + r.unserved).toBeCloseTo(day("high") * 2, 6);
+    expect(placed + r.unserved).toBeCloseTo(((YEARLY_VISITS.high / 365) * AMBULANCE_SHARE) * 2, 6);
     expect(r.overloaded).toEqual([]);
     expect(r.moves.every((m) => m.wave === 1)).toBe(true);
   });

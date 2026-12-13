@@ -3,7 +3,6 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-// Talks to the real server over stdio, the way an AI agent does.
 const client = new Client({ name: "test", version: "1" });
 beforeAll(() => client.connect(new StdioClientTransport({ command: process.execPath, args: ["node_modules/tsx/dist/cli.mjs", "mcp/server.ts"], cwd: fileURLToPath(new URL("../../backend", import.meta.url)) })), 30000);
 afterAll(() => client.close());

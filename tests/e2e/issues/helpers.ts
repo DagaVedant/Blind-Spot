@@ -5,7 +5,6 @@ export const LACONIA = "300005";
 export const ELLIOT = "300012";
 export const CATHOLIC = "300034";
 
-// The app starts on the whole country; most checks want New Hampshire's pins.
 export async function zoomToNH(page: Page) {
   await expect(page.locator(".leaflet-states-pane path").first()).toBeAttached({ timeout: 30000 });
   await (await leafletMap(page)).evaluate(async (map) => {
@@ -22,7 +21,6 @@ export async function open(page: Page, query = "") {
 
 export const param = (page: Page, key: string) => new URL(page.url()).searchParams.get(key);
 
-// The Leaflet map, read from the React ref of the component that owns the map div.
 export function leafletMap(page: Page) {
   return page.evaluateHandle(() => {
     const el = document.querySelector(".leaflet-container") as any;

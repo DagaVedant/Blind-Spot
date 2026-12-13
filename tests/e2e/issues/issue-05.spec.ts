@@ -181,7 +181,6 @@ test.describe("UX-09", () => {
       return btn.getBoundingClientRect().top - h1.getBoundingClientRect().bottom;
     });
     expect(gapFromName).not.toBeNull();
-    // Verb belongs just under the name, not under the photo and facts.
     expect(gapFromName!).toBeLessThan(120);
   });
 });

@@ -5,7 +5,6 @@ import { guess } from "../../neural-network/net.ts";
 import { dailyAmbulances, drives, reroutePlan } from "../../frontend/lib/sim.ts";
 import type { Hospital, Scenario } from "../../frontend/lib/types.ts";
 
-// A plan is optimal exactly when its residual graph has no negative cycle.
 test("plans on random road networks place all they can with the least total drive", () => {
   let seed = 7;
   const random = () => ((seed = (seed * 48271) % 2147483647) - 1) / 2147483646;
@@ -30,7 +29,7 @@ test("plans on random road networks place all they can with the least total driv
     const spare = (h: Hospital) => Math.floor(3.5 * dailyAmbulances(h) + 1e-9) / 10;
     const demand = scenario.offline.reduce((a, id) => a + dailyAmbulances(byId.get(id)!), 0);
     const room = open.reduce((a, h) => a + spare(h), 0);
-    if (demand > room) continue; // the overflow rule takes over past every limit
+    if (demand > room) continue;
     assert.ok(Math.abs(plan.moves.reduce((a, m) => a + m.patients, 0) - demand) < 1e-6);
     for (const h of open) assert.ok((got.get(h.id) ?? 0) <= spare(h) + 1e-6);
 

@@ -2,7 +2,6 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./e2e",
-  // Red until each finding is fixed; run with: npm run test:issues
   testIgnore: "issues/**",
   fullyParallel: false,
   workers: 1,

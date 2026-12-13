@@ -9,7 +9,6 @@ test("[BUG-11-01] aborted route files show an error on the opening map and Plan 
   await zoomToNH(page);
   await expect(page.locator(".leaflet-marker-icon").first()).toBeVisible({ timeout: 30000 });
 
-  // Opening map should report that road files failed (not wait until a plan).
   await expect(page.getByText(/road routes? did not load|road files? failed/i)).toBeVisible({
     timeout: 15000,
   });
@@ -70,7 +69,6 @@ test("[UI-11b] hospital error keeps the header and centers a spinner with the me
   const box = await msg.boundingBox();
   expect(box, "error message should be laid out").not.toBeNull();
   const midY = box!.y + box!.height / 2;
-  // Centered in the 900px viewport, not a single gray line near the top.
   expect(midY).toBeGreaterThan(250);
   expect(midY).toBeLessThan(650);
 
@@ -81,6 +79,6 @@ test("[UI-11b] hospital error keeps the header and centers a spinner with the me
 
 test("no road-route warning when every file loads", async ({ page }) => {
   await page.goto("/?off=300001");
-  await page.waitForTimeout(4000); // the warning appeared once the moved routes resolved
+  await page.waitForTimeout(4000);
   await expect(page.getByText("Some road routes did not load")).toHaveCount(0);
 });

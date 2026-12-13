@@ -1,4 +1,3 @@
-// Serves frontend/out. Node handles requests concurrently, unlike python http.server.
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
@@ -9,7 +8,6 @@ const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
 
 createServer({ maxHeaderSize: 1 << 18 }, async (req, res) => {
   const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^([\\/.])+/, "");
-  // like a static host: a folder address serves its index.html
   const file = join(root, path, extname(path) ? "" : "index.html");
   try {
     const body = await readFile(file);

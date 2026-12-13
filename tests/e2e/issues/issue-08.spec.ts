@@ -126,7 +126,6 @@ test("[BUG-04-02] second offline hospital gets an automatic reach circle", async
   const radii = await spillRadiiMeters(page);
   const laconia = radii.find((r) => Math.abs(r.lat - lac.lat) < 0.01 && Math.abs(r.lon - lac.lon) < 0.01);
   expect(laconia, "Laconia should still have a spill circle").toBeTruthy();
-  // Automatic reach is well above the 8.4 km floor.
   expect(laconia!.meters).toBeGreaterThan(12000);
   expect(laconia!.meters).toBeGreaterThan(alone! * 0.5);
 });
@@ -175,7 +174,6 @@ test("[UI-02] many offline hospitals become small Offline dots when zoomed out",
 test("[UI-02b] thirty New England hospitals are not one red pile", async ({ page }) => {
   await open(page, `?off=${THIRTY_NE}`);
   await expect(page.getByRole("heading", { name: /30 hospitals offline/i })).toBeVisible({ timeout: 60000 });
-  // Either one combined area (or a few), or disks small enough not to merge.
   const red = await spillRadiiMeters(page);
   const piled = red.length > 3 && Math.max(...red.map((r) => r.meters)) > 10_000;
   expect(piled, `${red.length} red disks up to ${Math.round(Math.max(0, ...red.map((r) => r.meters)))} m`).toBe(false);

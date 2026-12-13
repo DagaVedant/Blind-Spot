@@ -21,7 +21,6 @@ describe("conservation", () => {
       const o = opts(["S"], { threshold, demand, hours });
       const r = runScenario(hs, o);
       const full = new Set(r.overloaded);
-      // an overloaded hospital holds exactly its spare room; every other receiver holds what it was sent
       const heldAtOpen = sum(r.moves.filter((m) => m.to !== "S" && !full.has(m.to)).map((m) => m.patients));
       const heldAtFull = sum(r.overloaded.map((id) => spare(hs.find((x) => x.id === id)!, o) * (hours / 24)));
       expect(heldAtOpen + heldAtFull + r.unserved).toBeCloseTo(a(hs[0]) * demand * (hours / 24), 6);

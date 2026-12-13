@@ -88,7 +88,6 @@ test("[BUG-10-02] Sandbox menu traps Tab and Escape closes from anywhere", async
     await page.keyboard.press("Tab");
     const inside = await page.evaluate(() => {
       const dialogEl = document.getElementById("sandbox-options");
-      // The Sandbox button that opens the menu is part of the Tab loop.
       return !!dialogEl && (dialogEl.contains(document.activeElement) || !!document.activeElement?.matches("[aria-controls='sandbox-options'], [aria-haspopup]"));
     });
     expect(inside, `Tab ${i + 1} left the Sandbox menu`).toBe(true);
@@ -116,7 +115,7 @@ test("[BUG-10-05] Reduced motion freezes vans and the optimizing spinner", async
     .poll(async () => (await vanCanvasSample(page))?.ink ?? 0, { timeout: 20000 })
     .toBeGreaterThan(0);
 
-  await page.waitForTimeout(3000); // routes are still arriving, and each one adds vans
+  await page.waitForTimeout(3000);
   const first = await vanCanvasSample(page);
   await page.waitForTimeout(700);
   const second = await vanCanvasSample(page);

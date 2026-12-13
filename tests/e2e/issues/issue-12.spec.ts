@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { CATHOLIC, CONCORD, LACONIA, open, param, leafletMap } from "./helpers";
+import { CATHOLIC, CONCORD, open, param, leafletMap } from "./helpers";
 
 const OFF_10 =
   "300001,300034,300012,301306,300005,300017,301304,301309,300020,300014";
@@ -83,7 +83,6 @@ test("[LAG-04] opening view fetches at most 40 route files before Concord's pin"
 });
 
 test("[LAG-05] ambulances pause while the planning overlay is up", async ({ page }) => {
-  // hold the short planning overlay open long enough to sample two frames
   await page.addInitScript(() => {
     const real = window.setTimeout.bind(window);
     window.setTimeout = ((fn: TimerHandler, ms?: number, ...rest: unknown[]) =>
@@ -143,7 +142,6 @@ test("[LAG-11] Zoom out on the national view finishes under 600ms at 4x CPU", as
   await open(page);
   await cpu4(page);
   const zoomOut = page.getByRole("button", { name: "Zoom out" });
-  // one step above the furthest the map zooms out, over the middle of the country
   await (await leafletMap(page)).evaluate((map) => map.setView([39.5, -98.5], map.getMinZoom() + 1));
   await page.waitForTimeout(3000);
   const before = await page.locator(".leaflet-interactive, .leaflet-marker-icon").count();
@@ -161,7 +159,7 @@ test("[LAG-12] selecting Laconia keeps Concord's offline pin mounted", async ({ 
   await expect(concord).toBeVisible();
   const node = await concord.elementHandle();
   expect(node).not.toBeNull();
-  await page.getByLabel(/^Concord Hospital-Laconia,/).click() // it may already be taking extras;
+  await page.getByLabel(/^Concord Hospital-Laconia,/).click();
   await expect(page.getByRole("button", { name: "Take offline", exact: true })).toBeVisible();
   expect(await node!.evaluate((el) => el.isConnected)).toBe(true);
   expect(await page.getByLabel("Concord Hospital, Offline").evaluate((el, n) => el === n, node)).toBe(true);

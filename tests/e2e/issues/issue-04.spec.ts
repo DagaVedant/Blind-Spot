@@ -1,8 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { CATHOLIC, CONCORD, open, param } from "./helpers";
 
-const LAWRENCE = "220010";
-
 test("[BUG-02-01] selecting Laconia before offline heading keeps Concord offline", async ({ page }) => {
   await open(page);
   await page.getByLabel("Concord Hospital, Open").click();
@@ -89,7 +87,7 @@ test("[BUG-06-05] empty line= uses the default capacity, not 10%", async ({ page
   await open(page, `?off=${CONCORD}&line=&flu=&snow=`);
   await expect(page.getByRole("heading", { name: "1 hospital offline" })).toBeVisible();
   await expect(
-    page.getByRole("listitem").filter({ hasText: "Catholic Medical Center" }).getByText(/Room for 2\.[45] more/i) // slider room is rounded down to tenths,
+    page.getByRole("listitem").filter({ hasText: "Catholic Medical Center" }).getByText(/Room for 2\.[45] more/i),
   ).toBeVisible();
 });
 

@@ -57,7 +57,7 @@ test("[BUG-02-03] clicking Catholic at the offline fit opens Catholic, not Ellio
     await expect(page.getByRole("heading", { name: /\d+ hospitals? offline/ })).toBeVisible();
   }
 
-  await clickPinCenter(page, /^Catholic Medical Center,/); // it may already be taking extras
+  await clickPinCenter(page, /^Catholic Medical Center,/);
   await expect.poll(() => param(page, "sel")).toBe(CATHOLIC);
   await expect(page.getByRole("heading", { name: "Catholic Medical Center", exact: true })).toBeVisible();
   expect(param(page, "sel")).not.toBe(ELLIOT);
@@ -69,7 +69,7 @@ test("[BUG-12-03] fully zoomed out, clicking Concord's coordinates opens Concord
 
   const out = page.locator(".leaflet-control-zoom-out");
   while (!(await out.getAttribute("class"))!.includes("leaflet-disabled")) await out.click();
-  expect(await getZoom(page)).toBeLessThanOrEqual(5); // 1440 wide: the whole country fits at 5
+  expect(await getZoom(page)).toBeLessThanOrEqual(5);
 
   await clickLatLng(page, CONCORD_LAT, CONCORD_LON);
   await expect.poll(() => param(page, "sel")).toBe(CONCORD);
@@ -85,7 +85,6 @@ test("[BUG-07-02] each Wiregrass pin can be opened with a pointer click", async 
 
   const opened = new Set<string>();
   for (let i = 0; i < 2; i++) {
-    // pick by screen position: rebuilt markers change DOM order
     const boxes = (await Promise.all([0, 1].map((n) => pins.nth(n).boundingBox()))).sort((p, q) => p!.x - q!.x);
     const box = boxes[i];
     expect(box).not.toBeNull();

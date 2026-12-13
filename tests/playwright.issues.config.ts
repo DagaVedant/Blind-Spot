@@ -1,6 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
 
-// One test per finding in GitHub issues #4-#15. A test fails until its finding is fixed.
 export default defineConfig({
   testDir: "./e2e/issues",
   workers: 1,
