@@ -4,6 +4,7 @@ import { Biohazard, Circle, Construction, Droplet, SlidersHorizontal, Snowflake,
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { KINDS, type Kind } from "../lib/events.ts";
+import { useScenario } from "../lib/store";
 import type { useWorld } from "../lib/world";
 
 const ICONS = { flu: Biohazard, snow: Snowflake, ice: Droplet, hurricane: Wind, tornado: Tornado, traffic: TrafficCone, closed: Construction };
@@ -26,6 +27,12 @@ export function Sandbox({
   const trigger = useRef<HTMLButtonElement>(null);
   const popover = useRef<HTMLDivElement>(null);
   const { zones, jams, highways, set } = world;
+  const { line, flu, snow, set: setScenario } = useScenario();
+  const sliders = [
+    { key: "flu", name: "Extra demand", value: flu, min: 0, max: 40 },
+    { key: "snow", name: "Roads slower", value: snow, min: 0, max: 80 },
+    { key: "line", name: "Capacity line", value: line, min: 10, max: 35 },
+  ];
   const [picked, setPicked] = useState<string[] | null>(null);
   const shownJams = picked ?? jams;
   const count = zones.length + shownJams.length;
@@ -98,6 +105,22 @@ export function Sandbox({
       
       {open && !drawing && (
         <div ref={popover} id="sandbox-options" className="popover sandbox" role="dialog" aria-label="Sandbox options">
+          <div className="scenario-controls">
+            {sliders.map((s) => (
+              <label key={s.key}>
+                {s.name} {s.value}%
+                <input
+                  type="range"
+                  min={s.min}
+                  max={s.max}
+                  value={s.value}
+                  aria-valuetext={`${s.value}%`}
+                  style={{ "--at": `${((s.value - s.min) / (s.max - s.min)) * 100}%`, "--cap": "0%" } as React.CSSProperties}
+                  onChange={(e) => setScenario({ [s.key]: Number(e.target.value) })}
+                />
+              </label>
+            ))}
+          </div>
           <div className="kinds" role="group" aria-label="Shape to draw">
             {[false, true].map((box) => (
               <button type="button" key={String(box)} aria-pressed={rect === box} onClick={() => setRect(box)}>

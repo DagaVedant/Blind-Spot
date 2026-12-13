@@ -158,15 +158,17 @@ test("[UX-05c] turning on I-90 from Concord notes it is off screen", async ({ pa
   await expect(page.getByText(/I-90 is south of this view/i)).toBeVisible();
 });
 
-test("[UX-06b] plan header exposes capacity, demand, and road-speed controls", async ({ page }) => {
+test("[UX-06b] Sandbox exposes capacity, demand, and road-speed controls", async ({ page }) => {
   await open(page, `?off=${CONCORD}`);
   await expect(page.getByRole("heading", { name: /1 hospital offline/ })).toBeVisible();
 
-  const header = page.locator(".sheet.plan header");
-  await expect(header.getByText(/Capacity( line)?/i)).toBeVisible();
-  await expect(header.getByText(/Extra demand/i)).toBeVisible();
-  await expect(header.getByText(/Roads?\s*(slower|slow)/i)).toBeVisible();
-  await expect(header.locator("input[type='range']")).toHaveCount(3);
+  await expect(page.locator(".sheet.plan input[type='range']").filter({ visible: true })).not.toHaveCount(0);
+  await expect(page.locator(".sheet.plan header input")).toHaveCount(0);
+  await page.getByRole("button", { name: /^Sandbox/ }).click();
+  const box = page.getByRole("dialog", { name: "Sandbox options" });
+  await expect(box.getByRole("slider", { name: /Capacity line/ })).toBeVisible();
+  await expect(box.getByRole("slider", { name: /Extra demand/ })).toBeVisible();
+  await expect(box.getByRole("slider", { name: /Roads slower/ })).toBeVisible();
 });
 
 test("[LAG-07] drawing a sandbox shape reuses one preview path", async ({ page }) => {

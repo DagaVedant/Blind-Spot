@@ -329,47 +329,6 @@ export function PlanSheet({
                 </p>
               ))}
         </div>
-        <div className="scenario-controls">
-          <label>
-            Capacity line {line}%
-            <input
-              type="range"
-              min={10}
-              max={35}
-              step={1}
-              value={line}
-              aria-valuetext={`${line}%`}
-              style={{ "--at": `${((line - 10) / 25) * 100}%`, "--cap": "0%" } as React.CSSProperties}
-              onChange={(e) => set({ line: Number(e.target.value) })}
-            />
-          </label>
-          <label>
-            Extra demand {flu}%
-            <input
-              type="range"
-              min={0}
-              max={40}
-              step={1}
-              value={flu}
-              aria-valuetext={`${flu}%`}
-              style={{ "--at": `${(flu / 40) * 100}%`, "--cap": "0%" } as React.CSSProperties}
-              onChange={(e) => set({ flu: Number(e.target.value) })}
-            />
-          </label>
-          <label>
-            Roads slower {snow}%
-            <input
-              type="range"
-              min={0}
-              max={80}
-              step={1}
-              value={snow}
-              aria-valuetext={`${snow}%`}
-              style={{ "--at": `${(snow / 80) * 100}%`, "--cap": "0%" } as React.CSSProperties}
-              onChange={(e) => set({ snow: Number(e.target.value) })}
-            />
-          </label>
-        </div>
       </header>
       <button id="plan-it" ref={planButton} className="button primary wide" onClick={optimize} disabled={thinking}>
         {settled || unplaced != null ? (routesFailed ? "Plan again" : "Start over") : "Plan it for me"}

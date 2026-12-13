@@ -109,7 +109,7 @@ test("every sandbox event adds and removes as circle and rectangle", async ({ pa
       await openSandbox(page);
       await expect(page.getByRole("button", { name: `Remove ${name}` })).toBeVisible();
 
-      const strength = page.locator(".popover.sandbox input[type=range]").first();
+      const strength = page.locator(".popover.sandbox .zone input[type=range]").first();
       if (await strength.isVisible()) {
         await strength.fill("40");
         await expect(strength).toHaveValue("40");
