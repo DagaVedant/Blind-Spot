@@ -10,7 +10,7 @@ Take any of 4,467 U.S. emergency hospitals offline and see where its ambulances 
 
 **Live demo: https://overflow-blindspot.vercel.app/**
 
-![Overflow with Concord Hospital offline, showing nearby hospitals on the map](public/og.png)
+![Overflow with Concord Hospital offline, showing nearby hospitals on the map](frontend/public/og.png)
 
 ## The blind spot
 
@@ -64,7 +64,7 @@ While systems such as ReddiNet report & model these diversions, we didn't find a
 
 ## Routing
 
-A solver works out the exact plan (a minimum-cost flow in `lib/sim.ts`): as many ambulances as
+A solver works out the exact plan (a minimum-cost flow in `frontend/lib/sim.ts`): as many ambulances as
 possible stay within every hospital's limit, with the least total driving. If there is not enough room, the rest is
 shared among nearby hospitals by size.
 
@@ -80,8 +80,8 @@ matched it exactly 66% of the time. To retrain, see `neural-network/plans.mjs` a
 - Road routes: OSRM, using data (c) OpenStreetMap contributors.
 - Map tiles and aerial photos: Esri.
 
-To rebuild: `pip install -r pipeline/requirements.txt`, then `python pipeline/build_web.py` and
-`python pipeline/highways.py`. Both use public services, cache every
+To rebuild: `pip install -r backend/requirements.txt`, then `python backend/build_web.py` and
+`python backend/highways.py`. Both use public services, cache every
 response in `data/cache/` and pause between route requests. No routing calls happen while the app runs.
 
 ## Challenges
@@ -122,10 +122,10 @@ Each client has its own folder:
 | Client | Folder | Setup |
 | --- | --- | --- |
 | Claude Code | `claude-mcp/` | Run `claude --mcp-config claude-mcp/mcp.json`. |
-| Codex | `codex-mcp/` | Run `codex mcp add overflow -- node node_modules/tsx/dist/cli.mjs mcp/server.ts`. |
+| Codex | `codex-mcp/` | Run `codex mcp add overflow -- node node_modules/tsx/dist/cli.mjs backend/mcp/server.ts`. |
 | Cursor | `cursor-mcp/` | Copy `mcp.json` into `.cursor/`, then enable `overflow` in the MCP settings. |
 | GitHub Copilot in VS Code | `copilot-mcp/` | Copy `mcp.json` into `.vscode/`, start `overflow` and use agent mode. |
-| GitHub Copilot CLI | | Run `/mcp add`, type `local`, command `node node_modules/tsx/dist/cli.mjs mcp/server.ts`. |
+| GitHub Copilot CLI | | Run `/mcp add`, type `local`, command `node node_modules/tsx/dist/cli.mjs backend/mcp/server.ts`. |
 | Ollama | `ollama-mcp/` | Ollama has no MCP support of its own. Use a bridge such as [ollmcp](https://github.com/jonigl/mcp-client-for-ollama) with a model that can call tools: `uvx ollmcp --servers-json ollama-mcp/mcp.json --model qwen3` |
 
 Any other MCP client can run the same `node` command over stdio. `npm run test:mcp` starts the server from each
@@ -135,10 +135,9 @@ checked-in config.
 
 | Path | What it is |
 | --- | --- |
-| `app/`, `components/`, `lib/`, `public/` | Next.js app, its in-browser simulation (`lib/sim.ts`) and the data it serves (`public/data/`) |
+| `frontend/` | Next.js app, its in-browser simulation (`frontend/lib/sim.ts`) and the data it serves (`frontend/public/data/`) |
 | `neural-network/` | The route network: model code, weights (`net.json`) and training scripts |
-| `mcp/` | MCP server for AI tools |
-| `pipeline/` | Python scripts that build the data |
+| `backend/` | Python data scripts and the MCP server for AI tools (`mcp/`) |
 | `data/` | Manual location overrides and the local HTTP cache |
 | `scripts/` | Build step and the static server used by tests |
 | `tests/` | Unit, MCP and browser tests |

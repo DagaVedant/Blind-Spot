@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
 import { guess } from "../../neural-network/net.ts";
-import { dailyAmbulances, drives, reroutePlan } from "../../lib/sim.ts";
-import type { Hospital, Scenario } from "../../lib/types.ts";
+import { dailyAmbulances, drives, reroutePlan } from "../../frontend/lib/sim.ts";
+import type { Hospital, Scenario } from "../../frontend/lib/types.ts";
 
 test("plans on random road networks place all they can with the least total drive", () => {
   let seed = 7;
@@ -57,7 +57,7 @@ test("plans on random road networks place all they can with the least total driv
 
 test("routing with the network places as much as the solver with at most 5% more driving", () => {
   const net = JSON.parse(readFileSync(new URL("../../neural-network/net.json", import.meta.url), "utf8"));
-  const hospitals: Hospital[] = JSON.parse(readFileSync(new URL("../../public/data/NH.json", import.meta.url), "utf8"));
+  const hospitals: Hospital[] = JSON.parse(readFileSync(new URL("../../frontend/public/data/NH.json", import.meta.url), "utf8"));
   let used = 0;
   for (let i = 0; i < 40; i++) {
     const scenario: Scenario = { offline: [hospitals[i % hospitals.length].id], threshold: 0.2, demand: 0, roadSlowdown: 0 };

@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "mcp": "tsx mcp/server.ts",
-    "dev": "next dev",
-    "build": "next build",
+    "mcp": "tsx backend/mcp/server.ts",
+    "dev": "next dev frontend",
+    "build": "next build frontend",
     "postbuild": "node scripts/flatten-rsc.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"tests/unit/**/*.test.ts\"",

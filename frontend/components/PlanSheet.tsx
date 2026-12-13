@@ -10,7 +10,7 @@ import { MAX_MINUTES, averageDrive, dailyAmbulances, drives, reroutePlan } from 
 import { useScenario } from "../lib/store";
 import { useWorld } from "../lib/world";
 import { parsePlan, planValue } from "../lib/url.ts";
-import type { Net } from "../neural-network/net.ts";
+import type { Net } from "../../neural-network/net.ts";
 
 type Pin = { from: string; to: string; patients: number };
 
@@ -254,7 +254,7 @@ export function PlanSheet({
 
   const optimize = () => {
     setThinking(true);
-    const weights = import("../neural-network/net.json").then((m) => m.default as unknown as Net, () => undefined);
+    const weights = import("../../neural-network/net.json").then((m) => m.default as unknown as Net, () => undefined);
     setTimeout(async () => {
       const net = await weights;
       if (!new URLSearchParams(window.location.search).get("off")) {

@@ -2,17 +2,17 @@ import { readFileSync } from "node:fs";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
-import { mainland, reroutePlan, runScenario } from "../lib/sim.ts";
-import type { Hospital, Result, Scenario } from "../lib/types.ts";
-import type { Net } from "../neural-network/net.ts";
+import { mainland, reroutePlan, runScenario } from "../../frontend/lib/sim.ts";
+import type { Hospital, Result, Scenario } from "../../frontend/lib/types.ts";
+import type { Net } from "../../neural-network/net.ts";
 import { writeBriefing } from "./briefing.ts";
 
 const read = (file: string) => JSON.parse(readFileSync(new URL(file, import.meta.url), "utf8"));
 
 let cache: Hospital[] | undefined;
-const nation = () => (cache ??= mainland(read("../public/data/NH.json")));
+const nation = () => (cache ??= mainland(read("../../frontend/public/data/NH.json")));
 let weights: Net | undefined;
-const net = () => (weights ??= read("../neural-network/net.json"));
+const net = () => (weights ??= read("../../neural-network/net.json"));
 
 function inState(state: string) {
   const list = nation().filter((h) => h.state === state);

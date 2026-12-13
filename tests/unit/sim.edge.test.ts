@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { dailyAmbulances, reroutePlan, runScenario } from "../../lib/sim.ts";
-import type { Hospital, Scenario } from "../../lib/types.ts";
+import { dailyAmbulances, reroutePlan, runScenario } from "../../frontend/lib/sim.ts";
+import type { Hospital, Scenario } from "../../frontend/lib/types.ts";
 
 const hospital = (id: string, neighbors: Hospital["neighbors"], edv: Hospital["edv"] = "low"): Hospital => ({
   id,

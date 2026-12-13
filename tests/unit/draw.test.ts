@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { END_EVENTS, dragGesture } from "../../lib/draw.ts";
+import { END_EVENTS, dragGesture } from "../../frontend/lib/draw.ts";
 
 test("end finishes once with the last point", () => {
   const got: number[] = [];

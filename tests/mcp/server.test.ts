@@ -3,10 +3,10 @@ import { fileURLToPath } from "node:url";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { mainland, runScenario } from "../../lib/sim.ts";
+import { mainland, runScenario } from "../../frontend/lib/sim.ts";
 
 const client = new Client({ name: "test", version: "1" });
-beforeAll(() => client.connect(new StdioClientTransport({ command: process.execPath, args: ["node_modules/tsx/dist/cli.mjs", "mcp/server.ts"], cwd: fileURLToPath(new URL("../..", import.meta.url)) })), 30000);
+beforeAll(() => client.connect(new StdioClientTransport({ command: process.execPath, args: ["node_modules/tsx/dist/cli.mjs", "backend/mcp/server.ts"], cwd: fileURLToPath(new URL("../..", import.meta.url)) })), 30000);
 afterAll(() => client.close());
 
 const call = async (name: string, args: Record<string, unknown>) => {
@@ -37,7 +37,7 @@ describe("MCP server", () => {
   });
 
   it("gives the same numbers as the website", async () => {
-    const all = mainland(JSON.parse(readFileSync(new URL("../../public/data/NH.json", import.meta.url), "utf8")));
+    const all = mainland(JSON.parse(readFileSync(new URL("../../frontend/public/data/NH.json", import.meta.url), "utf8")));
     const site = runScenario(all, { offline, threshold: 0.2, demand: 0, roadSlowdown: 0, hours: 24 });
     const body = JSON.parse((await call("run_scenario", { state: "NH", offline })).text);
     expect([body.totalMoves, body.totalOverloaded]).toEqual([site.moves.length, site.overloaded.length]);

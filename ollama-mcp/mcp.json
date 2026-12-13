@@ -1,5 +1,5 @@
 {
   "mcpServers": {
-    "overflow": { "command": "node", "args": ["node_modules/tsx/dist/cli.mjs", "mcp/server.ts"] }
+    "overflow": { "command": "node", "args": ["node_modules/tsx/dist/cli.mjs", "backend/mcp/server.ts"] }
   }
 }

@@ -30,7 +30,7 @@ jobs:
         run: npm run test:mcp
 
       - name: Compile Python
-        run: python -m py_compile pipeline/*.py
+        run: python -m py_compile backend/*.py
 
       - name: Install Playwright
         run: npx playwright install --with-deps chromium

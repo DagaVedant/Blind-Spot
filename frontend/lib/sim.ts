@@ -1,5 +1,5 @@
 import type { Hospital, Move, Result, Scenario } from "./types.ts";
-import { guess, type Net } from "../neural-network/net.ts";
+import { guess, type Net } from "../../neural-network/net.ts";
 
 export const EDV_YEARLY_VISITS = { low: 10_000, medium: 30_000, high: 50_000, "very high": 70_000 };
 export const AMBULANCE_SHARE = 0.15;

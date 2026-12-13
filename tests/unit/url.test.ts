@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildQuery, parseNum, parseOff, parsePlan, planValue, validJams } from "../../lib/url.ts";
+import { buildQuery, parseNum, parseOff, parsePlan, planValue, validJams } from "../../frontend/lib/url.ts";
 
 const known = new Set(["A", "B", "C", "D"]);
 

@@ -1,5 +1,5 @@
-import { AMBULANCE_SHARE, EDV_YEARLY_VISITS, MAX_MINUTES, dailyAmbulances } from "../lib/sim.ts";
-import type { Hospital, Result, Scenario } from "../lib/types.ts";
+import { AMBULANCE_SHARE, EDV_YEARLY_VISITS, MAX_MINUTES, dailyAmbulances } from "../../frontend/lib/sim.ts";
+import type { Hospital, Result, Scenario } from "../../frontend/lib/types.ts";
 
 const LISTED = 10;
 const n0 = (x: number) => Math.round(x).toLocaleString("en-US");
