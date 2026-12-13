@@ -63,14 +63,13 @@ test("[BUG-02-03] clicking Catholic at the offline fit opens Catholic, not Ellio
   expect(param(page, "sel")).not.toBe(ELLIOT);
 });
 
-test("[BUG-12-03] at zoom 4, clicking Concord's coordinates opens Concord", async ({ page }) => {
+test("[BUG-12-03] fully zoomed out, clicking Concord's coordinates opens Concord", async ({ page }) => {
   await open(page);
   await expect(page.getByRole("button", { name: "Concord Hospital, Open", exact: true })).toBeVisible();
 
-  for (let i = 0; i < 4; i++) {
-    await page.locator(".leaflet-control-zoom-out").click();
-  }
-  await expect.poll(() => getZoom(page)).toBe(4);
+  const out = page.locator(".leaflet-control-zoom-out");
+  while (!(await out.getAttribute("class"))!.includes("leaflet-disabled")) await out.click();
+  expect(await getZoom(page)).toBeLessThanOrEqual(5); // 1440 wide: the whole country fits at 5
 
   await clickLatLng(page, CONCORD_LAT, CONCORD_LON);
   await expect.poll(() => param(page, "sel")).toBe(CONCORD);

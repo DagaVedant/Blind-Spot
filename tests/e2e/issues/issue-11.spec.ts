@@ -47,7 +47,7 @@ test("[UX-01b] hospital detail close control shows the word Close", async ({ pag
   await expect(close).toContainText(/Close/i);
 });
 
-test("[UX-01d] bringing a hospital back restores the New Hampshire map view", async ({ page }) => {
+test("[UX-01d] taking a hospital offline and back leaves the map where it was", async ({ page }) => {
   await open(page);
   const pin = page.getByLabel("Concord Hospital, Open");
   await expect(pin).toBeVisible();

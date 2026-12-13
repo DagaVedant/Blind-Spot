@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { CATHOLIC, CONCORD, LACONIA, open, param } from "./helpers";
+import { CATHOLIC, CONCORD, LACONIA, open, param, leafletMap } from "./helpers";
 
 const OFF_10 =
   "300001,300034,300012,301306,300005,300017,301304,301309,300020,300014";
@@ -143,10 +143,9 @@ test("[LAG-11] Zoom out on the national view finishes under 600ms at 4x CPU", as
   await open(page);
   await cpu4(page);
   const zoomOut = page.getByRole("button", { name: "Zoom out" });
-  for (let i = 0; i < 4; i++) {
-    await zoomOut.click();
-    await page.waitForTimeout(900);
-  }
+  // one step above the furthest the map zooms out, over the middle of the country
+  await (await leafletMap(page)).evaluate((map) => map.setView([39.5, -98.5], map.getMinZoom() + 1));
+  await page.waitForTimeout(3000);
   const before = await page.locator(".leaflet-interactive, .leaflet-marker-icon").count();
   const start = Date.now();
   await zoomOut.click();

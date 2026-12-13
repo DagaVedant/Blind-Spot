@@ -60,6 +60,8 @@ const ACCENT = "#0071e3";
 const STATE_SHADES = ["#e0a800", "#2e8b3d", "#d9631e", "#7a4fb5"];
 const STATE_INKS = ["#7a5a00", "#175c25", "#9a3c08", "#4b2a80"];
 const COUNTRY = L.latLngBounds([24.5, -124.8], [49.4, -66.9]);
+// as far as the map pans: the states plus Alaska, Hawaii and Puerto Rico
+const LIMITS = L.latLngBounds([5, -180], [72, -55]);
 
 const halo = (base: number, zoom: number) => Math.max(7, Math.min(60, base * 2 ** ((zoom - 8) / 2)));
 
@@ -200,7 +202,7 @@ export default function RoadMap(props: Props) {
   const vans = useRef<{ calm: Van[]; moved: Van[] }>({ calm: [], moved: [] });
   const pins = useRef(new Map<string, { sig: string; layer: L.Layer }>());
   const holdVans = useRef(false);
-  const hadOffline = useRef(false);
+  const linked = useRef(typeof location !== "undefined" && new URLSearchParams(location.search).has("off"));
   const [inks, setInks] = useState<Record<string, string>>({});
   holdVans.current = !!props.thinking;
     const [view, setView] = useState(0);
@@ -232,7 +234,7 @@ export default function RoadMap(props: Props) {
   }, []);
 
   useEffect(() => {
-    const m = L.map(el.current!, { preferCanvas: true, zoomControl: false, maxZoom: 18, fadeAnimation: false, zoomAnimation: false }).setView([43.6, -71.5], 8);
+    const m = L.map(el.current!, { preferCanvas: true, zoomControl: false, maxZoom: 18, maxBounds: LIMITS, maxBoundsViscosity: 1, fadeAnimation: false, zoomAnimation: false }).setView([43.6, -71.5], 8);
     L.control.zoom({ position: "bottomright" }).addTo(m);
     map.current = m;
     m.on("click", () => performance.now() - drewAt.current > 400 && onSelect.current?.(null));
@@ -330,6 +332,13 @@ export default function RoadMap(props: Props) {
         frame = requestAnimationFrame(tick);
     let live = true;
     m.fitBounds(COUNTRY);
+    // zooming out stops where the whole country fits
+    const lock = () => {
+      if (m.getSize().x <= 0) return;
+      m.options.minZoom = 0; // getBoundsZoom never answers below the current minimum
+      m.setMinZoom(m.getBoundsZoom(COUNTRY));
+    };
+    lock();
     const under = m.createPane("states");
     under.style.zIndex = "250";
     under.style.pointerEvents = "none";
@@ -403,7 +412,10 @@ export default function RoadMap(props: Props) {
     m.on("zoomend", scale);
     m.on("moveend", () => setView((v) => v + 1));
     scale();
-    const size = new ResizeObserver(() => m.invalidateSize());
+    const size = new ResizeObserver(() => {
+      m.invalidateSize();
+      lock();
+    });
     size.observe(el.current!);
     return () => {
       live = false;
@@ -807,7 +819,8 @@ export default function RoadMap(props: Props) {
     const next: Van[] = [];
     for (const { r, line } of found) {
       if (!line) continue;
-      road(line, ACCENT, 0.5, 0, 0.6, renderer).addTo(group);
+      // zoomed out, a local road is a few pixels long: not worth redrawing on every zoom
+      if (m.getZoom() >= 6) road(line, ACCENT, 0.5, 0, 0.6, renderer).addTo(group);
       const nth = parseInt(r.from, 10) % 37;
       next.push({ along: walker(line), trip: Math.min(36, Math.max(10, r.minutes * 0.6)), delay: -nth, since: born.current, home: true });
     }
@@ -861,15 +874,9 @@ export default function RoadMap(props: Props) {
   useEffect(() => {
     const m = map.current;
     if (!m) return;
-    if (!offline.length) {
-      // the opening view stays on the whole country; bringing everything back returns to New Hampshire
-      if (hadOffline.current) {
-        const nh = hospitals.filter((h) => h.state === "NH");
-        if (nh.length) m.fitBounds(L.latLngBounds(nh.map((h) => [h.lat, h.lon])), { padding: [16, 16] });
-      }
-      return;
-    }
-    hadOffline.current = true;
+    // taking a hospital offline leaves the view alone; only a shared link that opens with some moves it
+    if (!linked.current || !offline.length) return;
+    linked.current = false;
     const pts = hospitals.filter((h) => offline.includes(h.id));
     if (!pts.length) return;
     const pad = { paddingTopLeft: [24, 56] as [number, number], paddingBottomRight: [24, 170] as [number, number] };
