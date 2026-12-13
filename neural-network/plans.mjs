@@ -1,8 +1,8 @@
-// Writes example plans from the exact solver for scripts/train-net.py.
-// Run: node scripts/plans.mjs train.jsonl 40000 1   and   node scripts/plans.mjs test.jsonl 2000 999
+// Writes example plans from the exact solver for neural-network/train-net.py.
+// Run: node neural-network/plans.mjs train.jsonl 40000 1   and   node neural-network/plans.mjs test.jsonl 2000 999
 import { createWriteStream, readFileSync } from "node:fs";
 import { dailyAmbulances, drives, reroutePlan } from "../frontend/lib/sim.ts";
-import { features, rivals } from "../frontend/lib/net.ts";
+import { features, rivals } from "./net.ts";
 
 const hospitals = JSON.parse(readFileSync(new URL("../data/site/NH.json", import.meta.url)));
 const byId = new Map(hospitals.map((h) => [h.id, h]));

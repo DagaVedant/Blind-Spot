@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
-import { guess } from "../../frontend/lib/net.ts";
+import { guess } from "../../neural-network/net.ts";
 import { dailyAmbulances, drives, reroutePlan } from "../../frontend/lib/sim.ts";
 import type { Hospital, Scenario } from "../../frontend/lib/types.ts";
 
@@ -57,7 +57,7 @@ test("plans on random road networks place all they can with the least total driv
 });
 
 test("the network's plan never overfills a hospital or places more patients than there are", () => {
-  const net = JSON.parse(readFileSync(new URL("../../frontend/lib/net.json", import.meta.url), "utf8"));
+  const net = JSON.parse(readFileSync(new URL("../../neural-network/net.json", import.meta.url), "utf8"));
   const near = [{ id: "B", minutes: 10 }, { id: "C", minutes: 20 }];
   const sources = [{ from: "A", demand: 5, near }, { from: "D", demand: 5, near }];
   const out = guess(net, sources, (id) => (id === "B" ? 3 : 4));

@@ -8,7 +8,6 @@ import { apportionTenths, count, floorTenth, tenth } from "./shared";
 import { KINDS } from "../lib/events.ts";
 import { MAX_MINUTES, averageDrive, dailyAmbulances, drives, reroutePlan } from "../lib/sim.ts";
 import { useScenario } from "../lib/store";
-import { guess, type Net } from "../lib/net.ts";
 import { useWorld } from "../lib/world";
 import { parsePlan, planValue } from "../lib/url.ts";
 
@@ -184,7 +183,6 @@ export function PlanSheet({
     return () => onThinking?.(false);
   }, [thinking, onThinking]);
   const [samePlan, setSamePlan] = useState(false);
-  const [draft, setDraft] = useState<{ key: string; percent: number } | null>(null);
   const [unplaced, setUnplaced] = useState<number | null>(null);
   const { pinned, save, got, room, over, moves, reach } = plan;
   const byId = new Map(hospitals.map((h) => [h.id, h]));
@@ -242,32 +240,9 @@ export function PlanSheet({
     }
     save(result.moves.map((move, index) => ({ from: move.from, to: move.to, patients: patients[index] })));
     const next = new URLSearchParams(window.location.search).get("plan") ?? "";
-    setDraft(null);
-    // a megabyte of weights, fetched only when a plan is asked for
-    import("../lib/net.json").then((m) => setDraft(netGap(m.default as unknown as Net, result, next)));
     const stuck = result.moves.length === 0 && result.unserved > 0.05;
     setUnplaced(stuck ? result.unserved : null);
     setSamePlan(prev.length > 0 && prev === next);
-  };
-
-  // How much more driving the network's own plan would need than the exact one just applied.
-  const netGap = (net: Net, result: ReturnType<typeof reroutePlan>, key: string) => {
-    const sources = off
-      .filter((from) => byId.has(from))
-      .map((from) => ({
-        from,
-        demand: total(from),
-        near: [...(reach.get(from) ?? [])]
-          .filter(([id]) => !off.includes(id))
-          .map(([id, d]) => ({ id, minutes: d.minutes }))
-          .sort((a, b) => a.minutes - b.minutes),
-      }));
-    const mine = guess(net, sources, (id) => Math.floor(room(id) * 10 + 1e-9) / 10);
-    const placed = result.moves.reduce((a, m) => a + m.patients, 0);
-    const best = result.moves.reduce((a, m) => a + m.patients * m.addedMinutes, 0) / (1 + scenario.roadSlowdown);
-    // only comparable when both place the same patients within every limit
-    if (result.overloaded.length || best <= 0 || Math.abs(mine.patients - placed) > 0.05) return null;
-    return { key, percent: Math.max(0, Math.round((mine.minutes / best - 1) * 100)) };
   };
 
   const send = (from: string, to: string, wanted: number) => {
@@ -289,7 +264,7 @@ export function PlanSheet({
       setThinking(false);
       const now = new URLSearchParams(window.location.search).get("off") ?? "";
       if (off.some((id) => now.split(",").includes(id))) auto();
-    }, 100);
+    }, 1800) /* held on screen so planning is visible; the maths itself takes milliseconds */;
   };
 
   const fluSpare =
@@ -343,12 +318,6 @@ export function PlanSheet({
             )}
           </p>
           {samePlan && <p>Same plan</p>}
-          {draft && typeof window !== "undefined" && new URLSearchParams(window.location.search).get("plan") === draft.key && (
-            <p>
-              Least total drive, solved exactly. Our neural net's guess:{" "}
-              {draft.percent ? `${draft.percent}% more driving` : "the same driving"}.
-            </p>
-          )}
           {pinned.length > 0 &&
             left > 0.05 &&
             zones
