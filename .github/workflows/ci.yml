@@ -14,62 +14,33 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: |
-            frontend/package-lock.json
-            tests/package-lock.json
-            backend/package-lock.json
 
-      - name: Install frontend
-        working-directory: frontend
-        run: npm ci
+      - run: npm ci
 
       - name: Build
-        working-directory: frontend
         run: npm run build
 
-      - name: Install tests
-        working-directory: tests
-        run: npm ci
-
-      - name: Install backend
-        working-directory: backend
-        run: npm ci
-
-      - name: Typecheck backend
-        working-directory: backend
+      - name: Typecheck
         run: npm run typecheck
 
-      - name: Backend tests
-        working-directory: tests
-        run: npm run test:backend
-
       - name: Unit tests
-        working-directory: frontend
         run: npm test
 
-      - name: Typecheck
-        working-directory: frontend
-        run: npx tsc --noEmit && npx tsc --noEmit -p tsconfig.tests.json
+      - name: MCP tests
+        run: npm run test:mcp
 
       - name: Compile Python
-        run: python -m py_compile backend/*.py
+        run: python -m py_compile pipeline/*.py
 
       - name: Install Playwright
-        working-directory: tests
         run: npx playwright install --with-deps chromium
 
       - name: End-to-end tests
-        working-directory: tests
-        run: npm test
-
-      - name: Issue tests
-        working-directory: tests
-        run: npx playwright test -c playwright.issues.config.ts --grep-invert "LAG-|BUG-03-02"
+        run: npx playwright test --grep-invert "LAG-|BUG-03-02"
 
       - name: Speed tests (report only, shared runners are too variable to block on)
         continue-on-error: true
-        working-directory: tests
-        run: npx playwright test -c playwright.issues.config.ts --grep "LAG-|BUG-03-02" --retries=0
+        run: npx playwright test --grep "LAG-|BUG-03-02" --retries=0
 
       - name: Upload Playwright report
         if: failure()
@@ -77,6 +48,6 @@ jobs:
         with:
           name: playwright-report
           path: |
-            tests/playwright-report/
-            tests/test-results/
+            playwright-report/
+            test-results/
           if-no-files-found: ignore
