@@ -23,24 +23,21 @@ that hospitals can prepare before time.
 
 ## Inspiration
 
-Every year, ransomware attacks target more hospitals. After the news, patients still need help, and affected hospitals
-can't give them that care. We built Overflow to help hospitals work out how to spread those patients across nearby
-hospitals without forcing a few emergency rooms to absorb a huge influx.
+Every year, ransomware attacks target more & more hospitals. After the news, the patients still need help, & affected hospitals can't give them that care. That problem was our inspiration to build Overflow to help hospitals figure out how to distribute these patients to nearby hospitals efficiently, without forcing nearby ERs to absorb a huge influx.
 
-## Why it matters
+## Why It Matters & Its Affects
 
-- In a 2021 San Diego attack, ambulance arrivals at two nearby emergency departments rose 35%
-  ([Dameff et al., 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10167570/)).
-- In 2006 the Institute of Medicine warned that U.S. emergency care was at "the breaking point", with about 500,000
-  ambulances diverted in 2003.
-- From 2016 to 2021, 374 ransomware attacks hit U.S. health care delivery organizations, exposing the records of
-  nearly 42 million patients (Neprash et al., JAMA Health Forum, 2022).
+In a 2021 San Diego attack, ambulance arrivals at two nearby emergency rooms rose 35% ([Dameff et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC10167570/)). This causes slowdowns, inefficient routing, & risks lives. For over twenty years, the Institute of Medicine has warned that U.S. emergency care is at "the breaking point," with about 500,000 ambulance diversions a year. Today, ransomware adds to the strain: from 2016 to 2021, 374 attacks hit U.S. healthcare, exposing nearly 42 million patients' records (Neprash, JAMA Health Forum, 2022).
+
+## How Overflow Works
+
+In Overflow, you can select any of the 4,467 hospitals & set its status to offline. Its ambulances are immediately redirected to a nearby center, routed based on size & driving time. If a hospital becomes overloaded, hospitals pass the excess on, displaying stress spreading in waves. You can also modify a sandbox with conditions like natural disasters, or request an AI-powered routing plan. AI agents can also run these tests through our MCP server. And all of this runs on public CMS, Census & OpenStreetMap data.
 
 ## Features
 
 - Take one or more hospitals offline and watch ambulances move to nearby ones, shared by hospital size and drive time.
 - See stress spread in waves: a hospital over its limit passes the excess on.
-- **Plan it for me**: an exact routing plan, with a neural network's draft shown for comparison.
+- **Plan it for me**: an exact routing plan with the least total driving.
 - Sandbox: draw flu outbreaks, snow, ice, hurricanes, tornadoes, traffic or road closures, add highway jams, and
   change demand, road speed and the capacity limit.
 - Share a scenario by copying the page address.
@@ -158,13 +155,14 @@ response in `data/cache/` and pause between route requests. No routing calls hap
 - No live bed, staffing or traffic data.
 - Not validated against a real outage or with hospital staff.
 
-## What's next
+## How It’s Unique & What’s Next
 
-ReddiNet and similar systems report and model diversions. We did not find an open tool that lets hospital staff
-rehearse an attack before it happens. Next we want to add live bed data, traffic estimates and weather-API delay
-tracking, and to test Overflow on real cases with hospitals.
+While systems such as ReddiNet report & model these diversions, we didn't find any open tool that lets hospital staff rehearse an attack before it happens to prepare. We plan to improve accuracy with live bed data, traffic estimates, & weather API-based delay tracking, & see how a hospital would use Overflow through genuine case testing.
 
-## AI use
+## AI Use
 
-We used Gemini and Claude to help us research, and GitHub Copilot and local Ollama models to help write code, manage
-conflicting pull requests and find bugs for us to fix.
+We used Gemini & Claude to help us research & used Github Copilot & local Ollama models to assist us with code, managing conflicting PRs, & finding bugs for us to fix checking issues.
+
+## License
+
+[MIT](LICENSE). The bundled Lora and Work Sans fonts use the SIL Open Font License, and hospital, route and map data keep their providers' terms.
