@@ -11,8 +11,6 @@ Built by Vedant Daga and Ananjay Sharma for the Blind Spot hackathon, December 1
 
 ![Overflow with Concord Hospital offline, showing nearby hospitals on the map](frontend/public/og.png)
 
-> A demonstration only: the numbers are estimates and simulated limits. Do not use it for dispatch or care decisions.
-
 ## The blind spot
 
 A hospital cyberattack makes headlines, but after the news the harm keeps spreading to neighboring emergency rooms,
@@ -67,28 +65,9 @@ npm run dev
 
 Then open http://localhost:3000.
 
-## Deploy
-
-The app is a static export: there is no server, database or API key.
-
-```
-cd frontend
-npm ci
-npm run build
-```
-
-Upload `frontend/out` to any static host (on Vercel, set the root directory to `frontend`). Outside Vercel, set
-`SITE_URL` to the public address when building so link previews get the right image URL.
-
-To roll back, redeploy the previous commit.
-
 ## Configuration
 
 No API keys or `.env` file are needed.
-
-| Variable | When to set it |
-| --- | --- |
-| `SITE_URL` | Building for a host other than Vercel, so link previews get the right image URL |
 
 ## MCP server
 
@@ -99,22 +78,6 @@ npm run mcp
 ```
 
 `.mcp.json` registers it as `overflow` for Claude Code, so run `npm ci` in `backend/` and open the repo there.
-
-## Test
-
-Run `npm ci` in `frontend/`, `backend/` and `tests/` first.
-
-```
-cd frontend
-npm test                 # app unit tests
-npm run build
-cd ../tests
-npm test                 # end to end (first time: npx playwright install chromium)
-npm run test:backend     # simulation and MCP server
-npm run test:issues      # one test per reported issue
-```
-
-In `backend/`, `npm run typecheck` checks the simulation.
 
 ## Layout
 
