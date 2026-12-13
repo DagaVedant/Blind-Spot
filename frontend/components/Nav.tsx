@@ -6,7 +6,8 @@ export default function Nav() {
   return (
     <nav className="menu" aria-label="Pages">
       <Link className="brand" href="/">
-        Overflow
+        <img src="/icon.svg" alt="" width={24} height={24} />
+        overflow
       </Link>
       <Link className="about" href="/about/">
         About
