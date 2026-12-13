@@ -9,10 +9,10 @@ const root = fileURLToPath(new URL("../..", import.meta.url));
 const read = (file: string) => readFileSync(`${root}/${file}`, "utf8");
 const toml = read("codex-mcp/config.toml");
 const configs = {
-  "Claude Code": JSON.parse(read(".mcp.json")).mcpServers.overflow,
-  Cursor: JSON.parse(read(".cursor/mcp.json")).mcpServers.overflow,
-  Ollama: JSON.parse(read(".ollama/mcp.json")).mcpServers.overflow,
-  "VS Code Copilot": JSON.parse(read(".vscode/mcp.json")).servers.overflow,
+  "Claude Code": JSON.parse(read("claude-mcp/mcp.json")).mcpServers.overflow,
+  Cursor: JSON.parse(read("cursor-mcp/mcp.json")).mcpServers.overflow,
+  Ollama: JSON.parse(read("ollama-mcp/mcp.json")).mcpServers.overflow,
+  "VS Code Copilot": JSON.parse(read("copilot-mcp/mcp.json")).servers.overflow,
   Codex: { command: /command = "(.*)"/.exec(toml)![1], args: JSON.parse(/args = (\[.*\])/.exec(toml)![1]) },
 };
 
