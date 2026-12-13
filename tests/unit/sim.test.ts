@@ -6,7 +6,7 @@ import type { Hospital, Scenario } from "../../lib/types.ts";
 import { affected, decode, encode } from "../../lib/events.ts";
 
 const load = (name: string): Hospital[] =>
-  JSON.parse(readFileSync(new URL(`../../data/site/${name}.json`, import.meta.url), "utf8"));
+  JSON.parse(readFileSync(new URL(`../../public/data/${name}.json`, import.meta.url), "utf8"));
 
 for (const name of ["TEST", "NH"]) {
   const hospitals = load(name);
@@ -74,7 +74,7 @@ test("NH: each hospital offline alone -- no return moves, the line holds, patien
 });
 
 test("auto plan keeps hand-placed ambulances and places the rest once", () => {
-  const hospitals: Hospital[] = JSON.parse(readFileSync(new URL("../../data/site/NH.json", import.meta.url), "utf8"));
+  const hospitals: Hospital[] = JSON.parse(readFileSync(new URL("../../public/data/NH.json", import.meta.url), "utf8"));
   const off = hospitals.find((h) => h.name === "Elliot Hospital")!;
   const s = { offline: [off.id], threshold: 0.2, demand: 0, roadSlowdown: 0 };
   const far = off.neighbors[5];

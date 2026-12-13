@@ -2,10 +2,10 @@ import { readFileSync } from "node:fs";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
-import { rankCritical, reroutePlan, runScenario, writeBriefing } from "../sim/index";
-import type { Hospital, Options } from "../sim/index";
+import { rankCritical, reroutePlan, runScenario, writeBriefing } from "./sim/index";
+import type { Hospital, Options } from "./sim/index";
 
-const DATA = new URL("../../data/site/", import.meta.url);
+const DATA = new URL("../public/data/", import.meta.url);
 const STATES = new Set([
   "AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN",
   "MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA",
@@ -19,7 +19,7 @@ function load(state: string): Hospital[] {
     try {
       cache.set(state, JSON.parse(readFileSync(new URL(`${state}.json`, DATA), "utf8")));
     } catch {
-      throw new Error(`no data file for ${state} yet: run python3 backend/build.py ${state}`);
+      throw new Error(`no data file for ${state} yet: run python3 pipeline/build.py ${state}`);
     }
   }
   return cache.get(state)!;

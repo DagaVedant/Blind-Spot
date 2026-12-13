@@ -1,4 +1,4 @@
-import type { Edv, Hospital } from "../../../backend/sim/types";
+import type { Edv, Hospital } from "../../../mcp/sim/types";
 
 export function h(id: string, edv: Edv, neighbors: [string, number][] = []): Hospital {
   return {

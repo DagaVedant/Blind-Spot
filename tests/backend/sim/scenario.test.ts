@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { AMBULANCE_SHARE, YEARLY_VISITS } from "../../../backend/sim/assumptions";
-import { runScenario, spare } from "../../../backend/sim/scenario";
-import type { Hospital } from "../../../backend/sim/types";
+import { AMBULANCE_SHARE, YEARLY_VISITS } from "../../../mcp/sim/assumptions";
+import { runScenario, spare } from "../../../mcp/sim/scenario";
+import type { Hospital } from "../../../mcp/sim/types";
 import { h, opts } from "./fixtures";
 
 const a = (x: Hospital) => (YEARLY_VISITS[x.edv] / 365) * AMBULANCE_SHARE;
@@ -122,7 +122,7 @@ describe("validation", () => {
 
 describe("real NH data", () => {
   it("taking the largest hospital offline returns finite numbers", () => {
-    const nh: Hospital[] = JSON.parse(readFileSync(new URL("../../../data/site/NH.json", import.meta.url), "utf8"));
+    const nh: Hospital[] = JSON.parse(readFileSync(new URL("../../../public/data/NH.json", import.meta.url), "utf8"));
     const rank = { "very high": 3, high: 2, medium: 1, low: 0 } as const;
     const biggest = nh.filter((x) => x.state === "NH").sort((x, y) => rank[y.edv] - rank[x.edv] || (x.id < y.id ? -1 : 1))[0];
     const r = runScenario(nh, opts([biggest.id]));

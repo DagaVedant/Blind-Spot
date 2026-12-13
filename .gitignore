@@ -19,5 +19,5 @@ test-results/
 !.env.example
 .DS_Store
 Thumbs.db
-public/data/
 /plans/
+data/build_report.txt

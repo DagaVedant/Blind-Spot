@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { AMBULANCE_SHARE, YEARLY_VISITS } from "../../../backend/sim/assumptions";
-import { rankCritical } from "../../../backend/sim/rank";
-import { reroutePlan } from "../../../backend/sim/reroute";
-import { writeBriefing } from "../../../backend/sim/briefing";
-import { runScenario, spare } from "../../../backend/sim/scenario";
+import { AMBULANCE_SHARE, YEARLY_VISITS } from "../../../mcp/sim/assumptions";
+import { rankCritical } from "../../../mcp/sim/rank";
+import { reroutePlan } from "../../../mcp/sim/reroute";
+import { writeBriefing } from "../../../mcp/sim/briefing";
+import { runScenario, spare } from "../../../mcp/sim/scenario";
 import { h, opts } from "./fixtures";
 
 describe("reroutePlan", () => {

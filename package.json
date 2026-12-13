@@ -3,8 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "predev": "node scripts/copy-data.mjs",
-    "prebuild": "node scripts/copy-data.mjs",
+    "mcp": "tsx mcp/server.ts",
     "dev": "next dev",
     "build": "next build",
     "postbuild": "node scripts/flatten-rsc.mjs",
@@ -15,11 +14,13 @@
     "test:issues": "npm run build && playwright test -c playwright.issues.config.ts"
   },
   "dependencies": {
+    "javascript-lp-solver": "^1.2.0",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.91.0",
     "next": "^16.5.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
@@ -28,6 +29,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   }

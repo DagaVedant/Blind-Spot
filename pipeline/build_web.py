@@ -5,7 +5,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / "cache"
-OUT = ROOT / "data" / "site"
+OUT = ROOT / "public" / "data"
 CMS = "https://data.cms.gov/provider-data/api/1/datastore/query/"
 OSRM = "https://router.project-osrm.org/"
 UA = {"User-Agent": "overflow-hackathon/1.0"}

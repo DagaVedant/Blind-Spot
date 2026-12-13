@@ -4,7 +4,7 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 const client = new Client({ name: "test", version: "1" });
-beforeAll(() => client.connect(new StdioClientTransport({ command: process.execPath, args: ["node_modules/tsx/dist/cli.mjs", "mcp/server.ts"], cwd: fileURLToPath(new URL("../../backend", import.meta.url)) })), 30000);
+beforeAll(() => client.connect(new StdioClientTransport({ command: process.execPath, args: ["node_modules/tsx/dist/cli.mjs", "mcp/server.ts"], cwd: fileURLToPath(new URL("../..", import.meta.url)) })), 30000);
 afterAll(() => client.close());
 
 const call = async (name: string, args: Record<string, unknown>) => {

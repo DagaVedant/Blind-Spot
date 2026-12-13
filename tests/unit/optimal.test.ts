@@ -57,7 +57,7 @@ test("plans on random road networks place all they can with the least total driv
 
 test("routing with the network places as much as the solver with at most 5% more driving", () => {
   const net = JSON.parse(readFileSync(new URL("../../neural-network/net.json", import.meta.url), "utf8"));
-  const hospitals: Hospital[] = JSON.parse(readFileSync(new URL("../../data/site/NH.json", import.meta.url), "utf8"));
+  const hospitals: Hospital[] = JSON.parse(readFileSync(new URL("../../public/data/NH.json", import.meta.url), "utf8"));
   let used = 0;
   for (let i = 0; i < 40; i++) {
     const scenario: Scenario = { offline: [hospitals[i % hospitals.length].id], threshold: 0.2, demand: 0, roadSlowdown: 0 };

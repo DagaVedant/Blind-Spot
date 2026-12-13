@@ -2,7 +2,7 @@ import { createWriteStream, readFileSync } from "node:fs";
 import { dailyAmbulances, drives, reroutePlan } from "../lib/sim.ts";
 import { features, rivals } from "./net.ts";
 
-const hospitals = JSON.parse(readFileSync(new URL("../data/site/NH.json", import.meta.url)));
+const hospitals = JSON.parse(readFileSync(new URL("../public/data/NH.json", import.meta.url)));
 const byId = new Map(hospitals.map((h) => [h.id, h]));
 let seed = 1;
 const random = () => ((seed = (seed * 48271) % 2147483647) - 1) / 2147483646;

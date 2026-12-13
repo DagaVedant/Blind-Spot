@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / "cache" / "osm.json"
-sys.path.insert(0, str(ROOT / "backend"))
+sys.path.insert(0, str(ROOT / "pipeline"))
 import build  # noqa: E402
 
 

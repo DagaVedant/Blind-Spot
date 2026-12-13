@@ -83,6 +83,6 @@ export function writeBriefing(hospitals: Hospital[], opts: Options, result: Resu
   L.push("");
 
   L.push("## 6. Data", "");
-  L.push("CMS Provider Data (datasets xubh-q36u and yv7e-xc69); US Census Geocoder; OSRM with OpenStreetMap data (some hospital locations also from OpenStreetMap Nominatim; see data/build_report.txt).");
+  L.push("CMS Provider Data (datasets xubh-q36u and yv7e-xc69); US Census Geocoder; OSRM with OpenStreetMap data (some hospital locations also from OpenStreetMap Nominatim).");
   return L.join("\n") + "\n";
 }
