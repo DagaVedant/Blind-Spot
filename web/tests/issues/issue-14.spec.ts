@@ -77,3 +77,9 @@ test("[UI-11b] hospital error keeps the header and centers a spinner with the me
     page.locator(".spinner, [aria-busy='true'], [role='progressbar'], .page i, [role='alert'] i, [role='status'] i").first(),
   ).toBeVisible();
 });
+
+test("no road-route warning when every file loads", async ({ page }) => {
+  await page.goto("/?off=300001");
+  await page.waitForTimeout(4000); // the warning appeared once the moved routes resolved
+  await expect(page.getByText("Some road routes did not load")).toHaveCount(0);
+});

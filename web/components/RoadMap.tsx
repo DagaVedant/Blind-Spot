@@ -85,8 +85,13 @@ const halo = (base: number, zoom: number) => Math.max(7, Math.min(60, base * 2 *
 const shape = (z: { lat: number; lon: number; km: number; tall?: number }, style: L.PathOptions): L.Path =>
   z.tall ? L.rectangle(bounds(z), style) : L.circle([z.lat, z.lon], { ...style, radius: z.km * 1000 });
 
+// null: a route file failed to load. undefined: loaded, but it has no road line for this pair.
 const joined = async (path: string[]) => {
-  const legs = await Promise.all(path.slice(1).map(async (to, i) => (await loadRoutes(path[i]).catch(() => undefined))?.[to]));
+  let failed = false;
+  const legs = await Promise.all(
+    path.slice(1).map(async (to, i) => (await loadRoutes(path[i]).catch(() => void (failed = true)))?.[to]),
+  );
+  if (failed) return null;
   return legs.every((leg) => leg) ? legs.flatMap((leg) => leg!) : undefined;
 };
 
@@ -780,7 +785,7 @@ export default function RoadMap(props: Props) {
       (found) => {
         if (stale) return;
         roads.clearLayers();
-        if (found.some((f) => !f.line)) setError(ROUTE_LOAD_ERROR);
+        if (found.some((f) => f.line === null)) setError(ROUTE_LOAD_ERROR);
         else if (moved.length) {
           clearRouteFailure();
           setError(null);
