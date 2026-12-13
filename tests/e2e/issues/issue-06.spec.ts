@@ -186,7 +186,7 @@ test("[UX-10] Sandbox events can be placed with the keyboard", async ({ page }) 
 
 test("[UX-10b] Offline count updates one mounted live region", async ({ page }) => {
   await open(page, `?sel=${CONCORD}`);
-  const live = page.locator("p[role='status']");
+  const live = page.locator("p.sr-only[role='status']");
   await expect(live).toBeVisible();
   const handle = await live.elementHandle();
   expect(handle).not.toBeNull();

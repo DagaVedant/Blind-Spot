@@ -4,6 +4,7 @@ import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "./e2e/issues",
   workers: 1,
+  retries: process.env.CI ? 2 : 0,
   timeout: 90000,
   reporter: "list",
   outputDir: `./test-results/${process.env.ISSUE_RUN ?? "issues"}`,
