@@ -38,7 +38,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           
           <Suspense>
             <Nav />
-            <main id="main">{children}</main>
+            <main id="main" tabIndex={-1}>{children}</main>
           </Suspense>
         </DataProvider>
       </body>

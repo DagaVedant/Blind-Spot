@@ -1,7 +1,7 @@
 "use client";
 
 import { Ambulance, ArrowLeft, Building2, Clock, MapPin, Power, Users } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Sandbox } from "../components/Sandbox";
 import { KINDS, type Kind } from "../lib/events.ts";
 import { useWorld } from "../lib/world";
@@ -104,15 +104,27 @@ export default function MapPage() {
   const filled = receivers.filter((id) => over.includes(id));
   const taking = receivers;
 
+  // keyboard users keep their place: pin -> Take offline -> Plan it for me
+  useEffect(() => {
+    if (h && !side) document.getElementById("take-offline")?.focus();
+  }, [h?.id]);
+  useEffect(() => {
+    const now = document.activeElement;
+    if (side && (now === document.body || now?.id === "take-offline")) document.getElementById("plan-it")?.focus();
+  }, [side]);
+
   return (
     <div className="mapscreen">
+      <p className="sr-only" role="status">
+        {off.length} {off.length === 1 ? "hospital" : "hospitals"} offline
+      </p>
       {side && (
-        <section className="panel" aria-label="Response plan">
+        <section className="panel">
           <PlanSheet plan={plan} />
         </section>
       )}
       {h && !side && (
-      <section className="panel" aria-live="polite" aria-label="Hospital details">
+      <section className="panel" aria-label="Hospital details">
           <div className="place" key={h.id}>
             <figure>
               <Photo h={h} />
@@ -128,7 +140,7 @@ export default function MapPage() {
                 {h.state}
               </p>
               <StatusTag status={status} />
-              <button className={isOff ? "button primary wide offline-toggle" : "button danger wide offline-toggle"} onClick={() => toggle(h.id)}>
+              <button id="take-offline" className={isOff ? "button primary wide offline-toggle" : "button danger wide offline-toggle"} onClick={() => toggle(h.id)}>
                 <Power aria-hidden="true" /> {isOff ? "Bring back online" : "Take offline"}
               </button>
             </header>

@@ -1,7 +1,7 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useSearchParams } from "next/navigation";
 import { count } from "./shared";
@@ -64,6 +64,12 @@ export function PlanSheet({ plan }: { plan: ReturnType<typeof usePlan> }) {
   const { hospitals } = useWorld();
   const { scenario, set } = useScenario();
   const [thinking, setThinking] = useState(false);
+  const planButton = useRef<HTMLButtonElement>(null);
+  const wasThinking = useRef(false);
+  useEffect(() => {
+    if (wasThinking.current && !thinking) planButton.current?.focus();
+    wasThinking.current = thinking;
+  }, [thinking]);
   const { pinned, save, got, room, over, moves, reach } = plan;
   const byId = new Map(hospitals.map((h) => [h.id, h]));
   const off = scenario.offline;
@@ -97,7 +103,7 @@ export function PlanSheet({ plan }: { plan: ReturnType<typeof usePlan> }) {
 
   return (
     <section className="sheet plan" aria-label="Response plan">
-      <header aria-live="polite">
+      <header>
         <div>
           <h2>
             {off.length} {off.length > 1 ? "hospitals" : "hospital"} offline
@@ -117,7 +123,7 @@ export function PlanSheet({ plan }: { plan: ReturnType<typeof usePlan> }) {
           </p>
         </div>
       </header>
-      <button className="button primary wide" onClick={optimize} disabled={thinking}>
+      <button id="plan-it" ref={planButton} className="button primary wide" onClick={optimize} disabled={thinking}>
         {left < 0.05 ? "Plan again" : "Plan it for me"}
       </button>
       {thinking &&

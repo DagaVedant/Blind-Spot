@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { affected, decode, encode, type Zone } from "./events.ts";
+import { affected, decode, encode, nudgeShape, type Zone } from "./events.ts";
 import { runScenario } from "./sim.ts";
 import type { Hospital } from "./types.ts";
 
@@ -126,4 +126,18 @@ test("slowed roads retain their base time and remain reachable under the normal-
   assert.deepEqual(edge, { id: "B", minutes: 120, base: 60 });
   assert.equal(result.moves[0].to, "B");
   assert.equal(result.moves[0].addedMinutes, 120);
+});
+
+const box = { lat: 40, lon: -100, km: 50 };
+test("nudgeShape moves with arrow keys", () => {
+  assert.ok(Math.abs(nudgeShape(box, "ArrowUp", 111)!.lat - 41) < 1e-9);
+  assert.ok(nudgeShape(box, "ArrowLeft", 10)!.lon < -100);
+  assert.ok(nudgeShape(box, "ArrowRight", 10)!.lon > -100);
+});
+test("nudgeShape resizes both sides of a rectangle, with a floor", () => {
+  assert.deepEqual(nudgeShape({ ...box, tall: 40 }, "+", 1), { ...box, km: 62.5, tall: 50 });
+  assert.equal(nudgeShape({ ...box, km: 10 }, "-", 1)!.km, 10);
+});
+test("nudgeShape ignores other keys", () => {
+  assert.equal(nudgeShape(box, "a", 1), null);
 });
