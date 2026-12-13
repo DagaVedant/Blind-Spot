@@ -7,7 +7,8 @@
     "build": "next build",
     "postbuild": "node flatten-rsc.mjs",
     "test": "node --test lib/sim.test.ts lib/sim.edge.test.ts lib/sim.performance.test.ts lib/events.test.ts",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:issues": "npm run build && playwright test -c playwright.issues.config.ts"
   },
   "dependencies": {
     "leaflet": "^1.9.4",
