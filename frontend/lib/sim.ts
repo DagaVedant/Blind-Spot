@@ -1,12 +1,11 @@
 import type { Hospital, Move, Result, Scenario } from "./types.ts";
 
-
 export const EDV_YEARLY_VISITS = { low: 10_000, medium: 30_000, high: 50_000, "very high": 70_000 };
-export const AMBULANCE_SHARE = 0.15;
-export const NEIGHBORS_USED = 8;
+const AMBULANCE_SHARE = 0.15;
+const NEIGHBORS_USED = 8;
 export const MAX_MINUTES = 90;
 export const LOCAL_MINUTES = 45;
-export const FAR_MINUTES = 300; 
+const FAR_MINUTES = 300;
 
 type Drive = { minutes: number; path: string[] };
 const publicDriveCache = new WeakMap<Map<string, Hospital>, Map<string, Map<string, Drive>>>();
@@ -27,21 +26,12 @@ const writeDriveCache = (cache: Map<string, Map<string, Drive>>, from: string, r
   if (cache.size > MAX_CACHED_DRIVE_SOURCES) cache.delete(cache.keys().next().value!);
 };
 
-
 export const dailyAmbulances = (h: Hospital) => (EDV_YEARLY_VISITS[h.edv] / 365) * AMBULANCE_SHARE;
-
-const reachable = (h: Hospital, closed: Set<string>, slow: number) =>
-  h.neighbors
-    
-    .filter((n) => !closed.has(n.id) && (n.base ?? n.minutes) <= MAX_MINUTES)
-    .map((n) => ({ id: n.id, minutes: n.minutes * (1 + slow) }));
-
 
 const spare = (h: Hospital, s: Scenario) =>
   Math.max(0, s.threshold - s.demand - (h.surge ?? 0)) * dailyAmbulances(h) * ((s.hours ?? 24) / 24);
 
 const displacedFrom = (h: Hospital, s: Scenario) => dailyAmbulances(h) * ((s.hours ?? 24) / 24) * (1 + s.demand + (h.surge ?? 0));
-
 
 export function runScenario(hospitals: Hospital[], s: Scenario): Result {
   const byId = new Map(hospitals.map((h) => [h.id, h]));
@@ -52,11 +42,14 @@ export function runScenario(hospitals: Hospital[], s: Scenario): Result {
   let unserved = 0;
   let queue = [...offline].map((id) => [id, displacedFrom(byId.get(id)!, s)] as const);
 
-  
   for (let wave = 1; queue.length; wave++) {
     const closed = new Set([...offline, ...full]);
     for (const [from, patients] of queue) {
-      const near = reachable(byId.get(from)!, closed, s.roadSlowdown).slice(0, NEIGHBORS_USED);
+      const near = byId
+        .get(from)!
+        .neighbors.filter((n) => !closed.has(n.id) && (n.base ?? n.minutes) <= MAX_MINUTES)
+        .map((n) => ({ id: n.id, minutes: n.minutes * (1 + s.roadSlowdown) }))
+        .slice(0, NEIGHBORS_USED);
       if (!near.length) {
         unserved += patients;
         continue;
@@ -81,7 +74,6 @@ export function runScenario(hospitals: Hospital[], s: Scenario): Result {
   }
   return { moves, overloaded: [...full], unserved };
 }
-
 
 function calculateDrives(byId: Map<string, Hospital>, from: string) {
   type Best = Drive & { order: number };
@@ -111,12 +103,17 @@ function calculateDrives(byId: Map<string, Hospital>, from: string) {
         if (left >= heap.length) break;
         const right = left + 1;
         let child = left;
-        if (right < heap.length &&
-            (heap[right].minutes < heap[left].minutes ||
-              (heap[right].minutes === heap[left].minutes && heap[right].order < heap[left].order)))
+        if (
+          right < heap.length &&
+          (heap[right].minutes < heap[left].minutes ||
+            (heap[right].minutes === heap[left].minutes && heap[right].order < heap[left].order))
+        )
           child = right;
-        if (heap[child].minutes > last.minutes ||
-            (heap[child].minutes === last.minutes && heap[child].order >= last.order)) break;
+        if (
+          heap[child].minutes > last.minutes ||
+          (heap[child].minutes === last.minutes && heap[child].order >= last.order)
+        )
+          break;
         heap[i] = heap[child];
         i = child;
       }
@@ -149,30 +146,26 @@ function calculateDrives(byId: Map<string, Hospital>, from: string) {
   return new Map([...best].map(([id, d]) => [id, { minutes: d.minutes, path: [...d.path] }]));
 }
 
+function cachedDrives<K extends object>(
+  store: WeakMap<K, Map<string, Map<string, Drive>>>,
+  key: K,
+  byId: Map<string, Hospital>,
+  from: string,
+) {
+  let fromCache = store.get(key);
+  if (!fromCache) store.set(key, (fromCache = new Map()));
+  const cached = readDriveCache(fromCache, from);
+  if (cached)
+    return new Map([...cached].map(([id, d]) => [id, { minutes: d.minutes, path: [...d.path] }]));
+  const result = calculateDrives(byId, from);
+  const stored = new Map([...result].map(([id, d]) => [id, { minutes: d.minutes, path: [...d.path] }]));
+  writeDriveCache(fromCache, from, stored);
+  return new Map([...stored].map(([id, d]) => [id, { minutes: d.minutes, path: [...d.path] }]));
+}
+
 export function drives(byId: Map<string, Hospital>, from: string) {
-  let fromCache = publicDriveCache.get(byId);
-  if (!fromCache) publicDriveCache.set(byId, (fromCache = new Map()));
-  const cached = readDriveCache(fromCache, from);
-  if (cached)
-    return new Map([...cached].map(([id, d]) => [id, { minutes: d.minutes, path: [...d.path] }]));
-  const result = calculateDrives(byId, from);
-  const stored = new Map([...result].map(([id, d]) => [id, { minutes: d.minutes, path: [...d.path] }]));
-  writeDriveCache(fromCache, from, stored);
-  return new Map([...stored].map(([id, d]) => [id, { minutes: d.minutes, path: [...d.path] }]));
+  return cachedDrives(publicDriveCache, byId, byId, from);
 }
-
-function cachedGraphDrives(hospitals: Hospital[], byId: Map<string, Hospital>, from: string) {
-  let fromCache = graphDriveCache.get(hospitals);
-  if (!fromCache) graphDriveCache.set(hospitals, (fromCache = new Map()));
-  const cached = readDriveCache(fromCache, from);
-  if (cached)
-    return new Map([...cached].map(([id, d]) => [id, { minutes: d.minutes, path: [...d.path] }]));
-  const result = calculateDrives(byId, from);
-  const stored = new Map([...result].map(([id, d]) => [id, { minutes: d.minutes, path: [...d.path] }]));
-  writeDriveCache(fromCache, from, stored);
-  return new Map([...stored].map(([id, d]) => [id, { minutes: d.minutes, path: [...d.path] }]));
-}
-
 
 export function reroutePlan(
   hospitals: Hospital[],
@@ -186,7 +179,7 @@ export function reroutePlan(
   const room = new Map(hospitals.map((h) => [h.id, spare(h, s)]));
   const pairs = [...offline]
     .flatMap((from) =>
-      [...(known?.get(from) ?? cachedGraphDrives(hospitals, byId, from))]
+      [...(known?.get(from) ?? cachedDrives(graphDriveCache, hospitals, byId, from))]
         .filter(([id]) => !offline.has(id))
         .map(([id, d]) => ({
           from,
@@ -213,8 +206,6 @@ export function reroutePlan(
     const p = pairs.find((x) => x.from === pin.from && x.id === pin.to);
     if (p) place(p, pin.patients);
   }
-  
-  
   for (const from of offline) {
     const open = pairs.filter((p) => p.from === from && room.get(p.id)! > 1e-9);
     const wanted = left.get(from)!;
@@ -229,8 +220,7 @@ export function reroutePlan(
     const share = Math.min(1, wanted / free);
     for (const p of local) place(p, room.get(p.id)! * share);
   }
-  for (const p of pairs) place(p, Math.max(0, room.get(p.id)!)); 
-  
+  for (const p of pairs) place(p, Math.max(0, room.get(p.id)!));
   for (const from of offline) {
     const mine = pairs.filter((p) => p.from === from);
     const close = mine.filter((p) => p.minutes <= LOCAL_MINUTES * (1 + s.roadSlowdown));
@@ -244,7 +234,6 @@ export function reroutePlan(
   return { moves, overloaded: [...over], unserved: unserved < 1e-9 ? 0 : unserved };
 }
 
-
 export function received(result: Result, hospitals: Hospital[], s: Scenario) {
   const net = new Map<string, number>();
   for (const m of result.moves) net.set(m.to, (net.get(m.to) ?? 0) + m.patients);
@@ -252,7 +241,6 @@ export function received(result: Result, hospitals: Hospital[], s: Scenario) {
   for (const h of hospitals) if (full.has(h.id)) net.set(h.id, spare(h, s));
   return net;
 }
-
 
 export function averageDrive(r: Result) {
   const delivered = r.moves.filter((m) => m.wave === 1).reduce((a, m) => a + m.patients, 0);

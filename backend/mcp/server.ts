@@ -1,4 +1,3 @@
-// Overflow MCP server (stdio). Never write to stdout except through the protocol: it would break it.
 import { readFileSync } from "node:fs";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
@@ -35,7 +34,6 @@ const settings = {
 };
 const optionShape = { state, offline: z.array(z.string()).min(1).describe("hospital ids to take offline"), ...settings };
 
-// Compact JSON: agents pay for every character.
 const text = (value: unknown) => ({ content: [{ type: "text" as const, text: typeof value === "string" ? value : JSON.stringify(value) }] });
 const fail = (e: unknown) => ({ isError: true, content: [{ type: "text" as const, text: e instanceof Error ? e.message : String(e) }] });
 const round = (x: number) => Math.round(x * 100) / 100;
@@ -45,7 +43,6 @@ function named(hospitals: Hospital[], r: ReturnType<typeof runScenario>, maxMove
   return {
     unservedPatients: round(r.unserved),
     overloaded: r.overloaded.map((id) => ({ id, name: name.get(id) })),
-    // A statewide cascade has thousands of moves, more than an agent can read: keep the largest.
     totalMoves: r.moves.length,
     moves: [...r.moves].sort((a, b) => b.patients - a.patients).slice(0, maxMoves).map((m) => ({
       from: { id: m.from, name: name.get(m.from) }, to: { id: m.to, name: name.get(m.to) },
@@ -55,7 +52,6 @@ function named(hospitals: Hospital[], r: ReturnType<typeof runScenario>, maxMove
   };
 }
 
-// Strict: a misspelled setting must fail, not silently run with the default.
 const maxMoves = z.number().int().min(0).max(5000).default(50).describe("largest patient moves to list; totalMoves is the full count");
 const planShape = z.strictObject({ ...optionShape, maxMoves });
 

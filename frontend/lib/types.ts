@@ -1,7 +1,4 @@
-
-
 export type Edv = "low" | "medium" | "high" | "very high";
-
 
 export interface Hospital {
   id: string;
@@ -11,9 +8,7 @@ export interface Hospital {
   lon: number;
   edv: Edv;
   op18b: number | null;
-  
   neighbors: { id: string; minutes: number; base?: number }[];
-  
   surge?: number;
   address?: string;
   city?: string;
@@ -35,7 +30,6 @@ export interface Move {
   patients: number;
   addedMinutes: number;
   wave: number;
-  
   via?: string[];
 }
 

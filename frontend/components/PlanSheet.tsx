@@ -13,7 +13,6 @@ import { parsePlan, planValue } from "../lib/url.ts";
 
 type Pin = { from: string; to: string; patients: number };
 
-
 export function usePlan() {
   const { hospitals } = useWorld();
   const { scenario, query } = useScenario();
@@ -60,7 +59,6 @@ export function usePlan() {
       via: d && d.path.length > 2 ? d.path : undefined,
     };
   });
-  // solved: every displaced ambulance has a place and nobody is over their limit
   const solved =
     pinned.length > 0 &&
     !over.length &&
@@ -166,7 +164,7 @@ export function PlanSheet({
   onThinking?: (thinking: boolean) => void;
 }) {
   const { hospitals, zones } = useWorld();
-  const { scenario, line, flu, snow, set } = useScenario();
+  const { scenario, set } = useScenario();
   const [thinking, setThinking] = useState(false);
   const planButton = useRef<HTMLButtonElement>(null);
   const wasThinking = useRef(false);
@@ -209,7 +207,6 @@ export function PlanSheet({
   const placed = (from: string) => pinned.filter((p) => p.from === from).reduce((a, p) => a + p.patients, 0);
   const all = off.reduce((a, from) => a + total(from), 0);
   const left = off.reduce((a, from) => a + Math.max(0, total(from) - placed(from)), 0);
-  // Each source rounded to a tenth can sit just under 0.05 short. Those gaps add up, so completion is per source.
   const settled = off.every((from) => !byId.has(from) || total(from) - placed(from) < 0.05);
   const routesFailed = typeof document !== "undefined" && document.documentElement.dataset.routesFailed === "1";
 
@@ -262,7 +259,6 @@ export function PlanSheet({
       }
       setDeferZeros(true);
       setThinking(false);
-      // skip if everything was brought back online while planning
       const now = new URLSearchParams(window.location.search).get("off") ?? "";
       if (off.some((id) => now.split(",").includes(id))) auto();
     }, 100);
@@ -368,7 +364,6 @@ export function PlanSheet({
                   {drawRows && reach.get(from) ? (
                   <ul>
                     {[...reach.get(from)!]
-                      
                       .map(([id, d]) => ({ id, minutes: d.minutes }))
                       .filter((n) => {
                         if (deferZeros && (pinned.find((p) => p.from === from && p.to === n.id)?.patients ?? 0) <= 1e-9)

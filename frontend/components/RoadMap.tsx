@@ -11,26 +11,21 @@ import { END_EVENTS, dragGesture } from "../lib/draw.ts";
 import { paintEvents } from "./effects.ts";
 import { bounds, nudgeShape, type Area } from "../lib/events.ts";
 
-export interface Route {
+interface Route {
   from: string;
   to: string;
   patients: number;
   minutes: number;
   wave: number;
-  
   calm?: boolean;
   via?: string[];
 }
 
 interface Van {
   along: (t: number) => [number, number];
-  
   trip: number;
-  
   delay: number;
-  
   since: number;
-  
   home: boolean;
 }
 
@@ -38,32 +33,21 @@ interface Props {
   hospitals: Hospital[];
   offline?: string[];
   full?: string[];
-  
   near?: string[];
   selected?: string | null;
-  /** hospital to frame at zoom 12; set when a Send from heading is chosen */
   focusId?: string | null;
   routes?: Route[];
-  
   spill?: { from: string; to: string; via?: string[] }[];
-  
   animate?: boolean;
-  /** while planning, keep the last van frame instead of redrawing every ambulance */
   thinking?: boolean;
-  
   onSelect?: (id: string | null) => void;
-  
   load?: Record<string, number>;
   zones?: Zone[];
-  /** the plan places everyone within limits, so the impact circle is lifted */
   solved?: boolean;
-  
   jams?: { name: string; line: [number, number][] }[];
   onRemoveZone?: (index: number) => void;
-  
   rect?: boolean;
   onRemoveJam?: (name: string) => void;
-  
   drawing?: Kind | null;
   onDraw?: (circle: { lat: number; lon: number; km: number }) => void;
   label: string;
@@ -85,7 +69,6 @@ const halo = (base: number, zoom: number) => Math.max(7, Math.min(60, base * 2 *
 const shape = (z: { lat: number; lon: number; km: number; tall?: number }, style: L.PathOptions): L.Path =>
   z.tall ? L.rectangle(bounds(z), style) : L.circle([z.lat, z.lon], { ...style, radius: z.km * 1000 });
 
-// null: a route file failed to load. undefined: loaded, but it has no road line for this pair.
 const joined = async (path: string[]) => {
   let failed = false;
   const legs = await Promise.all(
@@ -96,7 +79,6 @@ const joined = async (path: string[]) => {
 };
 
 const width = (zoom: number) => Math.max(3, Math.min(18, (zoom - 6) * 2));
-
 
 const PIN = `<svg viewBox="0 0 32 40" aria-hidden="true">
 <path d="M16 39C14 34 2 25 2 15a14 14 0 0 1 28 0c0 10-12 19-14 24z" fill="currentColor" stroke="#fff" stroke-width="2"/>
@@ -117,8 +99,6 @@ const sprite = (svg: string) => Object.assign(new Image(), { src: `data:image/sv
 
 const SIZE = { low: 18, medium: 20, high: 23, "very high": 26 };
 
-// A marker click is delivered to the topmost icon, and Leaflet reports that icon's latlng.
-// Choose the hospital in the hit area whose own latlng is closest to the pointer.
 const closestPin = (
   map: L.Map,
   hospitals: Hospital[],
@@ -191,7 +171,6 @@ const loadRoutes = (from: string) => {
     );
   return cache.get(from)!;
 };
-
 
 function walker(line: Line) {
   const at = [0];
@@ -283,7 +262,6 @@ export default function RoadMap(props: Props) {
     const calm = matchMedia("(prefers-reduced-motion: reduce)");
     let roadSample: { zoom: number; vans: Van[]; points: { x: number; y: number }[][] } | null = null;
     const tick = (clock: number) => {
-      // reduced motion: freeze the clock so vans and event effects are drawn once, not animated
       const now = calm.matches ? born.current : clock;
       frame = requestAnimationFrame(tick);
       if (!canvas.isConnected || map.current !== m) return;
@@ -388,17 +366,16 @@ export default function RoadMap(props: Props) {
     });
     if (live) setTileNote("Map tiles are still loading");
     streets.addTo(m);
-    
+
     const scale = () => {
       const z = m.getZoom();
       el.current!.style.setProperty("--pin-scale", String(Math.max(0.5, Math.min(1, (z - 4) / 5))));
-      el.current!.classList.toggle("far", z < 10);
       for (const { layer } of pins.current.values())
         if (layer instanceof L.LayerGroup)
           layer.eachLayer((l) => {
             if (l instanceof L.CircleMarker) l.setRadius(halo((l.options as { base?: number }).base!, z));
           });
-      
+
       for (const group of [layers.current!.roads, layers.current!.calm])
         group.eachLayer((l) => {
           const road = l as L.Polyline & { options: { share?: number; extra?: number } };
@@ -421,10 +398,8 @@ export default function RoadMap(props: Props) {
       m.remove();
       map.current = null;
     };
-    
   }, []);
 
-  
   useEffect(() => {
     if (!props.drawing) return;
     const m = map.current!;
@@ -435,7 +410,7 @@ export default function RoadMap(props: Props) {
     let area = { lat: 0, lon: 0, km: 0, tall: undefined as number | undefined };
     m.dragging.disable();
     box.classList.add("drawing");
-    
+
     const size = (to: L.LatLng) => {
       const from = start!;
       if (!props.rect) return { lat: from.lat, lon: from.lng, km: Math.max(0.05, m.distance(from, to) / 1000), tall: undefined };
@@ -449,7 +424,6 @@ export default function RoadMap(props: Props) {
     };
     const show = (to: L.LatLng) => {
       area = size(to);
-      // reuse the one preview path while dragging
       if (drawnSoFar instanceof L.Rectangle) drawnSoFar.setBounds(bounds(area));
       else if (drawnSoFar instanceof L.Circle) drawnSoFar.setLatLng([area.lat, area.lon]).setRadius(area.km * 1000);
       else drawnSoFar = shape(area, { color, weight: 2, fillOpacity: 0.2, interactive: false }).addTo(m);
@@ -477,7 +451,6 @@ export default function RoadMap(props: Props) {
     };
     const up = () => gesture.end();
     const prevent = (e: Event) => e.cancelable && e.preventDefault();
-    // keyboard: arrow keys move a preview shape, +/- resize it, Enter places it
     let pick: Area | null = null;
     const key = (e: KeyboardEvent) => {
       if (start) return;
@@ -523,14 +496,13 @@ export default function RoadMap(props: Props) {
     };
   }, [props.drawing, props.rect]);
 
-  
   useEffect(() => {
     const group = layers.current!.jams;
     group.clearLayers();
     const m = map.current!;
     const host = group as L.LayerGroup & { ink?: L.Renderer };
     if (!host.ink || !m.hasLayer(host.ink)) host.ink = L.svg().addTo(m);
-    
+
     const removable = (layer: L.Path, name: string, act: () => void) =>
       layer
         .bindTooltip(`${name}: click to remove`, { sticky: true })
@@ -566,7 +538,6 @@ export default function RoadMap(props: Props) {
       );
   }, [JSON.stringify(props.zones), (props.jams ?? []).map((j) => j.name).join()]);
 
-  
   useEffect(() => {
     const group = layers.current!.pins;
     const bounds = map.current!.getBounds().pad(0.2);
@@ -669,9 +640,9 @@ export default function RoadMap(props: Props) {
         zIndexOffset: isOff || isSel ? 1000 : isFull || isNear ? 500 : 0,
       });
       const status = isOff ? "Offline" : isFull ? "At estimated limit" : isNear ? "Near limit" : "Open";
-      
+
       marker.bindTooltip(hoverCard(h, status, kind), { direction: "top", offset: [0, -tall / 2], opacity: 1, className: "tip-card" });
-      
+
       marker.on("mouseover focus", () => {
         const tip = marker.getTooltip()!;
         const low = map.current!.latLngToContainerPoint(marker.getLatLng()).y < 380;
@@ -689,7 +660,7 @@ export default function RoadMap(props: Props) {
         const box = L.bounds(origin, origin.add(size));
         onSelect.current?.(closestPin(m, remove.current.hospitals, point, (at) => box.contains(at), h.id));
       });
-      
+
       const base = isOff ? 22 : 16;
       const glow = isOff || isFull || isNear
         ? [L.circleMarker([h.lat, h.lon], {
@@ -726,7 +697,6 @@ export default function RoadMap(props: Props) {
     };
   }, [hospitals, offline.join(), full.join(), near.join(), selected, view, pinWave]);
 
-  
   const range = (id: string) => {
     const h = byId.get(id)!;
     const far = h.neighbors
@@ -740,7 +710,7 @@ export default function RoadMap(props: Props) {
   useEffect(() => {
     const area = layers.current!.area;
     area.clearLayers();
-    
+
     const shade = (id: string, radius: number, opacity: number) => {
       const h = byId.get(id);
       if (!h) return;
@@ -751,14 +721,12 @@ export default function RoadMap(props: Props) {
         const h = byId.get(id);
         return h ? [h] : [];
       });
-      // the small disks around full hospitals already show the hit area; a combined one would cover them
       if (spots.length && full.length <= 3) {
         const all = L.latLngBounds(spots.map((h) => [h.lat, h.lon]));
         const radius = Math.max(...spots.map((h) => range(h.id)));
         L.circle(all.getCenter(), { radius, stroke: false, fillColor: "#d01b10", fillOpacity: 0.18, interactive: false }).addTo(area);
       }
     } else if (!props.solved) for (const id of offline) shade(id, range(id), 0.18);
-    // many full hospitals: keep each disk small so they do not merge into one red pile
     const cap = full.length > 3 ? 9000 : Infinity;
     for (const id of full) shade(id, Math.min(cap, 5000 + Math.min(12, props.load?.[id] ?? 2) * 2000), 0.16);
   }, [offline.join(), spillKey, full.join(), JSON.stringify(props.load), hospitals, props.solved]);
@@ -775,7 +743,6 @@ export default function RoadMap(props: Props) {
       ...(renderer ? { renderer } : {}),
     } as L.PolylineOptions);
 
-  
   const moved = routes.filter((r) => !r.calm);
   useEffect(() => {
     const roads = layers.current!.roads;
@@ -792,12 +759,12 @@ export default function RoadMap(props: Props) {
         }
         const next: Van[] = [];
         for (const { r, line } of found) {
-          if (!line) continue; 
+          if (!line) continue;
           const share = r.wave > 1 ? 0.7 : 1;
-          
+
           road(line, "#fff", share, 4, 1).addTo(roads).bringToBack();
           road(line, ACCENT, share, 0, 1).addTo(roads);
-          
+
           const count = Math.min(4, Math.max(1, Math.ceil(r.patients / 5)));
           const along = walker(line);
           const trip = Math.min(30, Math.max(8, r.minutes * 0.5));
@@ -812,18 +779,13 @@ export default function RoadMap(props: Props) {
     };
   }, [roadKey(moved), animate, hospitals, view, routeRetry]);
 
-  
-  const calmInk = () => {
-    const m = map.current;
-    const host = layers.current?.jams as (L.LayerGroup & { ink?: L.Renderer }) | undefined;
-    if (!m || !host) return undefined;
-    if (!host.ink || !m.hasLayer(host.ink)) host.ink = L.svg().addTo(m);
-    return host.ink;
-  };
   const paintCalm = (found: { r: Route; line?: Line }[]) => {
     const group = layers.current?.calm;
-    if (!group || !map.current) return;
-    const renderer = calmInk();
+    const m = map.current;
+    if (!group || !m) return;
+    const host = layers.current?.jams as (L.LayerGroup & { ink?: L.Renderer }) | undefined;
+    if (host && (!host.ink || !m.hasLayer(host.ink))) host.ink = L.svg().addTo(m);
+    const renderer = host?.ink;
     group.clearLayers();
     const next: Van[] = [];
     for (const { r, line } of found) {
@@ -887,7 +849,6 @@ export default function RoadMap(props: Props) {
       cancelAnimationFrame(frame);
       clearTimeout(timer);
     };
-    
   }, [roadKey(routes.filter((r) => r.calm)), animate, hospitals, routeRetry]);
 
   useEffect(() => {
@@ -900,7 +861,6 @@ export default function RoadMap(props: Props) {
     paintCalm(found);
   }, [view]);
 
-  
   useEffect(() => {
     const m = map.current;
     if (!m) return;

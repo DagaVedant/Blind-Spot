@@ -1,18 +1,15 @@
 import { AMBULANCE_SHARE, GRAVITY_EXPONENT, MAX_DRIVE_MINUTES, YEARLY_VISITS } from "./assumptions";
 import type { Hospital, Move, Options, Result } from "./types";
 
-const EPS = 1e-9;
-
-export const RANGES = {
+const RANGES = {
   threshold: [0.1, 0.35],
   demand: [1, 1.5],
   roadSlowdown: [1, 2],
   hours: [1, 336],
 } as const;
 
-export interface Index {
+interface Index {
   byId: Map<string, Hospital>;
-  /** neighbors that exist in the input, in the given order */
   neighbors: Map<string, { id: string; minutes: number }[]>;
 }
 
@@ -24,12 +21,10 @@ export function buildIndex(hospitals: Hospital[]): Index {
   return { byId, neighbors };
 }
 
-/** Normal ambulance arrivals per day. */
 export function arrivals(h: Hospital): number {
   return (YEARLY_VISITS[h.edv] / 365) * AMBULANCE_SHARE;
 }
 
-/** Extra patients per day a hospital can take before it counts as overloaded. */
 export function spare(h: Hospital, o: Pick<Options, "threshold" | "demand">): number {
   return arrivals(h) * Math.max(0, o.threshold - (o.demand - 1));
 }
@@ -49,9 +44,6 @@ export function validate(index: Index, o: Options): void {
   for (const id of o.offline) if (!index.byId.has(id)) throw new Error(`unknown hospital id in offline: ${id}`);
 }
 
-const byKey = (a: [string, number], b: [string, number]) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
-
-/** The cascade (overloaded hospitals shed only their excess). Assumes validated input. Pure: same input, same output. */
 export function cascade(index: Index, o: Options): Result {
   const { byId, neighbors } = index;
   const closed = new Set(o.offline);
@@ -64,7 +56,7 @@ export function cascade(index: Index, o: Options): Result {
   let unserved = 0;
 
   for (let wave = 1; pending.size > 0; wave++) {
-    for (const [src, n] of [...pending].sort(byKey)) {
+    for (const [src, n] of [...pending].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))) {
       const options = (neighbors.get(src) ?? [])
         .map((r) => ({ r: byId.get(r.id)!, minutes: r.minutes * o.roadSlowdown }))
         .filter((c) => !closed.has(c.r.id) && c.minutes <= MAX_DRIVE_MINUTES);
@@ -80,9 +72,7 @@ export function cascade(index: Index, o: Options): Result {
         moves.push({ from: src, to: c.r.id, patients: share, addedMinutes: c.minutes, wave });
       });
     }
-    // A receiver over its spare room keeps exactly its spare room, passes the excess on, and takes no more.
-    // Its own normal patients stay where they are.
-    const newly = [...extra.keys()].filter((id) => !closed.has(id) && extra.get(id)! > spare(byId.get(id)!, o) + EPS).sort();
+    const newly = [...extra.keys()].filter((id) => !closed.has(id) && extra.get(id)! > spare(byId.get(id)!, o) + 1e-9).sort();
     pending = new Map();
     for (const id of newly) {
       const room = spare(byId.get(id)!, o);

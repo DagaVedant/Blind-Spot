@@ -1,7 +1,6 @@
 import { buildIndex, cascade, validateSettings } from "./scenario";
 import type { Hospital, Options, Ranked } from "./types";
 
-/** Each hospital of a state, taken offline alone, ranked by how much it hurts. */
 export function rankCritical(hospitals: Hospital[], state: string, opts: Omit<Options, "offline">): Ranked[] {
   validateSettings(opts);
   const index = buildIndex(hospitals);

@@ -25,11 +25,9 @@ export function writeBriefing(hospitals: Hospital[], opts: Options, result: Resu
   }
   L.push("");
 
-  const displaced = (ids: string[]) => ids.reduce((s, id) => s + arrivals(get(id)) * opts.demand, 0) * scale;
   const moved = result.moves.reduce((s, m) => s + m.patients, 0);
   const minutes = result.moves.reduce((s, m) => s + m.patients * m.addedMinutes, 0);
 
-  // A hospital closes in the first wave where its inbound patients exceed its spare room.
   const closedWave = new Map<string, number>();
   for (const id of result.overloaded) {
     const inbound = result.moves.filter((m) => m.to === id).sort((a, b) => a.wave - b.wave);
@@ -46,7 +44,7 @@ export function writeBriefing(hospitals: Hospital[], opts: Options, result: Resu
   }
 
   L.push("## 2. Result", "");
-  L.push(`- Ambulance patients displaced from the offline hospitals over ${opts.hours} hours: **${n0(displaced(offline))}**`);
+  L.push(`- Ambulance patients displaced from the offline hospitals over ${opts.hours} hours: **${n0(offline.reduce((s, id) => s + arrivals(get(id)) * opts.demand, 0) * scale)}**`);
   L.push(`- Patients moved (every hop counted, so patients forwarded again by an overloaded hospital appear twice): **${n0(moved)}**`);
   L.push(`- Average added drive time per move: **${moved > 0 ? n1(minutes / moved) : "0"} minutes**`);
   L.push(`- Patients with no room within ${MAX_DRIVE_MINUTES} minutes (unserved): **${n0(result.unserved)}**`);

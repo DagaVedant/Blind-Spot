@@ -9,14 +9,12 @@ export const RoadMap = dynamic(() => import("./RoadMap"), {
   loading: () => <div className="roadmap muted" role="status">Loading map...</div>,
 });
 
-
 export const count = (n: number) => (n > 0 && n < 0.05 ? "<0.1" : n.toFixed(1));
 
 export const tenth = (n: number) => Math.round(n * 10) / 10;
 
 export const floorTenth = (n: number) => Math.floor(n * 10 + 1e-9) / 10;
 
-/** Tenths that add up to tenth(total). The largest leftover takes the next tenth. */
 export function apportionTenths(amounts: number[], total: number, maxTenths?: number[]): number[] {
   const target = Math.round(total * 10);
   const rows = amounts.map((n, i) => {

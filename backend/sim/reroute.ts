@@ -6,10 +6,6 @@ import type { Hospital, Move, Options, Result } from "./types";
 
 const UNSERVED_COST = 10000;
 
-/**
- * Best plan that overloads nobody: only the offline hospitals' patients are placed, each receiver
- * takes at most its spare capacity, and whatever fits nowhere is "unserved" (no room within the limit).
- */
 export function reroutePlan(hospitals: Hospital[], opts: Options): Result {
   const index = buildIndex(hospitals);
   validate(index, opts);

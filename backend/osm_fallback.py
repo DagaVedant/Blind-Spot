@@ -1,12 +1,4 @@
-"""Coordinates from OpenStreetMap Nominatim for hospitals the Census geocoder missed.
-
-  python3 data/osm_fallback.py     (needs data/build_report.txt from a build; resumes from data/cache/osm.json)
-
-At most 1 request per second. A result is kept only if OpenStreetMap places it in the
-hospital's own state. Everything it finds is listed in the build report as "OpenStreetMap".
-"""
 import json
-import re
 import subprocess
 import sys
 import time
@@ -39,7 +31,6 @@ def main():
                            "unknown_op18b", "assumed")}
     rep.update(no_ed=0, psychiatric=0, types=build.Counter())
     hospitals = build.load_hospitals(rep)
-    got = {}
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
     todo = [h for h in build.geocode(hospitals, rep) and [] or hospitals if "lat" not in h]
     for n, h in enumerate(todo):

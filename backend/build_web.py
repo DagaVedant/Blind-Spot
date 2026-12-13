@@ -1,12 +1,7 @@
-"""Build data/site/NH.json (the whole US; the name is from the NH-only start) and road routes. Standard library only.
-
-Run from the repo root: python backend/build_web.py
-Every HTTP response is cached in data/cache/, so reruns are free.
-"""
 import bisect, csv, hashlib, io, json, math, re, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 
-sys.stdout.reconfigure(encoding="utf-8", errors="replace")  
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / "cache"
@@ -17,9 +12,9 @@ UA = {"User-Agent": "overflow-hackathon/1.0"}
 
 STATES = ("NH VT ME MA RI CT NY NJ PA DE MD DC VA WV NC SC GA FL OH MI IN IL WI MN IA MO KY TN AL MS AR LA "
           "TX OK KS NE SD ND MT WY CO NM AZ UT NV ID WA OR CA AK HI").split()
-MAX_MINUTES = 90        
-KEEP = 12               
-CLOSED = {              
+MAX_MINUTES = 90
+KEEP = 12
+CLOSED = {
     "CARNEY HOSPITAL", "NASHOBA VALLEY MEDICAL CENTER", "NORWOOD HOSPITAL",
 }
 
@@ -79,7 +74,7 @@ def load_hospitals():
         for r in cms("xubh-q36u", state):
             edv = measures["EDV"].get(r["facility_id"], "")
             reported = edv in ("low", "medium", "high", "very high")
-            
+
             if r["emergency_services"] != "Yes" and not reported:
                 continue
             if r["hospital_type"] == "Psychiatric" or r["facility_name"] in CLOSED:
@@ -114,15 +109,12 @@ def census(hospitals):
 
 
 def in_zip(hit, zip_code):
-    """Rejects a namesake elsewhere in the country: the hit's postcode must share the ZIP's first two digits."""
     parts = hit["display_name"].split(", ")
     post = parts[-2] if len(parts) > 1 else ""
     return not re.match(r"\d{5}", post) or post[:2] == zip_code[:2]
 
 
 def nominatim(h, taken):
-    """Name, then street address, then any hospital in town, then the town itself."""
-    # "Mountain Home, TN" is a VA campus in Johnson City that Nominatim places far away
     city = "Johnson City" if (h["city"], h["state"]) == ("Mountain Home", "TN") else h["city"]
     town = f"{city}, {h['state']}"
     street = re.sub(r"(?i)\bp\.? ?o\.? box \d+,? *", "", h["address"])
@@ -135,14 +127,12 @@ def nominatim(h, taken):
             {"q": query, "format": "json", "limit": 1, "countrycodes": "us"})
         for hit in json.loads(fetch(url, pause=1.1)):
             spot = (float(hit["lat"]), float(hit["lon"]))
-            # a generic "hospital" hit on a spot already in use is some other hospital
             if in_zip(hit, h["zip"]) and not (how == "hospital" and spot in taken):
                 return spot, how
     return None
 
 
 def geocode(hospitals):
-    """Census batch geocoder, then OpenStreetMap Nominatim for the addresses it misses."""
     found = {}
     for i in range(0, len(hospitals), 1000):
         found.update(census(hospitals[i:i + 1000]))
@@ -174,8 +164,6 @@ def coords(hs):
 
 
 def add_neighbors(hs):
-    """Drive times to the 30 closest by straight line. Nearby hospitals share one table request,
-    which the server caps at 100 places."""
     by_lat = sorted(hs, key=lambda h: h["lat"])
     lats = [h["lat"] for h in by_lat]
     near = {}
@@ -186,7 +174,7 @@ def add_neighbors(hs):
         h["neighbors"] = []
     done = 0
     batch, places = [], {}
-    
+
     queue = sorted(hs, key=lambda h: (round(h["lat"] * 2), h["lon"]))
     for i, h in enumerate(queue + [None]):
         more = {o["id"]: o for o in [h] + near[h["id"]]} if h else {}
@@ -218,7 +206,6 @@ def table(batch, places, near):
 
 
 def simplify(points, tol=0.0004):
-    """Douglas-Peucker, about 40 m, so routes still sit on the road when zoomed in."""
     keep = [False] * len(points)
     keep[0] = keep[-1] = True
     stack = [(0, len(points) - 1)]
@@ -240,7 +227,6 @@ def simplify(points, tol=0.0004):
 
 
 def split(line, legs):
-    """Cuts one line through several stops back into one line per leg."""
     at = 0
     for leg in legs:
         n = len(leg["annotation"]["distance"])
@@ -249,8 +235,6 @@ def split(line, legs):
 
 
 def write_routes(hs, keep=8):
-    """Road lines to each hospital's closest neighbors: one request per hospital,
-    driving out to each neighbor and back again."""
     by_id = {h["id"]: h for h in hs}
     (OUT / "routes").mkdir(parents=True, exist_ok=True)
     for count, h in enumerate(hs, 1):

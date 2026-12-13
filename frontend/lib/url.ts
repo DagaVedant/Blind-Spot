@@ -1,17 +1,14 @@
 export const DEFAULTS = { line: 20, flu: 0, snow: 0 };
-export type Pin = { from: string; to: string; patients: number };
+type Pin = { from: string; to: string; patients: number };
 
-/** Empty or missing means "use the default". */
 export function parseNum(raw: string | null, fallback: number, min: number, max: number) {
   const n = raw === null || raw.trim() === "" ? NaN : Number(raw);
   return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
 }
 
-/** Known hospital ids from a comma list, without repeats. */
 export const parseOff = (raw: string | null, known: Set<string>) =>
   [...new Set((raw ?? "").split(",").filter((id) => known.has(id)))];
 
-/** Plan rows: keep the first row per from/to pair, only offline -> online known hospitals. */
 export function parsePlan(raw: string | null, off: string[], known: Set<string>): Pin[] {
   const seen = new Set<string>();
   return (raw ?? "").split(",").flatMap((part) => {
@@ -31,13 +28,11 @@ export const planValue = (rows: Pin[]) =>
     .map((p) => `${p.from}:${p.to}:${p.patients}`)
     .join(",");
 
-/** Keep only highway names that exist, once highways have loaded. */
 export const validJams = (jams: string[], highways: Record<string, unknown>) =>
   Object.keys(highways).length ? jams.filter((j) => Object.prototype.hasOwnProperty.call(highways, j)) : jams;
 
 type Patch = { off?: string[]; line?: number; flu?: number; snow?: number; sel?: string | null };
 
-/** Build the next query string from the current one (the address bar), applying a patch. */
 export function buildQuery(search: string, patch: Patch, known: Set<string>) {
   const q = new URLSearchParams(search);
   const next = {
@@ -54,7 +49,6 @@ export function buildQuery(search: string, patch: Patch, known: Set<string>) {
   for (const key of ["line", "flu", "snow"] as const) put(key, next[key] === DEFAULTS[key] ? "" : String(next[key]));
   put("sel", next.sel ?? "");
   if (patch.off) {
-    // drop plan rows whose sender is no longer offline or whose receiver is now offline
     const rows = (q.get("plan") ?? "").split(",").filter((part) => {
       const [from, to] = part.split(":");
       return next.off.includes(from) && !next.off.includes(to);

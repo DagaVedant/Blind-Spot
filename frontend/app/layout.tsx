@@ -4,7 +4,6 @@ import Nav from "../components/Nav";
 import { DataProvider } from "../lib/store";
 import "./globals.css";
 
-
 const serif = localFont({
   src: [
     { path: "./fonts/Lora-Regular.ttf", weight: "400" },
@@ -20,7 +19,6 @@ const sans = localFont({
   variable: "--sans",
 });
 
-// share previews need absolute URLs: set SITE_URL when building for a host other than Vercel
 const site =
   process.env.SITE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
@@ -44,7 +42,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <DataProvider>
-          
           <Suspense>
             <Nav />
             <main id="main" tabIndex={-1}>{children}</main>

@@ -9,7 +9,6 @@ import type { Hospital } from "./types.ts";
 
 let roads: Promise<Highways> | undefined;
 
-
 export function useWorld() {
   const base = useHospitals();
   const params = useSearchParams();
@@ -23,8 +22,6 @@ export function useWorld() {
   const zones = useMemo(() => decode(ev), [ev]);
   const jams = useMemo(() => validJams(jam.split(",").filter(Boolean), highways), [jam, highways]);
   const jamKey = jams.join(",");
-  // Zone effects stay on this render. The highway neighbor walk waits a frame so the
-  // jam button and polyline can commit before every hospital is tested against the line.
   const zoneHospitals = useMemo(() => affected(base, zones, [], highways), [base, zones, highways]);
   const [jammed, setJammed] = useState<{ key: string; list: Hospital[] } | null>(null);
   useEffect(() => {

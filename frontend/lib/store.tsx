@@ -5,8 +5,6 @@ import { useSearchParams } from "next/navigation";
 import type { Hospital, Scenario } from "./types.ts";
 import { DEFAULTS, buildQuery, parseNum, parseOff } from "./url.ts";
 
-export { DEFAULTS };
-
 const Data = createContext<Hospital[]>([]);
 export const useHospitals = () => useContext(Data);
 
@@ -16,7 +14,6 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
   const [slow, setSlow] = useState(false);
   useEffect(() => {
     let active = true;
-    // still downloading after 5 s is slow, not failed: only a real error says it did not load
     const timer = window.setTimeout(() => {
       if (active) setSlow(true);
     }, 5000);
@@ -25,7 +22,6 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
       .then((all: Hospital[]) => {
         window.clearTimeout(timer);
         if (!active) return;
-        
         const islands = new Set(all.filter((h) => /nantucket|martha's vineyard/i.test(h.name)).map((h) => h.id));
         setFailed(false);
         setHospitals(
@@ -88,12 +84,10 @@ export function useScenario() {
     [offKey, line, flu, snow],
   );
 
-  // Always start from the address bar so quick clicks never build on stale state.
   const query = (patch: Patch) =>
     buildQuery(typeof window === "undefined" ? params.toString() : window.location.search, patch, known);
   const set = (patch: Patch) => {
     const url = window.location.pathname + query(patch);
-    // selecting and taking hospitals offline are steps Back can undo
     if ("sel" in patch || "off" in patch) window.history.pushState(null, "", url);
     else window.history.replaceState(null, "", url);
   };

@@ -1,4 +1,3 @@
-"""Road lines for the sandbox's highway jams: one OSRM request per interstate. Run from the repo root."""
 import json
 from build_web import OSRM, OUT, fetch, simplify
 

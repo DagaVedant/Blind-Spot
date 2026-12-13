@@ -56,7 +56,6 @@ export function Sandbox({
     return () => document.removeEventListener("pointerdown", outside);
   }, [open, drawing]);
 
-  // Escape works from anywhere on the page while the menu is open or a shape is being drawn
   useEffect(() => {
     if (!open && !drawing) return;
     const escape = (e: KeyboardEvent) => {
@@ -76,7 +75,6 @@ export function Sandbox({
       ref={root}
       className="chips"
       onKeyDown={(e) => {
-        // keep Tab inside the menu while it is open
         if (e.key !== "Tab" || !open || drawing) return;
         const items = [trigger.current, ...(popover.current?.querySelectorAll<HTMLElement>("button, input") ?? [])].filter(
           (x): x is HTMLElement => !!x,
@@ -102,7 +100,6 @@ export function Sandbox({
           Drag on the map to draw the {KINDS[drawing].name.toLowerCase()}, or use the arrow keys to move it, plus and minus to resize, and Enter to place it. Escape cancels.
         </p>
       )}
-      
       {open && !drawing && (
         <div ref={popover} id="sandbox-options" className="popover sandbox" role="dialog" aria-label="Sandbox options">
           <div className="scenario-controls">

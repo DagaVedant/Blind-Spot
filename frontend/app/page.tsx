@@ -56,8 +56,7 @@ export default function MapPage() {
   const [rect, setRect] = useState(false);
   const [focusId, setFocusId] = useState<string | null>(null);
   const [planning, setPlanning] = useState(false);
-  const state = useScenario();
-  const { scenario, sel, set, query } = state;
+  const { scenario, sel, set } = useScenario();
   const off = scenario.offline;
   const byId = new Map(hospitals.map((h) => [h.id, h]));
   const h = sel ? byId.get(sel) : undefined;
@@ -66,7 +65,6 @@ export default function MapPage() {
   const added = useMemo(() => received(result, hospitals, scenario), [result, hospitals, scenario]);
   const plan = usePlan();
   const planned = plan.pinned.length > 0;
-  const open = (id: string | null) => set({ sel: id });
   const toggle = (id: string) =>
     off.includes(id)
       ? set({ off: off.filter((x) => x !== id), sel: null })
@@ -78,7 +76,6 @@ export default function MapPage() {
   const above = h ? (extra / dailyAmbulances(h)) * 100 : 0;
   const sources = h ? (planned ? plan.moves : result.moves).filter((m) => m.to === h.id) : [];
 
-  
   const everyday = useMemo(
     () =>
       hospitals.flatMap((x) => {
@@ -95,18 +92,15 @@ export default function MapPage() {
         ? statusOf(atLimit.includes(h.id), above, scenario)
         : "Open";
 
-  
   const side = off.length > 0 && !h;
-  
-  
+
   const auto = result.moves.filter((m) => m.patients >= 0.3);
   const shown = planned ? plan.moves : auto.length || !off.length ? auto : reroutePlan(hospitals, scenario).moves;
-  
+
   const receivers = [...new Set(shown.map((m) => m.to))];
   const filled = receivers.filter((id) => atLimit.includes(id));
   const taking = receivers;
 
-  // keyboard users keep their place: pin -> Take offline -> Plan it for me
   useEffect(() => {
     if (h && !side) document.getElementById("take-offline")?.focus();
   }, [h?.id]);
@@ -207,7 +201,7 @@ export default function MapPage() {
           }}
           selected={sel}
           focusId={focusId}
-          onSelect={open}
+          onSelect={(id) => set({ sel: id })}
           animate
           thinking={planning}
           spill={shown}

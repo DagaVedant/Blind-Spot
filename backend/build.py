@@ -1,4 +1,4 @@
-"""Build Overflow hospital data.
+USAGE = """Build Overflow hospital data.
 
   python3 backend/build.py NH [ME ...]   build some states
   python3 backend/build.py --all         build every state (over an hour the first time)
@@ -33,23 +33,19 @@ GEOCODER = "https://geocoding.geo.census.gov/geocoder/locations/addressbatch"
 OSRM = "https://router.project-osrm.org/table/v1/driving/%s?sources=0&annotations=duration"
 
 BANDS = {"low", "medium", "high", "very high"}
-CANDIDATES = 15  # nearest by straight line, sent to OSRM
-KEEP = 8         # fastest by road, kept as neighbors
-STEPS = 2        # neighbor steps included in a state file
+CANDIDATES = 15
+KEEP = 8
+STEPS = 2
 
 session = requests.Session()
 session.headers["User-Agent"] = "overflow-hackathon"
 
 
-# --- CMS -------------------------------------------------------------------
-
 def norm(column):
-    """'City/Town' in the CSV and 'citytown' in the API become the same key."""
     return re.sub(r"[^a-z0-9]", "", column.lower())
 
 
 def cms_csv(dataset):
-    """Rows of a hand-downloaded CSV whose header matches the dataset, or None."""
     need = {"xubh-q36u": "emergencyservices", "yv7e-xc69": "measureid"}[dataset]
     for path in sorted((CACHE / "cms").glob("*.csv")):
         with open(path, newline="", encoding="utf-8-sig") as f:
@@ -131,10 +127,7 @@ def load_hospitals(rep):
     return hospitals
 
 
-# --- coordinates -----------------------------------------------------------
-
 def geocode_batch(rows):
-    """rows: [(id, street, city, state, zip)] -> {id: [lon, lat] or None}"""
     buf = io.StringIO()
     csv.writer(buf).writerows(rows)
     for wait in (2, 4, 8, None):
@@ -206,8 +199,6 @@ def in_bounds(h):
     return any(s <= lat <= n and w <= lon <= e for s, n, w, e in boxes)
 
 
-# --- drive times -----------------------------------------------------------
-
 def km(a, b):
     la1, lo1, la2, lo2 = map(math.radians, (a["lat"], a["lon"], b["lat"], b["lon"]))
     x = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
@@ -218,7 +209,6 @@ last_request = 0.0
 
 
 def osrm(coords):
-    """OSRM response for a coordinate string, or None after retries. At most 1 request per second."""
     global last_request
     path = CACHE / "osrm" / (hashlib.sha1(coords.encode()).hexdigest() + ".json")
     if path.exists():
@@ -226,7 +216,6 @@ def osrm(coords):
     for backoff in (2, 4, 8, None):
         time.sleep(max(0, last_request + 1.05 - time.time()))
         last_request = time.time()
-        # curl, not requests: Apple's Python (LibreSSL 2.8) fails OSRM's TLS handshake
         proc = subprocess.run(["curl", "-s", "-m", "30", "-A", "overflow-hackathon", "-w", "\n%{http_code}",
                                OSRM % coords], capture_output=True, text=True)
         body, _, status = proc.stdout.rpartition("\n")
@@ -261,8 +250,6 @@ def add_neighbors(h, hospitals, rep):
     h["neighbors"] = [{"id": i, "minutes": round(sec / 60, 1)} for sec, i in sorted(times)[:KEEP]]
 
 
-# --- output ----------------------------------------------------------------
-
 FIELDS = ("id", "name", "state", "city", "lat", "lon", "edv", "edvAssumed", "op18b", "neighbors")
 
 
@@ -271,7 +258,7 @@ def build_state(state, hospitals, by_id, rep):
     own, frontier = len(included), sorted(included)
     if not own:
         sys.exit(f"{state}: no hospitals, refusing to write an empty file")
-    for step in range(STEPS + 1):  # the outermost step needs its own drive times too
+    for step in range(STEPS + 1):
         for n, hid in enumerate(frontier):
             add_neighbors(by_id[hid], hospitals, rep)
             if n % 25 == 0:
@@ -311,7 +298,7 @@ def write_report(rep):
 
 def main(args):
     if not args:
-        sys.exit(__doc__)
+        sys.exit(USAGE)
     for d in (CACHE / "osrm", CACHE / "cms", OUT):
         d.mkdir(parents=True, exist_ok=True)
     rep = {k: [] for k in ("edv_only", "unmatched", "no_zip_match", "overridden", "osm", "osrm_failed",
@@ -327,7 +314,6 @@ def main(args):
         sys.exit(f"no hospitals for: {sorted(set(wanted) - {h['state'] for h in hospitals})}")
 
     hospitals = geocode(hospitals, rep)
-    # --all covers every state that still has a hospital with coordinates; a requested state with none is an error
     states = sorted({h["state"] for h in hospitals}) if wanted is None else wanted
     rep["included"] = len(hospitals)
     outside = [f"{h['id']} {h['name']} {h['state']} {h['lat']},{h['lon']}" for h in hospitals if not in_bounds(h)]

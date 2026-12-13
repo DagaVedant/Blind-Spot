@@ -1,4 +1,3 @@
-// Drag-to-draw gesture: pointerup, pointercancel and touchend all finish a drag the same way.
 export const END_EVENTS = ["pointerup", "pointercancel", "touchend", "touchcancel"] as const;
 
 export function dragGesture<P>(finish: (last: P) => void) {
