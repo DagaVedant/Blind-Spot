@@ -1,13 +1,13 @@
 import Link from "next/link";
 
-export const metadata = { title: "About - CyberDivert" };
+export const metadata = { title: "About - Overflow" };
 
 export default function About() {
   return (
     <div className="page">
-      <h1>About CyberDivert</h1>
+      <h1>About Overflow</h1>
       <p>
-        When a hospital is taken offline by a cyberattack, CyberDivert shows where its ambulances could go and which
+        When a hospital is taken offline by a cyberattack, Overflow shows where its ambulances could go and which
         neighbors would overload. It was built for the Blind Spot hackathon, December 2026.
       </p>
 

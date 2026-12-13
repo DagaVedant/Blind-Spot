@@ -13,7 +13,7 @@ CACHE = ROOT / "data" / "cache"
 OUT = ROOT / "data" / "site"
 CMS = "https://data.cms.gov/provider-data/api/1/datastore/query/"
 OSRM = "https://router.project-osrm.org/"
-UA = {"User-Agent": "cyberdivert-hackathon/1.0"}
+UA = {"User-Agent": "overflow-hackathon/1.0"}
 
 STATES = ("NH VT ME MA RI CT NY NJ PA DE MD DC VA WV NC SC GA FL OH MI IN IL WI MN IA MO KY TN AL MS AR LA "
           "TX OK KS NE SD ND MT WY CO NM AZ UT NV ID WA OR CA AK HI").split()
@@ -98,7 +98,7 @@ def census(hospitals):
     buf = io.StringIO()
     csv.writer(buf).writerows(
         [h["id"], h["address"], h["city"], h["state"], h["zip"]] for h in hospitals)
-    bound = "cyberdivert"
+    bound = "overflow"
     body = (f"--{bound}\r\nContent-Disposition: form-data; name=\"benchmark\"\r\n\r\nPublic_AR_Current\r\n"
             f"--{bound}\r\nContent-Disposition: form-data; name=\"addressFile\"; filename=\"a.csv\"\r\n"
             f"Content-Type: text/csv\r\n\r\n{buf.getvalue()}\r\n--{bound}--\r\n").encode()

@@ -153,7 +153,7 @@ test("[BUG-10-06] Plan it for me restores focus when planning finishes", async (
 test("[UI-10c] Focus rings on brand, zoom, and map credits are not clipped", async ({ page }) => {
   await open(page);
 
-  await page.getByRole("link", { name: /CyberDivert/i }).focus();
+  await page.getByRole("link", { name: /Overflow/i }).focus();
   expect(await outlineClipped(page), "brand ring clipped").toBe(false);
 
   await page.locator(".leaflet-control-zoom-in").focus();

@@ -117,11 +117,11 @@ test("[BUG-04-03] maxing a second slider does not write a zero plan row", async 
   }
 });
 
-test("[UX-12c] CyberDivert logo clears offline and plan", async ({ page }) => {
+test("[UX-12c] Overflow logo clears offline and plan", async ({ page }) => {
   await open(page, `?off=${CONCORD}&plan=${CONCORD}:${CATHOLIC}:5`);
   await expect(page.getByRole("heading", { name: "1 hospital offline" })).toBeVisible();
 
-  await page.getByRole("link", { name: "CyberDivert" }).click();
+  await page.getByRole("link", { name: "Overflow" }).click();
   await expect(page).toHaveURL((url) => url.pathname === "/" && !url.searchParams.get("off") && !url.searchParams.get("plan"));
   await expect(page.getByText("Click any hospital")).toBeVisible();
 });

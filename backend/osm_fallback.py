@@ -22,7 +22,7 @@ import build  # noqa: E402
 def lookup(query, state):
     url = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode(
         {"q": query, "format": "jsonv2", "countrycodes": "us", "addressdetails": 1, "limit": 3})
-    out = subprocess.run(["curl", "-s", "-m", "30", "-A", "cyberdivert-hackathon", url],
+    out = subprocess.run(["curl", "-s", "-m", "30", "-A", "overflow-hackathon", url],
                          capture_output=True, text=True).stdout
     try:
         results = json.loads(out)

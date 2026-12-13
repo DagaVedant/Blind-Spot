@@ -6,7 +6,7 @@ export default function Nav() {
   return (
     <nav className="menu" aria-label="Pages">
       <Link className="brand" href="/">
-        CyberDivert
+        Overflow
       </Link>
       <Link className="about" href="/about/">
         About

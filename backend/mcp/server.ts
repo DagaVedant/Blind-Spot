@@ -1,4 +1,4 @@
-// CyberDivert MCP server (stdio). Never write to stdout except through the protocol: it would break it.
+// Overflow MCP server (stdio). Never write to stdout except through the protocol: it would break it.
 import { readFileSync } from "node:fs";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
@@ -59,7 +59,7 @@ function named(hospitals: Hospital[], r: ReturnType<typeof runScenario>, maxMove
 const maxMoves = z.number().int().min(0).max(5000).default(50).describe("largest patient moves to list; totalMoves is the full count");
 const planShape = z.strictObject({ ...optionShape, maxMoves });
 
-const server = new McpServer({ name: "cyberdivert", version: "1.0.0" });
+const server = new McpServer({ name: "overflow", version: "1.0.0" });
 
 server.registerTool("find_hospital", {
   description: "Find hospital ids by name text within a state's data file.",

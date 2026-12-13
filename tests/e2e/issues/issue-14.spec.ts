@@ -63,7 +63,7 @@ test("[UI-11b] hospital error keeps the header and centers a spinner with the me
   await page.goto("/");
 
   await expect(page.getByText(/hospital data did not load/i)).toBeVisible({ timeout: 10000 });
-  await expect(page.getByRole("link", { name: /CyberDivert/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Overflow/i })).toBeVisible();
 
   const msg = page.getByText(/hospital data did not load/i);
   const box = await msg.boundingBox();

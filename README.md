@@ -1,4 +1,4 @@
-# CyberDivert
+# Overflow
 
 [![CI](https://github.com/DagaVedant/Blind-Spot/actions/workflows/ci.yml/badge.svg)](https://github.com/DagaVedant/Blind-Spot/actions/workflows/ci.yml)
 

@@ -14,7 +14,7 @@ export function writeBriefing(hospitals: Hospital[], opts: Options, result: Resu
   const offline = [...new Set(opts.offline)].sort();
   const L: string[] = [];
 
-  L.push("# CyberDivert briefing: stress test of ambulance diversion", "");
+  L.push("# Overflow briefing: stress test of ambulance diversion", "");
   L.push(`**Inputs:** ${offline.length} hospital(s) offline for ${opts.hours} hours; overload threshold ${Math.round(opts.threshold * 100)}% of normal ambulance arrivals; demand x${opts.demand}; road slowdown x${opts.roadSlowdown}.`, "");
   L.push("This is a stress test with stated assumptions. It is not a prediction and not a dispatch tool.", "");
 

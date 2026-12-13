@@ -28,9 +28,9 @@ const description = "Where ambulances go when a cyberattack takes a hospital off
 
 export const metadata = {
   metadataBase: new URL(site),
-  title: "CyberDivert",
+  title: "Overflow",
   description,
-  openGraph: { title: "CyberDivert", description, type: "website", images: [{ url: "/og.png", width: 1200, height: 630 }] },
+  openGraph: { title: "Overflow", description, type: "website", images: [{ url: "/og.png", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image" },
 };
 export const viewport = { themeColor: "#ffffff" };
