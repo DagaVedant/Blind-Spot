@@ -50,10 +50,47 @@ In Overflow, you can select any of the 4,467 hospitals & set its status to offli
 3. Adjust the ambulances sent to each neighbor, or press **Plan it for me**.
 4. Open **Sandbox** to add disasters or traffic and see how the plan changes.
 
+## How It’s Unique & What’s Next
+
+While systems such as ReddiNet report & model these diversions, we didn't find any open tool that lets hospital staff rehearse an attack before it happens to prepare. We plan to improve accuracy with live bed data, traffic estimates, & weather API-based delay tracking, & see how a hospital would use Overflow through genuine case testing.
+
 ## Tech stack
 
-Next.js, React, TypeScript and Leaflet (static site); Python for data building and model training; the Model Context
-Protocol SDK and Zod for the MCP server; Node's test runner and Playwright for tests.
+| Used for | Tools |
+| --- | --- |
+| Static web app | ![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white) ![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) ![Leaflet](https://img.shields.io/badge/Leaflet-199900?logo=leaflet&logoColor=white) |
+| Data building and model training | ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) |
+| MCP server | ![Model Context Protocol SDK](https://img.shields.io/badge/MCP_SDK-000000?logo=modelcontextprotocol&logoColor=white) ![Zod](https://img.shields.io/badge/Zod-3E67B1?logo=zod&logoColor=white) |
+| Tests | ![Node test runner](https://img.shields.io/badge/Node_test_runner-3C873A?logo=nodedotjs&logoColor=white) ![Playwright](https://img.shields.io/badge/Playwright-2EAD33) |
+
+## Routing
+
+"Plan it for me" solves the plan exactly (a minimum-cost flow in `frontend/lib/sim.ts`): as many ambulances as
+possible stay within every hospital's limit, with the least total driving. If there is not enough room, the rest is
+shared among nearby hospitals by size. `neural-network/` holds a graph neural net (about 150k weights) trained on those exact plans. It is an experiment
+and the app does not use it: in testing its plans drove 0.4% more than the optimum on average and matched it exactly
+43% of the time. To retrain, see `neural-network/plans.mjs` and `neural-network/train-net.py`.
+
+## Data
+
+- Hospitals: CMS Provider Data. Locations: U.S. Census Geocoder and OpenStreetMap.
+- Road routes: OSRM, using data (c) OpenStreetMap contributors.
+- Map tiles and aerial photos: Esri.
+
+To rebuild: `python backend/build_web.py`, then `python backend/highways.py`. Both use public services, cache every
+response in `data/cache/` and pause between route requests. No routing calls happen while the app runs.
+
+## Challenges
+
+- Making the routing plan exact: ambulances are placed with a minimum-cost flow, and rounding must never strand
+  one or push a hospital past its limit.
+- Keeping the map responsive with thousands of hospitals, while running entirely in the browser.
+
+## Limitations
+
+- Ambulance counts are estimated from CMS emergency volume bands, and capacity limits are simulated.
+- No live bed, staffing or traffic data.
+- Not validated against a real outage or with hospital staff.
 
 ## Run the web app
 
@@ -66,6 +103,14 @@ npm run dev
 ```
 
 Then open http://localhost:3000.
+
+## Configuration
+
+No API keys or `.env` file are needed.
+
+| Variable | When to set it |
+| --- | --- |
+| `SITE_URL` | Building for a host other than Vercel, so link previews get the right image URL |
 
 ## Deploy
 
@@ -81,14 +126,6 @@ Upload `frontend/out` to any static host (on Vercel, set the root directory to `
 `SITE_URL` to the public address when building so link previews get the right image URL.
 
 To roll back, redeploy the previous commit.
-
-## Configuration
-
-No API keys or `.env` file are needed.
-
-| Variable | When to set it |
-| --- | --- |
-| `SITE_URL` | Building for a host other than Vercel, so link previews get the right image URL |
 
 ## MCP server
 
@@ -125,39 +162,6 @@ In `backend/`, `npm run typecheck` checks the simulation.
 | `backend/` | Python data scripts, plus the simulation and MCP server for AI tools (`sim/`, `mcp/`) |
 | `data/` | All data: `site/` is what the app serves, `cache/` is the local HTTP cache |
 | `tests/` | All tests |
-
-## Routing
-
-"Plan it for me" solves the plan exactly (a minimum-cost flow in `frontend/lib/sim.ts`): as many ambulances as
-possible stay within every hospital's limit, with the least total driving. If there is not enough room, the rest is
-shared among nearby hospitals by size. `neural-network/` holds a graph neural net (about 150k weights) trained on those exact plans. It is an experiment
-and the app does not use it: in testing its plans drove 0.4% more than the optimum on average and matched it exactly
-43% of the time. To retrain, see `neural-network/plans.mjs` and `neural-network/train-net.py`.
-
-## Data
-
-- Hospitals: CMS Provider Data. Locations: U.S. Census Geocoder and OpenStreetMap.
-- Road routes: OSRM, using data (c) OpenStreetMap contributors.
-- Map tiles and aerial photos: Esri.
-
-To rebuild: `python backend/build_web.py`, then `python backend/highways.py`. Both use public services, cache every
-response in `data/cache/` and pause between route requests. No routing calls happen while the app runs.
-
-## Challenges
-
-- Making the routing plan exact: ambulances are placed with a minimum-cost flow, and rounding must never strand
-  one or push a hospital past its limit.
-- Keeping the map responsive with thousands of hospitals, while running entirely in the browser.
-
-## Limitations
-
-- Ambulance counts are estimated from CMS emergency volume bands, and capacity limits are simulated.
-- No live bed, staffing or traffic data.
-- Not validated against a real outage or with hospital staff.
-
-## How It’s Unique & What’s Next
-
-While systems such as ReddiNet report & model these diversions, we didn't find any open tool that lets hospital staff rehearse an attack before it happens to prepare. We plan to improve accuracy with live bed data, traffic estimates, & weather API-based delay tracking, & see how a hospital would use Overflow through genuine case testing.
 
 ## AI Use
 
