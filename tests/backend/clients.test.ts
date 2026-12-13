@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 // Starts the server exactly as each checked-in client config says to, from the repo root.
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const read = (file: string) => readFileSync(`${root}/${file}`, "utf8");
-const toml = read(".codex/config.toml");
+const toml = read("codex-mcp/config.toml");
 const configs = {
   "Claude Code": JSON.parse(read(".mcp.json")).mcpServers.overflow,
   Cursor: JSON.parse(read(".cursor/mcp.json")).mcpServers.overflow,

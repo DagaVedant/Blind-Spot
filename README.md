@@ -127,7 +127,7 @@ Then open the repo root in your client:
 | Claude Code | `.mcp.json` is picked up (see `.claude/`). Approve `overflow` when asked. |
 | Cursor | `.cursor/mcp.json` is picked up. Enable `overflow` in the MCP settings. |
 | GitHub Copilot in VS Code | `.vscode/mcp.json` is picked up. Start `overflow` and use agent mode. |
-| Codex | `.codex/config.toml` is picked up once you trust the folder. |
+| Codex | Run `codex mcp add overflow -- node backend/node_modules/tsx/dist/cli.mjs backend/mcp/server.ts`, or copy `codex-mcp/config.toml` into `.codex/`. |
 | GitHub Copilot CLI | Run `/mcp add`, type `local`, command `node backend/node_modules/tsx/dist/cli.mjs backend/mcp/server.ts`. |
 | Ollama | Ollama has no MCP support of its own. Use a bridge such as [ollmcp](https://github.com/jonigl/mcp-client-for-ollama) with a model that can call tools: `uvx ollmcp --servers-json .ollama/mcp.json --model qwen3` |
 
