@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { zoomToNH } from "./issues/helpers";
+import { zoomToNH } from "./helpers";
 
 const kinds = [
   "Flu outbreak",

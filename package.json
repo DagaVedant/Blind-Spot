@@ -9,9 +9,8 @@
     "postbuild": "node scripts/flatten-rsc.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"tests/unit/**/*.test.ts\"",
-    "test:backend": "vitest run tests/backend",
-    "test:e2e": "playwright test",
-    "test:issues": "npm run build && playwright test -c playwright.issues.config.ts"
+    "test:mcp": "vitest run tests/mcp",
+    "test:e2e": "npm run build && playwright test"
   },
   "dependencies": {
     "javascript-lp-solver": "^1.2.0",
