@@ -384,7 +384,7 @@ td a:hover { text-decoration: underline; }
   .mapwrap .leaflet-bottom.leaflet-right { margin-bottom: 120px; }
   .place figure .photo { aspect-ratio: 16 / 6; }
   .place header { padding-bottom: 12px; }
-  .mapwrap:only-child { height: calc(100dvh - var(--nav-h)); }
+  .mapscreen:not(:has(> .panel)) .mapwrap { height: calc(100dvh - var(--nav-h)); }
   .sides { grid-template-columns: 1fr; }
   .mini { height: 280px; }
   .page { padding: 24px 16px 40px; gap: 16px; }
