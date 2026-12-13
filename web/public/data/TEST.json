@@ -1,0 +1,137 @@
+[
+ {
+  "id": "T1",
+  "name": "Test Central",
+  "state": "NH",
+  "lat": 43.2,
+  "lon": -71.54,
+  "edv": "high",
+  "op18b": 150,
+  "neighbors": [
+   {
+    "id": "T4",
+    "minutes": 33.5
+   },
+   {
+    "id": "T2",
+    "minutes": 48.8
+   },
+   {
+    "id": "T3",
+    "minutes": 62.6
+   },
+   {
+    "id": "T5",
+    "minutes": 99.2
+   }
+  ]
+ },
+ {
+  "id": "T2",
+  "name": "Test East",
+  "state": "NH",
+  "lat": 43.19,
+  "lon": -70.89,
+  "edv": "medium",
+  "op18b": 150,
+  "neighbors": [
+   {
+    "id": "T1",
+    "minutes": 48.8
+   },
+   {
+    "id": "T4",
+    "minutes": 53.6
+   },
+   {
+    "id": "T5",
+    "minutes": 98.3
+   },
+   {
+    "id": "T3",
+    "minutes": 107.4
+   }
+  ]
+ },
+ {
+  "id": "T3",
+  "name": "Test West",
+  "state": "NH",
+  "lat": 43.64,
+  "lon": -72.25,
+  "edv": "very high",
+  "op18b": 150,
+  "neighbors": [
+   {
+    "id": "T1",
+    "minutes": 62.6
+   },
+   {
+    "id": "T4",
+    "minutes": 88.7
+   },
+   {
+    "id": "T5",
+    "minutes": 102.2
+   },
+   {
+    "id": "T2",
+    "minutes": 107.4
+   }
+  ]
+ },
+ {
+  "id": "T4",
+  "name": "Test South",
+  "state": "NH",
+  "lat": 42.76,
+  "lon": -71.46,
+  "edv": "medium",
+  "op18b": 150,
+  "neighbors": [
+   {
+    "id": "T1",
+    "minutes": 33.5
+   },
+   {
+    "id": "T2",
+    "minutes": 53.6
+   },
+   {
+    "id": "T3",
+    "minutes": 88.7
+   },
+   {
+    "id": "T5",
+    "minutes": 130.1
+   }
+  ]
+ },
+ {
+  "id": "T5",
+  "name": "Test North",
+  "state": "NH",
+  "lat": 44.47,
+  "lon": -71.17,
+  "edv": "low",
+  "op18b": 150,
+  "neighbors": [
+   {
+    "id": "T2",
+    "minutes": 98.3
+   },
+   {
+    "id": "T1",
+    "minutes": 99.2
+   },
+   {
+    "id": "T3",
+    "minutes": 102.2
+   },
+   {
+    "id": "T4",
+    "minutes": 130.1
+   }
+  ]
+ }
+]
