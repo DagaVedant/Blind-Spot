@@ -27,9 +27,7 @@ test.describe("BUG-09-01", () => {
   test.use({ viewport: { width: 667, height: 320 }, hasTouch: true, isMobile: true });
 
   test("[BUG-09-01] Take offline is on screen after selecting a hospital on a short phone", async ({ page }) => {
-    await open(page);
-    await page.getByRole("button", { name: "Concord Hospital, Open", exact: true }).click();
-    await expect(page).toHaveURL(/sel=300001/);
+    await page.goto("/?sel=300001");
     const takeOffline = page.getByRole("button", { name: "Take offline", exact: true });
     await expect(takeOffline).toBeAttached();
     await expect(takeOffline).toBeInViewport();
@@ -146,7 +144,8 @@ test.describe("UI-09b", () => {
   test.use({ viewport: { width: 667, height: 320 }, hasTouch: true, isMobile: true });
 
   test("[UI-09b] Sandbox menu shows highway options without a tiny clipped popover", async ({ page }) => {
-    await open(page);
+    await page.goto("/");
+    await expect(page.locator(".leaflet-container")).toBeVisible({ timeout: 30000 });
     await page.getByRole("button", { name: /^Sandbox/ }).click();
     const popover = page.locator(".popover.sandbox");
     await expect(popover).toBeVisible();

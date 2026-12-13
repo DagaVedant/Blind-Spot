@@ -135,6 +135,6 @@ test("[UX-06] browser Back undoes taking a hospital offline", async ({ page }) =
   await expect(page).toHaveURL(new RegExp(`off=${CONCORD}`));
 
   await page.goBack();
-  await expect(page.getByText("Click any hospital")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Take offline", exact: true })).toBeVisible();
   expect(param(page, "off")).toBeNull();
 });

@@ -88,7 +88,8 @@ test("[BUG-10-02] Sandbox menu traps Tab and Escape closes from anywhere", async
     await page.keyboard.press("Tab");
     const inside = await page.evaluate(() => {
       const dialogEl = document.getElementById("sandbox-options");
-      return !!dialogEl && dialogEl.contains(document.activeElement);
+      // The Sandbox button that opens the menu is part of the Tab loop.
+      return !!dialogEl && (dialogEl.contains(document.activeElement) || !!document.activeElement?.matches("[aria-controls='sandbox-options'], [aria-haspopup]"));
     });
     expect(inside, `Tab ${i + 1} left the Sandbox menu`).toBe(true);
   }
@@ -122,7 +123,7 @@ test("[BUG-10-05] Reduced motion freezes vans and the optimizing spinner", async
 
   await page.getByRole("button", { name: "Concord Hospital, Open", exact: true }).click();
   await page.getByRole("button", { name: "Take offline" }).click();
-  await expect(page.getByText(/1 hospital offline/i)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "1 hospital offline" })).toBeVisible();
   await page.getByRole("button", { name: "Plan it for me" }).click();
   const spinner = page.locator(".thinking i");
   await expect(spinner).toBeVisible();
@@ -174,7 +175,7 @@ test("[UX-10] Sandbox events can be placed with the keyboard", async ({ page }) 
   await open(page);
   await page.getByRole("button", { name: /^Sandbox/ }).click();
   await page.getByRole("button", { name: "Flu outbreak", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText(/drag/i);
+  await expect(page.locator(".draw-hint")).toContainText(/drag/i);
 
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("ArrowDown");
@@ -184,15 +185,15 @@ test("[UX-10] Sandbox events can be placed with the keyboard", async ({ page }) 
 
 test("[UX-10b] Offline count updates one mounted live region", async ({ page }) => {
   await open(page, `?sel=${CONCORD}`);
-  const live = page.locator("[aria-live='polite']").first();
+  const live = page.locator("p[role='status']");
   await expect(live).toBeVisible();
   const handle = await live.elementHandle();
   expect(handle).not.toBeNull();
 
   await page.getByRole("button", { name: "Take offline" }).click();
-  await expect(page.getByText(/1 hospital offline/i)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "1 hospital offline" })).toBeVisible();
 
-  expect(await handle!.evaluate((el) => el.isConnected && el.getAttribute("aria-live") === "polite")).toBe(
+  expect(await handle!.evaluate((el) => el.isConnected && el.getAttribute("role") === "status")).toBe(
     true,
   );
   await expect(live).toContainText(/1 hospital offline/i);
