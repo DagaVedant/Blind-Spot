@@ -322,12 +322,13 @@ def main(args):
     dupes = [i for i, n in Counter(h["id"] for h in hospitals).items() if n > 1]
     if dupes:
         sys.exit(f"duplicate hospital ids: {dupes}")
-    states = sorted({h["state"] for h in hospitals}) if args == ["--all"] else [a.upper() for a in args]
-    unknown = set(states) - {h["state"] for h in hospitals}
-    if unknown:
-        sys.exit(f"no hospitals for: {sorted(unknown)}")
+    wanted = None if args == ["--all"] else [a.upper() for a in args]
+    if wanted and set(wanted) - {h["state"] for h in hospitals}:
+        sys.exit(f"no hospitals for: {sorted(set(wanted) - {h['state'] for h in hospitals})}")
 
     hospitals = geocode(hospitals, rep)
+    # --all covers every state that still has a hospital with coordinates; a requested state with none is an error
+    states = sorted({h["state"] for h in hospitals}) if wanted is None else wanted
     rep["included"] = len(hospitals)
     outside = [f"{h['id']} {h['name']} {h['state']} {h['lat']},{h['lon']}" for h in hospitals if not in_bounds(h)]
     if outside:
