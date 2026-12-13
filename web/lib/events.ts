@@ -102,3 +102,26 @@ export function affected(hospitals: Hospital[], zones: Zone[], jams: string[], h
       .sort((a, b) => a.minutes - b.minutes),
   }));
 }
+
+export type Area = { lat: number; lon: number; km: number; tall?: number };
+
+/** Keyboard placement: arrow keys move the preview shape by `step` km, + and - resize it. Returns null for other keys. */
+export function nudgeShape(area: Area, key: string, step: number): Area | null {
+  const grow = key === "+" || key === "=" ? 1.25 : key === "-" || key === "_" ? 0.8 : 0;
+  if (grow) {
+    const size = (n: number) => Math.min(2000, Math.max(10, n * grow));
+    return { ...area, km: size(area.km), ...(area.tall ? { tall: size(area.tall) } : {}) };
+  }
+  const [north, east] = {
+    ArrowUp: [1, 0],
+    ArrowDown: [-1, 0],
+    ArrowRight: [0, 1],
+    ArrowLeft: [0, -1],
+  }[key as "ArrowUp"] ?? [0, 0];
+  if (!north && !east) return null;
+  return {
+    ...area,
+    lat: area.lat + (north * step) / 111,
+    lon: area.lon + (east * step) / (111 * Math.cos((area.lat * Math.PI) / 180)),
+  };
+}
