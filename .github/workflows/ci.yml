@@ -23,6 +23,10 @@ jobs:
         working-directory: frontend
         run: npm ci
 
+      - name: Build
+        working-directory: frontend
+        run: npm run build
+
       - name: Install tests
         working-directory: tests
         run: npm ci
@@ -43,13 +47,9 @@ jobs:
         working-directory: frontend
         run: npm test
 
-      - name: Build
-        working-directory: frontend
-        run: npm run build
-
       - name: Typecheck
         working-directory: frontend
-        run: npx tsc --noEmit
+        run: npx tsc --noEmit && npx tsc --noEmit -p tsconfig.tests.json
 
       - name: Compile Python
         run: python -m py_compile backend/*.py

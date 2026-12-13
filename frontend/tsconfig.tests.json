@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "next-env.d.ts",
+    "../tests/unit/**/*.ts",
+    "../tests/e2e/**/*.ts",
+    "../tests/playwright.config.ts"
+  ]
+}
