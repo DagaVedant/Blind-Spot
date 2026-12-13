@@ -1,4 +1,4 @@
-/** What each sandbox event looks like inside its circle, painted on the ambulance canvas. */
+
 import type { Zone } from "../lib/events.ts";
 
 const svg = (body: string) =>
@@ -12,7 +12,7 @@ const round = (n: number, draw: (turn: number) => string) => Array.from({ length
 let art: Record<string, HTMLImageElement> | undefined;
 const sprites = () =>
   (art ??= {
-    // influenza as microscope renderings show it: a shaded envelope bristling with two kinds of surface protein
+    
     flu: svg(
       `<defs><radialGradient id="g" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#f4b6d8"/><stop offset=".6" stop-color="#b0478a"/><stop offset="1" stop-color="#5a1646"/></radialGradient></defs>` +
         round(28, (a) => `<g transform="rotate(${a})"><path d="M0-12v-5" stroke="#7d2a62" stroke-width=".9"/><ellipse cy="-17.4" rx="1.3" ry="1.9" fill="#c05c9c"/></g>`) +
@@ -26,7 +26,7 @@ const sprites = () =>
         `</g>`,
     ),
     glint: svg(`<path d="M0-18 3-3 18 0 3 3 0 18-3 3-18 0-3-3z" fill="#e8fbff" stroke="#2b93a8"/>`),
-    // soft puffs that build the hurricane and tornado clouds
+    
     cloud: puff("255,255,255"),
     dust: puff("82,74,66"),
     barrier: svg(
@@ -35,7 +35,7 @@ const sprites = () =>
     car: svg(`<path d="M-15 4v-6l5-7h18l5 7h3v6z" fill="#d9730d" stroke="#fff" stroke-width="1.5"/><circle cx="-8" cy="5" r="4" fill="#1d1d1f"/><circle cx="9" cy="5" r="4" fill="#1d1d1f"/>`),
   });
 
-/** a steady pseudo-random number for particle i, so paths need no stored state */
+
 const noise = (i: number, k: number) => {
   const n = Math.sin(i * 127.1 + k * 311.7) * 43758.5453;
   return n - Math.floor(n);
@@ -45,9 +45,9 @@ export function paintEvents(
   pen: CanvasRenderingContext2D,
   zones: Zone[],
   t: number,
-  /** center, radius or half width, and half height for rectangles, in pixels */
+  
   place: (z: Zone) => { x: number; y: number; r: number; h?: number },
-  /** the drawn roads in screen pixels, for the events that sit on them */
+  
   roads: { x: number; y: number }[][] = [],
 ) {
   const img = sprites();
@@ -58,7 +58,7 @@ export function paintEvents(
     pen.drawImage(what, -size / 2, -size / 2, size, size);
     pen.restore();
   };
-  /** bands of cloud wound counterclockwise around a clear eye */
+  
   function hurricane(x: number, y: number, r: number, turn: number) {
     for (let arm = 0; arm < 4; arm++)
       for (let i = 0; i < 44; i++) {
@@ -79,7 +79,7 @@ export function paintEvents(
     pen.fill();
   }
 
-  /** a funnel hanging from a storm cloud, whipping about, with debris at its foot */
+  
   function tornado(x: number, y: number, h: number, t: number) {
     const sway = (up: number) => Math.sin(t * 2.4 - up * 3.5) * h * 0.13 * (1 - up);
     for (let i = 0; i <= 22; i++) {
@@ -104,7 +104,7 @@ export function paintEvents(
     }
   }
 
-  /** frosted glaze with cracks in it */
+  
   function frost(x: number, y: number, w: number, h: number, seed: number) {
     const r = Math.min(w, h);
     pen.lineCap = "round";
@@ -129,7 +129,7 @@ export function paintEvents(
     }
   }
 
-  /** cars bumper to bumper on every road through the circle, lurching forward */
+  
   function queue(inside: (p: { x: number; y: number }) => boolean, t: number) {
     const taken = new Set<string>();
     const lurch = (Math.floor(t * 0.7) + Math.min(1, ((t * 0.7) % 1) * 3)) * 6;
@@ -153,7 +153,7 @@ export function paintEvents(
     }
   }
 
-  /** striped barricades where each road enters the closed area, and one in the middle */
+  
   function barriers(x: number, y: number, inside: (p: { x: number; y: number }) => boolean) {
     const spots = [{ x, y }];
     for (const road of roads)
@@ -170,7 +170,7 @@ export function paintEvents(
     const fit = Math.min(r, tall);
     const inside = (p: { x: number; y: number }) =>
       h ? Math.abs(p.x - x) < r && Math.abs(p.y - y) < h : Math.hypot(p.x - x, p.y - y) < r;
-    // nothing an event paints shows outside its own shape
+    
     pen.save();
     pen.beginPath();
     if (h) pen.rect(x - r, y - h, r * 2, h * 2);
@@ -181,12 +181,12 @@ export function paintEvents(
 
     function paint() {
     const many = Math.min(60, Math.max(4, Math.round(((r + tall) / 28) * (0.5 + z.power / 100))));
-    // a spot inside the circle that wanders its own way
+    
     const spot = (i: number, speed: number) => {
       const s = zi * 997 + i;
       const a = noise(s, 1) * 6.28 + Math.sin(t * speed * (0.3 + noise(s, 2)) + noise(s, 3) * 6) * 2.2;
       const d = Math.abs(Math.sin(noise(s, 4) * 3 + t * speed * (0.15 + noise(s, 5) * 0.3))) * r * 0.92;
-      // a rectangle gets the whole box, not just the ellipse inside it
+      
       if (h) return [x + Math.sin(a) * r * 0.92, y + Math.sin(a * 1.7 + noise(s, 6) * 6) * h * 0.92] as const;
       return [x + Math.cos(a) * d, y + Math.sin(a) * d] as const;
     };

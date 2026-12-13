@@ -4,7 +4,7 @@ import Nav from "../components/Nav";
 import { DataProvider } from "../lib/store";
 import "./globals.css";
 
-// Lora for names and headings, Work Sans for everything else (both SIL OFL, licenses beside them)
+
 const serif = localFont({
   src: [
     { path: "./fonts/Lora-Regular.ttf", weight: "400" },
@@ -35,7 +35,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <DataProvider>
-          {/* useSearchParams needs a Suspense boundary in a static export */}
+          
           <Suspense>
             <Nav />
             <main id="main">{children}</main>

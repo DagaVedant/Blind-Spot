@@ -75,7 +75,7 @@ export default function MapPage() {
   const above = h ? (extra / dailyAmbulances(h)) * 100 : 0;
   const sources = h ? result.moves.filter((m) => m.to === h.id) : [];
 
-  // ambulances on an ordinary day: every open hospital has one out to a neighbor and back
+  
   const everyday = useMemo(
     () =>
       hospitals.flatMap((x) => {
@@ -92,13 +92,13 @@ export default function MapPage() {
         ? statusOf(result.overloaded.includes(h.id), above, scenario)
         : "Open";
 
-  // with a hospital offline, the plan takes the side panel in place of its details
+  
   const side = off.length > 0 && !h;
-  // the ambulance moves drawn on the map: your plan, else where they would go by themselves
-  // (when no neighbor has room they go farther)
+  
+  
   const auto = result.moves.filter((m) => m.patients >= 0.3);
   const shown = planned ? plan.moves : auto.length || !off.length ? auto : reroutePlan(hospitals, scenario).moves;
-  // nothing changes color until there is a plan, and then only the hospitals it sends to
+  
   const receivers = planned ? [...new Set(shown.map((m) => m.to))] : [];
   const over = plan.over;
   const filled = receivers.filter((id) => over.includes(id));
@@ -171,6 +171,7 @@ export default function MapPage() {
       )}
 
       <div className="mapwrap">
+        <Sandbox world={world} drawing={drawing} setDrawing={setDrawing} rect={rect} setRect={setRect} />
         <RoadMap
           label="Map of hospitals and ambulance routes. Tab to a hospital and press Enter to open it."
           hospitals={hospitals}
@@ -179,6 +180,7 @@ export default function MapPage() {
           near={taking.filter((id) => !filled.includes(id))}
           load={Object.fromEntries(planned ? plan.got : added)}
           zones={world.zones}
+          solved={plan.solved}
           jams={world.jams.flatMap((name) => (world.highways[name] ? [{ name, line: world.highways[name] }] : []))}
           onRemoveZone={(i) => world.set({ zones: world.zones.filter((_, k) => k !== i) })}
           onRemoveJam={(name) => world.set({ jams: world.jams.filter((j) => j !== name) })}
@@ -204,7 +206,6 @@ export default function MapPage() {
             })),
           ]}
         />
-        <Sandbox world={world} drawing={drawing} setDrawing={setDrawing} rect={rect} setRect={setRect} />
         {!off.length && !h && (
           <ol className="howto">
             <li>Click any hospital</li>

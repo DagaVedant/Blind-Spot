@@ -1,7 +1,7 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { useSearchParams } from "next/navigation";
 import { count } from "./shared";
@@ -11,11 +11,12 @@ import { useWorld } from "../lib/world";
 
 type Pin = { from: string; to: string; patients: number };
 
-/** The plan lives in the URL as from:to:ambulances, so it survives reloads and can be shared. */
+
 export function usePlan() {
   const { hospitals } = useWorld();
   const { scenario, query } = useScenario();
-  const byId = new Map(hospitals.map((h) => [h.id, h]));
+  const byId = useMemo(() => new Map(hospitals.map((h) => [h.id, h])), [hospitals]);
+  const offlineKey = scenario.offline.join(",");
   const off = scenario.offline;
   const pinned: Pin[] = (useSearchParams().get("plan") ?? "").split(",").flatMap((part) => {
     const [from, to, n] = part.split(":");
@@ -39,7 +40,10 @@ export function usePlan() {
   const room = (id: string) =>
     Math.max(0, scenario.threshold - scenario.demand - (byId.get(id)!.surge ?? 0)) * dailyAmbulances(byId.get(id)!);
   const over = [...got.keys()].filter((id) => got.get(id)! > room(id) + 0.001);
-  const reach = new Map(off.filter((id) => byId.has(id)).map((id) => [id, drives(byId, id)]));
+  const reach = useMemo(
+    () => new Map(off.filter((id) => byId.has(id)).map((id) => [id, drives(byId, id)])),
+    [byId, offlineKey],
+  );
   const moves = pinned.map((p) => {
     const d = reach.get(p.from)!.get(p.to);
     return {
@@ -49,7 +53,16 @@ export function usePlan() {
       via: d && d.path.length > 2 ? d.path : undefined,
     };
   });
-  return { pinned, save, got, room, over, moves, reach };
+  // solved: every displaced ambulance has a place and nobody is over their limit
+  const solved =
+    pinned.length > 0 &&
+    !over.length &&
+    off.every((from) => {
+      const h = byId.get(from);
+      const placed = pinned.filter((p) => p.from === from).reduce((a, p) => a + p.patients, 0);
+      return !h || dailyAmbulances(h) * (1 + scenario.demand + (h.surge ?? 0)) - placed < 0.05;
+    });
+  return { pinned, save, got, room, over, moves, reach, solved };
 }
 
 export function PlanSheet({ plan }: { plan: ReturnType<typeof usePlan> }) {
@@ -65,14 +78,14 @@ export function PlanSheet({ plan }: { plan: ReturnType<typeof usePlan> }) {
   const placed = (from: string) => pinned.filter((p) => p.from === from).reduce((a, p) => a + p.patients, 0);
   const all = off.reduce((a, from) => a + total(from), 0);
   const left = off.reduce((a, from) => a + Math.max(0, total(from) - placed(from)), 0);
-  // the optimizer keeps what you placed by hand and fills the rest; with nothing left it starts over,
-  // so it answers to events added since the last plan
+  
+  
   const auto = () => save(reroutePlan(hospitals, scenario, left < 0.05 ? [] : pinned).moves);
 
   const send = (from: string, to: string, wanted: number) => {
     const mine = pinned.find((p) => p.from === from && p.to === to)?.patients ?? 0;
     const free = mine + Math.max(0, total(from) - placed(from));
-    // a slider moves in tenths, so snap the last sliver rather than leave it unplaced
+    
     const patients = wanted > free - 0.1 ? free : wanted;
     save([...pinned.filter((p) => p.from !== from || p.to !== to), { from, to, patients }]);
   };
@@ -124,7 +137,7 @@ export function PlanSheet({ plan }: { plan: ReturnType<typeof usePlan> }) {
                   <h3>Send from {byId.get(from)!.name}</h3>
                   <ul>
                     {[...reach.get(from)!]
-                      // everywhere within reach, closest first, plus anywhere farther the plan had to go
+                      
                       .map(([id, d]) => ({ id, minutes: d.minutes }))
                       .filter(
                         (n) =>

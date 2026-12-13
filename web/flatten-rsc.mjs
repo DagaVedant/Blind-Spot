@@ -1,5 +1,3 @@
-// Next 16 on Windows exports prefetch files as folders (__next.a/__PAGE__.txt) but
-// requests them flat (__next.a.__PAGE__.txt). Add the flat copies. No-op elsewhere.
 import { copyFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 

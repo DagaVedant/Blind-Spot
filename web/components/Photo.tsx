@@ -1,7 +1,4 @@
-/**
- * Aerial view built from map tiles: they are served from a cache, so they show far faster
- * than a picture rendered on request.
- */
+
 export function Photo({ h }: { h: { lat: number; lon: number; name: string } }) {
   const z = 18;
   const world = 2 ** z;

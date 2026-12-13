@@ -1,7 +1,7 @@
 "use client";
 
 import { Biohazard, Circle, Construction, Droplet, SlidersHorizontal, Snowflake, Square, Tornado, TrafficCone, Wind, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { KINDS, type Kind } from "../lib/events.ts";
 import type { useWorld } from "../lib/world";
 
@@ -21,11 +21,47 @@ export function Sandbox({
   setRect: (rect: boolean) => void;
 }) {
   const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const popover = useRef<HTMLDivElement>(null);
   const { zones, jams, highways, set } = world;
   const count = zones.length + jams.length;
+  const close = (restoreFocus = false) => {
+    setDrawing(null);
+    setOpen(false);
+    if (restoreFocus) trigger.current?.focus();
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    popover.current?.querySelector<HTMLButtonElement>("button")?.focus();
+    const outside = (event: PointerEvent) => {
+      if (drawing) return;
+      if (!root.current?.contains(event.target as Node)) close();
+    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [open, drawing]);
+
   return (
-    <div className="chips" onKeyDown={(e) => e.key === "Escape" && (setDrawing(null), setOpen(false))}>
-      <button aria-expanded={open} onClick={() => (setOpen(!open), setDrawing(null))}>
+    <div
+      ref={root}
+      className="chips"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          close(true);
+        }
+      }}
+    >
+      <button
+        ref={trigger}
+        type="button"
+        aria-controls="sandbox-options"
+        aria-expanded={open}
+        aria-haspopup="dialog"
+        onClick={() => (open ? close(true) : (setDrawing(null), setOpen(true)))}
+      >
         <SlidersHorizontal aria-hidden="true" />
         Sandbox{count > 0 && ` (${count})`}
       </button>
@@ -34,12 +70,12 @@ export function Sandbox({
           Drag on the map to draw the {KINDS[drawing].name.toLowerCase()}
         </p>
       )}
-      {/* out of the way while drawing, back once the shape is down */}
+      
       {open && !drawing && (
-        <div className="popover sandbox">
+        <div ref={popover} id="sandbox-options" className="popover sandbox" role="dialog" aria-label="Sandbox options">
           <div className="kinds" role="group" aria-label="Shape to draw">
             {[false, true].map((box) => (
-              <button key={String(box)} aria-pressed={rect === box} onClick={() => setRect(box)}>
+              <button type="button" key={String(box)} aria-pressed={rect === box} onClick={() => setRect(box)}>
                 {box ? <Square aria-hidden="true" /> : <Circle aria-hidden="true" />}
                 {box ? "Rectangle" : "Circle"}
               </button>
@@ -49,7 +85,15 @@ export function Sandbox({
             {(Object.keys(KINDS) as Kind[]).map((kind) => {
               const Icon = ICONS[kind];
               return (
-                <button key={kind} onClick={() => setDrawing(kind)}>
+                <button
+                  type="button"
+                  key={kind}
+                  aria-pressed={drawing === kind}
+                  onClick={() => {
+                    setDrawing(kind);
+                    requestAnimationFrame(() => trigger.current?.focus());
+                  }}
+                >
                   <Icon aria-hidden="true" />
                   {KINDS[kind].name}
                 </button>

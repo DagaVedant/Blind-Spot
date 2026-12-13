@@ -2,7 +2,7 @@
 
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { EDV_YEARLY_VISITS, dailyAmbulances } from "../lib/sim.ts";
 import type { Hospital } from "../lib/types.ts";
 import { aerial } from "../lib/photo.ts";
@@ -16,20 +16,20 @@ export interface Route {
   patients: number;
   minutes: number;
   wave: number;
-  /** everyday traffic: one unhurried ambulance, no route line */
+  
   calm?: boolean;
   via?: string[];
 }
 
 interface Van {
   along: (t: number) => [number, number];
-  /** seconds for one trip */
+  
   trip: number;
-  /** seconds before it first leaves */
+  
   delay: number;
-  /** clock start, ms */
+  
   since: number;
-  /** everyday traffic drives out and home again */
+  
   home: boolean;
 }
 
@@ -37,52 +37,54 @@ interface Props {
   hospitals: Hospital[];
   offline?: string[];
   full?: string[];
-  /** past half their spare room */
+  
   near?: string[];
   selected?: string | null;
   routes?: Route[];
-  /** where the extra ambulances end up with no plan; sets the size of the impacted range */
+  
   spill?: { from: string; to: string; via?: string[] }[];
-  /** move ambulances along the routes */
+  
   animate?: boolean;
-  /** null when the bare map is clicked */
+  
   onSelect?: (id: string | null) => void;
-  /** ambulances a day each hospital is taking; sizes its red shade */
+  
   load?: Record<string, number>;
   zones?: Zone[];
-  /** jammed interstates */
+  /** the plan places everyone within limits, so the impact circle is lifted */
+  solved?: boolean;
+  
   jams?: { name: string; line: [number, number][] }[];
   onRemoveZone?: (index: number) => void;
-  /** draw rectangles instead of circles */
+  
   rect?: boolean;
   onRemoveJam?: (name: string) => void;
-  /** the next drag draws a circle of this kind */
+  
   drawing?: Kind | null;
   onDraw?: (circle: { lat: number; lon: number; km: number }) => void;
   label: string;
 }
 
 const ACCENT = "#0071e3";
-/** the colored circle behind a pin grows and shrinks with the map */
+
 const halo = (base: number, zoom: number) => Math.max(7, Math.min(60, base * 2 ** ((zoom - 8) / 2)));
-/** a zone as a map layer: circle, or rectangle when it has a height */
+
 const shape = (z: { lat: number; lon: number; km: number; tall?: number }, style: L.PathOptions): L.Path =>
   z.tall ? L.rectangle(bounds(z), style) : L.circle([z.lat, z.lon], { ...style, radius: z.km * 1000 });
-/** the cached road through each hop in turn; undefined if a leg is missing */
+
 const joined = async (path: string[]) => {
   const legs = await Promise.all(path.slice(1).map(async (to, i) => (await loadRoutes(path[i]).catch(() => undefined))?.[to]));
   return legs.every((leg) => leg) ? legs.flatMap((leg) => leg!) : undefined;
 };
-/** road width in pixels for a zoom level */
+
 const width = (zoom: number) => Math.max(3, Math.min(18, (zoom - 6) * 2));
-// Drawn here so the map reads like a real one. No red cross: that emblem is legally reserved.
-/** map pin with a hospital building; its color comes from CSS */
+
+
 const PIN = `<svg viewBox="0 0 32 40" aria-hidden="true">
 <path d="M16 39C14 34 2 25 2 15a14 14 0 0 1 28 0c0 10-12 19-14 24z" fill="currentColor" stroke="#fff" stroke-width="2"/>
 <path d="M8 23V13h4V8h8v5h4v10h-6v-4h-4v4z" fill="#fff"/>
 <path d="M13.500 11h2v2h-2zm3 0h2v2h-2zm-3 4h2v2h-2zm3 0h2v2h-2zM10 16h2v2h-2zm10 0h2v2h-2z" fill="currentColor"/></svg>`;
 const PIN_OFF = PIN.replace("</svg>", '<path d="M5 26 27 4" stroke="#fff" stroke-width="5"/><path d="M5 26 27 4" stroke="#1d1d1f" stroke-width="2.5"/></svg>');
-/** ambulance seen from the side, facing right; mirrored when it heads west */
+
 const ambulance = (left: string, right: string) => `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="60" viewBox="0 0 32 20">
 <path d="M2 3h18v13H2z" fill="#fff" stroke="#1d1d1f"/>
 <path d="M20 6h5l5 5v5H20z" fill="#fff" stroke="#1d1d1f"/>
@@ -92,10 +94,10 @@ const ambulance = (left: string, right: string) => `<svg xmlns="http://www.w3.or
 <rect x="19" y="3.500" width="3" height="2.500" fill="${left}"/><rect x="22" y="3.500" width="3" height="2.500" fill="${right}"/>
 <circle cx="8" cy="16.500" r="3" fill="#1d1d1f" stroke="#fff"/><circle cx="24" cy="16.500" r="3" fill="#1d1d1f" stroke="#fff"/></svg>`;
 const sprite = (svg: string) => Object.assign(new Image(), { src: `data:image/svg+xml,${encodeURIComponent(svg)}` });
-/** pin width by CMS emergency volume, so bigger departments read as bigger */
+
 const SIZE = { low: 18, medium: 20, high: 23, "very high": 26 };
 const text = (v: string) => v.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-/** what a maps app shows on hover, with hospital numbers where the reviews would be */
+
 function hoverCard(h: Hospital, status: string, tone: string) {
   const row = (name: string, value: string) => `<div><dt>${name}</dt><dd>${value}</dd></div>`;
   const whole = (n: number) => Math.round(n).toLocaleString("en-US");
@@ -114,14 +116,13 @@ const loadRoutes = (from: string) => {
       from,
       fetch(`/data/routes/${from}.json`).then((r) => {
         if (r.ok) return r.json();
-        cache.delete(from); // try again next time
-        return Promise.reject(r.status);
+        cache.delete(from);         return Promise.reject(r.status);
       }),
     );
   return cache.get(from)!;
 };
 
-/** Returns the point a fraction t of the way along a road. */
+
 function walker(line: Line) {
   const at = [0];
   for (let i = 1; i < line.length; i++)
@@ -145,33 +146,31 @@ function walker(line: Line) {
 
 export default function RoadMap(props: Props) {
   const { hospitals, offline = [], full = [], near = [], selected, routes = [], animate, label } = props;
+  const byId = useMemo(() => new Map(hospitals.map((h) => [h.id, h])), [hospitals]);
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const layers = useRef<Record<"area" | "jams" | "calm" | "roads" | "pins", L.LayerGroup> | null>(null);
   const born = useRef(performance.now());
   const vans = useRef<{ calm: Van[]; moved: Van[] }>({ calm: [], moved: [] });
   const pins = useRef(new Map<string, { sig: string; layer: L.Layer }>());
-  // what is on screen: with every US hospital loaded, only that part is drawn
-  const [view, setView] = useState(0);
+    const [view, setView] = useState(0);
   const zones = useRef<Zone[]>([]);
   zones.current = props.zones ?? [];
   const drawn = useRef(props.onDraw);
   drawn.current = props.onDraw;
   const remove = useRef(props);
   remove.current = props;
-  // the click that ends a drawing drag is not a click on the map
-  const drewAt = useRef(0);
+    const drewAt = useRef(0);
   const onSelect = useRef(props.onSelect);
   onSelect.current = props.onSelect;
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const m = L.map(el.current!, { preferCanvas: true, zoomControl: false, maxZoom: 18, fadeAnimation: false, zoomAnimation: false }).setView([43.6, -71.5], 8);
     L.control.zoom({ position: "bottomright" }).addTo(m);
     map.current = m;
     m.on("click", () => performance.now() - drewAt.current > 400 && onSelect.current?.(null));
-    // one canvas for every ambulance: hundreds of them stay smooth, unlike one element each
-    const pane = m.createPane("vans");
+        const pane = m.createPane("vans");
     pane.style.zIndex = "610";
     pane.style.pointerEvents = "none";
     const canvas = pane.appendChild(document.createElement("canvas"));
@@ -183,13 +182,22 @@ export default function RoadMap(props: Props) {
       pins: L.layerGroup().addTo(m),
     };
     pins.current.clear();
-    const pen = canvas.getContext("2d")!;
+    const pen = canvas.getContext("2d");
+    if (!pen) {
+      setError("The map drawing surface is unavailable. Reload to try again.");
+      return () => {
+        m.remove();
+        map.current = null;
+      };
+    }
     const lit = [sprite(ambulance("#e5261f", "#1d6ff2")), sprite(ambulance("#1d6ff2", "#e5261f"))];
     let frame = 0;
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
+      if (!canvas.isConnected || map.current !== m) return;
       const box = m.getSize();
       const dpr = devicePixelRatio || 1;
+      if (!Number.isFinite(box.x) || !Number.isFinite(box.y) || box.x <= 0 || box.y <= 0) return;
       if (canvas.width !== box.x * dpr || canvas.height !== box.y * dpr) {
         canvas.width = box.x * dpr;
         canvas.height = box.y * dpr;
@@ -201,8 +209,7 @@ export default function RoadMap(props: Props) {
       pen.clearRect(0, 0, box.x, box.y);
       const zoom = m.getZoom();
       const long = Math.max(22, Math.min(40, (zoom - 4) * 5));
-      // unrounded pixels: Leaflet's container points snap to whole pixels, which makes slow ambulances stutter
-      const corner = m.project(m.containerPointToLatLng([0, 0]), zoom);
+            const corner = m.project(m.containerPointToLatLng([0, 0]), zoom);
       const place = (ll: [number, number]) => m.project(ll, zoom).subtract(corner);
       const onRoads = zones.current.some((z) => z.kind === "traffic" || z.kind === "closed")
         ? [...vans.current.calm, ...vans.current.moved].map((v) => Array.from({ length: 41 }, (_, i) => place(v.along(i / 40))))
@@ -228,8 +235,7 @@ export default function RoadMap(props: Props) {
         if (back) f = 2 - f;
         const at = place(v.along(f));
         if (at.x < -30 || at.y < -30 || at.x > box.x + 30 || at.y > box.y + 30) continue;
-        // face the way the road heads over a stretch, so bends do not flip it back and forth
-        const facing = place(v.along(Math.min(1, f + 0.08))).x - place(v.along(Math.max(0, f - 0.08))).x;
+                const facing = place(v.along(Math.min(1, f + 0.08))).x - place(v.along(Math.max(0, f - 0.08))).x;
         pen.save();
         pen.translate(at.x, at.y);
         if (back ? facing > 0 : facing < 0) pen.scale(-1, 1);
@@ -237,19 +243,17 @@ export default function RoadMap(props: Props) {
         pen.restore();
       }
     };
-    // ambulances are the point of the map, so they move whatever the system motion setting is
-    frame = requestAnimationFrame(tick);
+        frame = requestAnimationFrame(tick);
     const nh = hospitals.filter((h) => h.state === "NH");
     m.fitBounds(L.latLngBounds(nh.map((h) => [h.lat, h.lon])), { padding: [16, 16] });
-    // Full street map, raster, no API key (CARTO voyager now watermarks without one).
-    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+        L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
       attribution:
         'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &mdash; Source: Esri, USGS, NOAA &amp; others',
       maxZoom: 18,
       keepBuffer: 4,
       updateWhenZooming: false,
     }).addTo(m);
-    // pins shrink and near/full names hide as you zoom out, without rebuilding any marker
+    
     const scale = () => {
       const z = m.getZoom();
       el.current!.style.setProperty("--pin-scale", String(Math.max(0.5, Math.min(1, (z - 4) / 5))));
@@ -259,7 +263,7 @@ export default function RoadMap(props: Props) {
           layer.eachLayer((l) => {
             if (l instanceof L.CircleMarker) l.setRadius(halo((l.options as { base?: number }).base!, z));
           });
-      // roads grow with the map
+      
       for (const group of [layers.current!.roads, layers.current!.calm])
         group.eachLayer((l) => {
           const road = l as L.Polyline & { options: { share?: number; extra?: number } };
@@ -277,10 +281,10 @@ export default function RoadMap(props: Props) {
       m.remove();
       map.current = null;
     };
-    // built once: events change the hospital objects, not the map
+    
   }, []);
 
-  // drag out a circle for a sandbox event
+  
   useEffect(() => {
     if (!props.drawing) return;
     const m = map.current!;
@@ -291,7 +295,7 @@ export default function RoadMap(props: Props) {
     let area = { lat: 0, lon: 0, km: 0, tall: undefined as number | undefined };
     m.dragging.disable();
     box.classList.add("drawing");
-    // a circle grows from its middle, a rectangle from corner to corner
+    
     const size = (to: L.LatLng) => {
       const from = start!;
       if (!props.rect) return { lat: from.lat, lon: from.lng, km: Math.max(10, m.distance(from, to) / 1000), tall: undefined };
@@ -317,7 +321,7 @@ export default function RoadMap(props: Props) {
     const up = () => {
       if (!start) return;
       drewAt.current = performance.now();
-      // a plain click still makes a shape worth seeing
+      
       drawn.current?.(area);
       drawnSoFar?.remove();
       start = drawnSoFar = null;
@@ -335,11 +339,11 @@ export default function RoadMap(props: Props) {
     };
   }, [props.drawing, props.rect]);
 
-  // event circles and jammed interstates
+  
   useEffect(() => {
     const group = layers.current!.jams;
     group.clearLayers();
-    // clicking an event takes it away, unless the click is the end of drawing one
+    
     const removable = (layer: L.Path, name: string, act: () => void) =>
       layer
         .bindTooltip(`${name}: click to remove`, { sticky: true })
@@ -366,7 +370,7 @@ export default function RoadMap(props: Props) {
       );
   }, [JSON.stringify(props.zones), (props.jams ?? []).map((j) => j.name).join()]);
 
-  // hospital markers
+  
   useEffect(() => {
     const group = layers.current!.pins;
     const bounds = map.current!.getBounds().pad(0.2);
@@ -391,11 +395,23 @@ export default function RoadMap(props: Props) {
       if (had) group.removeLayer(had.layer);
       const keep = (layer: L.Layer) => pins.current.set(h.id, { sig, layer: layer.addTo(group) });
       if (dot) {
-        keep(
-          L.circleMarker([h.lat, h.lon], { radius: 4, bubblingMouseEvents: false, color: "#fff", weight: 1, fillColor: ACCENT, fillOpacity: 1 })
+        const dotMarker = L.circleMarker([h.lat, h.lon], { radius: 4, bubblingMouseEvents: false, color: "#fff", weight: 1, fillColor: ACCENT, fillOpacity: 1 })
             .bindTooltip(() => hoverCard(h, "Open", "open"), { direction: "top", opacity: 1, className: "tip-card" })
-            .on("click", () => onSelect.current?.(h.id)),
-        );
+            .on("click", () => onSelect.current?.(h.id));
+        keep(dotMarker);
+        const dotElement = dotMarker.getElement();
+        if (dotElement) {
+          dotElement.setAttribute("role", "button");
+          dotElement.setAttribute("tabindex", "0");
+          dotElement.setAttribute("aria-label", `${h.name}, Open`);
+          dotElement.addEventListener("keydown", (event: Event) => {
+            const key = (event as KeyboardEvent).key;
+            if (key === "Enter" || key === " ") {
+              event.preventDefault();
+              onSelect.current?.(h.id);
+            }
+          });
+        }
         continue;
       }
       const size = SIZE[h.edv] + (isSel || isOff ? 10 : 0);
@@ -410,9 +426,9 @@ export default function RoadMap(props: Props) {
         zIndexOffset: isOff || isSel ? 1000 : isFull || isNear ? 500 : 0,
       });
       const status = isOff ? "Offline" : isFull ? "At estimated limit" : isNear ? "Taking extra" : "Open";
-      // no tags on the map: color says what is wrong, hovering says which hospital
+      
       marker.bindTooltip(hoverCard(h, status, kind), { direction: "top", offset: [0, -tall / 2], opacity: 1, className: "tip-card" });
-      // open the card below the pin when there is no room above it
+      
       marker.on("mouseover focus", () => {
         const tip = marker.getTooltip()!;
         const low = map.current!.latLngToContainerPoint(marker.getLatLng()).y < 380;
@@ -421,7 +437,7 @@ export default function RoadMap(props: Props) {
         tip.update();
       });
       marker.on("click", () => onSelect.current?.(h.id));
-      // a colored halo keeps trouble visible when zoomed far out
+      
       const base = isOff ? 22 : 16;
       const glow = isOff || isFull || isNear
         ? [L.circleMarker([h.lat, h.lon], {
@@ -434,16 +450,29 @@ export default function RoadMap(props: Props) {
           } as L.CircleMarkerOptions)]
         : [];
       keep(L.layerGroup([...glow, marker]));
-      marker.getElement()?.setAttribute("aria-label", `${h.name}, ${status}`);
+      const element = marker.getElement();
+      if (element) {
+        element.setAttribute("role", "button");
+        element.setAttribute("tabindex", "0");
+        element.setAttribute("aria-label", `${h.name}, ${status}`);
+        element.addEventListener("keydown", (event: Event) => {
+          const key = (event as KeyboardEvent).key;
+          if (key === "Enter" || key === " ") {
+            event.preventDefault();
+            onSelect.current?.(h.id);
+          }
+        });
+      }
     }
   }, [hospitals, offline.join(), full.join(), near.join(), selected, view]);
 
-  // the impacted range: as far as the extra ambulances have to go when nobody plans
+  
   const range = (id: string) => {
-    const h = hospitals.find((x) => x.id === id)!;
+    const h = byId.get(id)!;
     const far = (props.spill ?? [])
       .filter((s) => s.from === id && !s.via)
-      .map((s) => hospitals.find((x) => x.id === s.to)!)
+      .map((s) => byId.get(s.to)!)
+      .filter((h): h is Hospital => !!h)
       .map((o) => L.latLng(h.lat, h.lon).distanceTo([o.lat, o.lon]));
     return Math.max(8000, ...far) * 1.05;
   };
@@ -451,14 +480,15 @@ export default function RoadMap(props: Props) {
   useEffect(() => {
     const area = layers.current!.area;
     area.clearLayers();
-    // no outline: where shades overlap they add up and read darker
+    
     const shade = (id: string, radius: number, opacity: number) => {
-      const h = hospitals.find((x) => x.id === id)!;
+      const h = byId.get(id);
+      if (!h) return;
       L.circle([h.lat, h.lon], { radius, stroke: false, fillColor: "#d01b10", fillOpacity: opacity, interactive: false }).addTo(area);
     };
-    for (const id of offline) shade(id, range(id), 0.18);
+    if (!props.solved) for (const id of offline) shade(id, range(id), 0.18);
     for (const id of full) shade(id, 5000 + Math.min(12, props.load?.[id] ?? 2) * 2000, 0.16);
-  }, [offline.join(), spillKey, full.join(), JSON.stringify(props.load), hospitals]);
+  }, [offline.join(), spillKey, full.join(), JSON.stringify(props.load), hospitals, props.solved]);
 
   const roadKey = (list: Route[]) => list.map((r) => `${r.from}>${r.to}:${r.wave}:${r.patients.toFixed(2)}`).join();
   const road = (line: Line, color: string, share: number, extra: number, opacity: number) =>
@@ -471,25 +501,25 @@ export default function RoadMap(props: Props) {
       extra,
     } as L.PolylineOptions);
 
-  // where the offline hospitals' ambulances go
+  
   const moved = routes.filter((r) => !r.calm);
   useEffect(() => {
     const roads = layers.current!.roads;
     let stale = false;
-    setError(false);
+    setError(null);
     Promise.all(moved.map(async (r) => ({ r, line: await joined(r.via ?? [r.from, r.to]) }))).then(
       (found) => {
         if (stale) return;
         roads.clearLayers();
-        setError(found.some((f) => !f.line));
+        if (found.some((f) => !f.line)) setError("Some road routes did not load. Reload to try again.");
         const next: Van[] = [];
         for (const { r, line } of found) {
-          if (!line) continue; // that file failed; draw the rest
+          if (!line) continue; 
           const share = r.wave > 1 ? 0.7 : 1;
-          // white casing keeps a route readable over the street map
+          
           road(line, "#fff", share, 4, 1).addTo(roads).bringToBack();
           road(line, ACCENT, share, 0, 1).addTo(roads);
-          // one ambulance on screen stands for five a day
+          
           const count = Math.min(4, Math.max(1, Math.ceil(r.patients / 5)));
           const along = walker(line);
           const trip = Math.min(30, Math.max(8, r.minutes * 0.5));
@@ -502,15 +532,15 @@ export default function RoadMap(props: Props) {
     return () => {
       stale = true;
     };
-  }, [roadKey(moved), animate, hospitals]);
+  }, [roadKey(moved), animate, hospitals, view]);
 
-  // everyday traffic, only for hospitals on screen
+  
   useEffect(() => {
     const m = map.current!;
     const bounds = m.getBounds().pad(0.1);
     const byId = new Map(hospitals.map((h) => [h.id, h]));
     const calm = routes.filter((r) => r.calm && bounds.contains([byId.get(r.from)!.lat, byId.get(r.from)!.lon]));
-    // thinned by id, so the same ambulances stay when the map moves
+    
     const step = Math.ceil(calm.length / 220);
     const wanted = calm.filter((r) => parseInt(r.from, 10) % step === 0);
     let stale = false;
@@ -534,7 +564,7 @@ export default function RoadMap(props: Props) {
     };
   }, [roadKey(routes.filter((r) => r.calm)), animate, hospitals, view]);
 
-  // move the camera only when a different hospital goes offline, never for slider or plan changes
+  
   useEffect(() => {
     if (!offline.length) return;
     const zones = hospitals
@@ -546,8 +576,8 @@ export default function RoadMap(props: Props) {
 
   return (
     <div className="roadmap">
-      <div ref={el} className="roadmap-canvas" role="region" aria-label={label} />
-      {error && <p className="map-error" role="alert">Some road routes did not load. Reload to try again.</p>}
+      <div ref={el} className="roadmap-canvas" role="region" tabIndex={0} aria-label={label} />
+      {error && <p className="map-error" role="alert">{error}</p>}
     </div>
   );
 }
