@@ -1,6 +1,6 @@
 # Overflow
 
-[![CI](https://github.com/DagaVedant/Blind-Spot/actions/workflows/ci.yml/badge.svg)](https://github.com/DagaVedant/Blind-Spot/actions/workflows/ci.yml)
+[![CI](https://github.com/DagaVedant/Overflow/actions/workflows/ci.yml/badge.svg)](https://github.com/DagaVedant/Overflow/actions/workflows/ci.yml)
 
 When a hospital is taken offline by a cyberattack, see where its ambulances go and which neighbors overload.
 
