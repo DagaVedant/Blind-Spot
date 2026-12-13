@@ -1,8 +1,4 @@
-// A graph network (about 800k weights) trained on the exact solver's plans. Every (offline hospital,
-// candidate) pair looks at the other pairs from the same hospital and into the same candidate, eight times
-// over, then scores how likely the best plan is to use it. Beds are filled in drive time order, adjusted by
-// that score.
-export type Candidate = { id: string; minutes: number };
+type Candidate = { id: string; minutes: number };
 type Linear = { w: number[][]; b: number[] };
 export type Net = { enc: Linear; step: [Linear, Linear][]; norm: Linear[]; out: Linear };
 
@@ -17,7 +13,6 @@ const apply = ({ w, b }: Linear, x: ArrayLike<number>) => {
   return y;
 };
 
-// mean and max of the rows that share a group, handed back to every row of it
 function pool(h: Float64Array[], group: string[]) {
   const seen = new Map<string, { sum: number[]; max: number[]; n: number }>();
   h.forEach((row, e) => {
@@ -32,7 +27,7 @@ function pool(h: Float64Array[], group: string[]) {
   });
 }
 
-export function forward(net: Net, x: number[][], src: string[], dst: string[]) {
+function forward(net: Net, x: number[][], src: string[], dst: string[]) {
   let h = x.map((row) => apply(net.enc, row));
   net.step.forEach(([first, second], k) => {
     const mine = pool(h, src);
@@ -48,7 +43,6 @@ export function forward(net: Net, x: number[][], src: string[], dst: string[]) {
   return h.map((row) => apply(net.out, row)[1]);
 }
 
-// near must be sorted by minutes. Candidates stop once there is three times the room needed.
 export function features(near: Candidate[], demand: number, room: (id: string) => number, rivals: (c: Candidate) => number) {
   const rows: { c: Candidate; x: number[] }[] = [];
   let closer = 0;
@@ -62,7 +56,7 @@ export function features(near: Candidate[], demand: number, room: (id: string) =
         Math.min(3, (c.minutes - near[0].minutes) / 60),
         Math.min(2, free / demand),
         Math.min(3, closer / demand),
-        Math.min(3, rivals(c) / free), // demand from other closed hospitals that are nearer to c
+        Math.min(3, rivals(c) / free),
       ],
     });
     closer += free;
@@ -86,7 +80,6 @@ export function guess<C extends Candidate>(
   );
   const scores = forward(net, rows.map((r) => r.x), rows.map((r) => String(r.i)), rows.map((r) => r.id));
   const score = new Map(rows.map((r, e) => [`${r.i}:${r.id}`, scores[e]]));
-  // one greedy plan per weighting of the score against drive time; the best one wins
   const plans = [0, 1, 2, 3, 5, 8, 12, 20].map((weight) => {
     const pairs = sources
       .flatMap((s, i) => s.near.map((c) => ({ i, c, key: c.minutes - weight * (score.get(`${i}:${c.id}`) ?? -10) })))

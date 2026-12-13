@@ -1,4 +1,3 @@
-# Trains neural-network/net.json. Run from the repo root: python neural-network/train-net.py <folder with train.jsonl and test.jsonl>
 import glob, json, random, sys, time, torch, torch.nn as nn, torch.nn.functional as F
 
 D = sys.argv[1]; H = 128; ROUNDS = 8; dev = "cuda"
@@ -37,7 +36,6 @@ class Net(nn.Module):
             h = n(h + f(torch.cat([h, pool(h, src, ns), pool(h, dst, nd)], 1)))
         return s.out(h)
 
-# fill beds pair by pair in the order of key; return (ambulances placed, total drive)
 def fill(r, key):
     left, room, placed, drive = list(r["demand"]), list(r["room"]), 0.0, 0.0
     for e in sorted(range(len(key)), key=key.__getitem__):
@@ -47,7 +45,6 @@ def fill(r, key):
             left[i] -= a; room[j] -= a; placed += a; drive += a * r["minutes"][e]
     return placed, drive
 
-# try several orderings (then noisy copies of the best) and keep the cheapest plan that places the most
 def search(r, logit, tries):
     order = lambda w, noise: fill(r, [m - w * (l + noise * random.gauss(0, 1)) for m, l in zip(r["minutes"], logit)])
     plans = [(order(w, 0), w) for w in (0, 1, 2, 3, 5, 8, 12, 20)]
@@ -103,7 +100,6 @@ for ep in range(EPOCHS):
         torch.save(net.state_dict(), D + "/net.pt")
 print("FINAL", score(net, test), flush=True)
 
-# fine-tune on the hard cases: outages where hospitals compete for the same beds
 hard = [r for r in train if len(r["demand"]) > 1]
 batches = [batch(hard[i:i + B]) for i in range(0, len(hard), B)]
 opt = torch.optim.AdamW(net.parameters(), 3e-4)
