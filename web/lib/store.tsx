@@ -13,10 +13,12 @@ export const useHospitals = () => useContext(Data);
 export function DataProvider({ children }: { children: React.ReactNode }) {
   const [hospitals, setHospitals] = useState<Hospital[] | null>(null);
   const [failed, setFailed] = useState(false);
+  const [slow, setSlow] = useState(false);
   useEffect(() => {
     let active = true;
+    // still downloading after 5 s is slow, not failed: only a real error says it did not load
     const timer = window.setTimeout(() => {
-      if (active) setFailed(true);
+      if (active) setSlow(true);
     }, 5000);
     fetch("/data/NH.json")
       .then((r) => (r.ok ? r.json() : Promise.reject()))
@@ -48,9 +50,11 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
           <p>
             {failed
               ? "The hospital data did not load. Reload the page to try again."
-              : "Loading hospitals..."}
+              : slow
+                ? "Still loading hospitals. Your connection looks slow."
+                : "Loading hospitals..."}
           </p>
-          {failed && (
+          {(failed || slow) && (
             <button type="button" className="button" onClick={() => window.location.reload()}>
               Reload
             </button>

@@ -37,7 +37,7 @@ test("[LAG-14] a hung hospital fetch times out with a Reload button", async ({ p
   });
   await page.goto("/");
 
-  await expect(page.getByText(/hospital data did not load/i)).toBeVisible({ timeout: 15000 });
+  await expect(page.getByText(/still loading hospitals/i)).toBeVisible({ timeout: 15000 });
   await expect(page.getByRole("button", { name: /reload/i })).toBeVisible();
 });
 
