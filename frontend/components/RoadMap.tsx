@@ -55,8 +55,10 @@ interface Props {
 
 const ACCENT = "#0071e3";
 
-// Light fills for the four-colour state map; data/site/states.json says which state gets which.
-const STATE_SHADES = ["#f2c94c", "#5cb85c", "#f2994a", "#a77bd6"];
+// The four-colour state map; data/site/states.json says which state gets which.
+// A state is filled with its STATE_SHADES colour and its hospitals use the deeper STATE_INKS one.
+const STATE_SHADES = ["#e0a800", "#2e8b3d", "#d9631e", "#7a4fb5"];
+const STATE_INKS = ["#7a5a00", "#175c25", "#9a3c08", "#4b2a80"];
 const COUNTRY = L.latLngBounds([24.5, -124.8], [49.4, -66.9]);
 
 const halo = (base: number, zoom: number) => Math.max(7, Math.min(60, base * 2 ** ((zoom - 8) / 2)));
@@ -199,6 +201,7 @@ export default function RoadMap(props: Props) {
   const pins = useRef(new Map<string, { sig: string; layer: L.Layer }>());
   const holdVans = useRef(false);
   const hadOffline = useRef(false);
+  const [inks, setInks] = useState<Record<string, string>>({});
   holdVans.current = !!props.thinking;
     const [view, setView] = useState(0);
     const [pinWave, setPinWave] = useState(0);
@@ -335,9 +338,11 @@ export default function RoadMap(props: Props) {
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((shapes) => {
         if (!live) return;
+        const codes: { properties: { state: string; color: number } }[] = shapes.features;
+        setInks(Object.fromEntries(codes.map(({ properties: p }) => [p.state, STATE_INKS[p.color]])));
         L.geoJSON(shapes, {
           interactive: false,
-          style: (f) => ({ renderer: ink, smoothFactor: 2, color: "#fff", weight: 1, fillColor: STATE_SHADES[f!.properties.color], fillOpacity: 0.25 }),
+          style: (f) => ({ renderer: ink, smoothFactor: 2, color: "#fff", weight: 1, fillColor: STATE_SHADES[f!.properties.color], fillOpacity: 0.45 }),
         }).addTo(m);
       })
       .catch(() => {}); // the shading is decoration; the map works without it
@@ -583,7 +588,8 @@ export default function RoadMap(props: Props) {
       const zoom = map.current!.getZoom();
       const piled = offline.length > 8 && (crowded || zoom <= 5 || offline.length > 15);
       const dot = !isSel && ((kind === "open" && crowded) || (kind === "offline" && piled));
-      const sig = `${kind}:${isSel}:${dot}`;
+      const ink = inks[h.state] ?? ACCENT;
+      const sig = `${kind}:${isSel}:${dot}:${ink}`;
       const had = pins.current.get(h.id);
       if (had?.sig === sig) continue;
       if (crowded && had && fresh.size > 0) {
@@ -629,7 +635,7 @@ export default function RoadMap(props: Props) {
           nameDot(marker.getElement() ?? undefined);
           continue;
         }
-        const dotMarker = L.circleMarker([h.lat, h.lon], { radius: 4, bubblingMouseEvents: false, color: "#fff", weight: 1, fillColor: ACCENT, fillOpacity: 1, renderer: dotSvgHost.dotSvg })
+        const dotMarker = L.circleMarker([h.lat, h.lon], { radius: 4, bubblingMouseEvents: false, color: "#fff", weight: 1, fillColor: ink, fillOpacity: 1, renderer: dotSvgHost.dotSvg })
             .bindTooltip(() => hoverCard(h, dotStatus, kind), { direction: "top", opacity: 1, className: "tip-card" })
             .on("click", onDotClick);
         keep(dotMarker);
@@ -683,6 +689,8 @@ export default function RoadMap(props: Props) {
         : [];
       keep(L.layerGroup([...glow, marker]));
       const element = marker.getElement();
+      // offline and busy pins keep their status colours
+      if (element && kind === "open") element.style.color = ink;
       if (element) {
         element.setAttribute("role", "button");
         element.setAttribute("tabindex", "0");
@@ -704,7 +712,7 @@ export default function RoadMap(props: Props) {
     return () => {
       cancel = true;
     };
-  }, [hospitals, offline.join(), full.join(), near.join(), selected, view, pinWave]);
+  }, [hospitals, offline.join(), full.join(), near.join(), selected, view, pinWave, inks]);
 
   const range = (id: string) => {
     const h = byId.get(id)!;

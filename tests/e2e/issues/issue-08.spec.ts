@@ -181,9 +181,12 @@ test("[UI-02b] thirty New England hospitals are not one red pile", async ({ page
   expect(piled, `${red.length} red disks up to ${Math.round(Math.max(0, ...red.map((r) => r.meters)))} m`).toBe(false);
 });
 
-test("[UI-07] zoomed-out hospital dots are all blue over four-colour states", async ({ page }) => {
+test("[UI-07] zoomed-out hospital dots take their state's colour", async ({ page }) => {
   await open(page);
   await setZoom(page, [39.5, -98.5], 4);
+  const shades = () =>
+    page.locator(".leaflet-states-pane path").evaluateAll((paths) => new Set(paths.map((p) => p.getAttribute("fill"))).size);
+  await expect.poll(shades).toBe(4);
   const colors = await (await leafletMap(page)).evaluate((map) => {
     const fills = new Set<string>();
     const walk = (l: { options?: { fillColor?: string; radius?: number }; _layers?: Record<string, object> }) => {
@@ -193,10 +196,8 @@ test("[UI-07] zoomed-out hospital dots are all blue over four-colour states", as
     map.eachLayer((l: object) => walk(l as Parameters<typeof walk>[0]));
     return [...fills];
   });
-  expect(colors).toEqual(["#0071e3"]);
-  const shades = () =>
-    page.locator(".leaflet-states-pane path").evaluateAll((paths) => new Set(paths.map((p) => p.getAttribute("fill"))).size);
-  await expect.poll(shades).toBe(4);
+  expect(colors.length, colors.join(",")).toBeLessThanOrEqual(4);
+  expect(colors.length).toBeGreaterThan(1);
 });
 
 test("[UI-10] taking-extra pins are not the same shape as open pins", async ({ page }) => {
