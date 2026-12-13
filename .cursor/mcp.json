@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "overflow": {
+      "command": "node",
+      "args": ["${workspaceFolder}/backend/node_modules/tsx/dist/cli.mjs", "${workspaceFolder}/backend/mcp/server.ts"]
+    }
+  }
+}

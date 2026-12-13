@@ -108,13 +108,27 @@ No API keys or `.env` file are needed.
 
 ## MCP server
 
+AI agents can use the simulation through five tools: `find_hospital`, `run_scenario`, `reroute_plan`,
+`rank_critical` and `write_briefing`. Set it up once (needs Node 20 or newer):
+
 ```
 cd backend
 npm ci
-npm run mcp
 ```
 
-`.mcp.json` registers it as `overflow` for Claude Code, so run `npm ci` in `backend/` and open the repo there.
+Then open the repo root in your client:
+
+| Client | Setup |
+| --- | --- |
+| Claude Code | `.mcp.json` is picked up. Approve `overflow` when asked. |
+| Cursor | `.cursor/mcp.json` is picked up. Enable `overflow` in the MCP settings. |
+| GitHub Copilot in VS Code | `.vscode/mcp.json` is picked up. Start `overflow` and use agent mode. |
+| Codex | `.codex/config.toml` is picked up once you trust the folder. |
+| GitHub Copilot CLI | Run `/mcp add`, type `local`, command `node backend/node_modules/tsx/dist/cli.mjs backend/mcp/server.ts`. |
+| Ollama | Ollama has no MCP support of its own. Use a bridge such as [ollmcp](https://github.com/jonigl/mcp-client-for-ollama) with a model that can call tools: `uvx ollmcp --servers-json .mcp.json --model qwen3` |
+
+Any other MCP client can run the same `node` command over stdio. `npm run test:backend` in `tests/` starts the
+server from each checked-in config.
 
 ## Layout
 

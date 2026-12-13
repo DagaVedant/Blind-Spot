@@ -1,0 +1,3 @@
+[mcp_servers.overflow]
+command = "node"
+args = ["backend/node_modules/tsx/dist/cli.mjs", "backend/mcp/server.ts"]
