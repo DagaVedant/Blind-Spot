@@ -1,11 +1,11 @@
-# Overflow
+# Overflow - Built by Vedant Daga and Ananjay Sharma for the Blind Spot 2026
 
 [![CI](https://github.com/DagaVedant/Overflow/actions/workflows/ci.yml/badge.svg)](https://github.com/DagaVedant/Overflow/actions/workflows/ci.yml)
 
 **See which hospitals a cyberattack would overwhelm, before it happens.**
 
 Take any of 4,467 U.S. emergency hospitals offline and see where its ambulances could go and which neighbors overload.
-Built by Vedant Daga and Ananjay Sharma for the Blind Spot hackathon, December 12-13, 2026.
+
 
 **Live demo: https://overflow-blindspot.vercel.app/**
 
