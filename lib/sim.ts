@@ -2,7 +2,7 @@ import type { Hospital, Move, Result, Scenario } from "./types.ts";
 import { guess, type Net } from "../neural-network/net.ts";
 
 export const EDV_YEARLY_VISITS = { low: 10_000, medium: 30_000, high: 50_000, "very high": 70_000 };
-const AMBULANCE_SHARE = 0.15;
+export const AMBULANCE_SHARE = 0.15;
 const NEIGHBORS_USED = 8;
 export const MAX_MINUTES = 90;
 export const LOCAL_MINUTES = 45;
@@ -19,6 +19,11 @@ const spare = (h: Hospital, s: Scenario) =>
   Math.max(0, s.threshold - s.demand - (h.surge ?? 0)) * dailyAmbulances(h) * ((s.hours ?? 24) / 24);
 
 const displacedFrom = (h: Hospital, s: Scenario) => dailyAmbulances(h) * ((s.hours ?? 24) / 24) * (1 + s.demand + (h.surge ?? 0));
+
+export function mainland(all: Hospital[]) {
+  const islands = new Set(all.filter((h) => /nantucket|martha's vineyard/i.test(h.name)).map((h) => h.id));
+  return all.map((h) => ({ ...h, neighbors: islands.has(h.id) ? [] : h.neighbors.filter((n) => !islands.has(n.id)) }));
+}
 
 export function runScenario(hospitals: Hospital[], s: Scenario): Result {
   const byId = new Map(hospitals.map((h) => [h.id, h]));

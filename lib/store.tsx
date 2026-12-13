@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import type { Hospital, Scenario } from "./types.ts";
+import { mainland } from "./sim.ts";
 import { DEFAULTS, buildQuery, parseNum, parseOff } from "./url.ts";
 
 const Data = createContext<Hospital[]>([]);
@@ -22,11 +23,8 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
       .then((all: Hospital[]) => {
         window.clearTimeout(timer);
         if (!active) return;
-        const islands = new Set(all.filter((h) => /nantucket|martha's vineyard/i.test(h.name)).map((h) => h.id));
         setFailed(false);
-        setHospitals(
-          all.map((h) => ({ ...h, neighbors: islands.has(h.id) ? [] : h.neighbors.filter((n) => !islands.has(n.id)) })),
-        );
+        setHospitals(mainland(all));
       })
       .catch(() => {
         window.clearTimeout(timer);
