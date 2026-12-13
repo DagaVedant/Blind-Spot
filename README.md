@@ -65,9 +65,9 @@ While systems such as ReddiNet report & model these diversions, we didn't find a
 
 "Plan it for me" solves the plan exactly (a minimum-cost flow in `frontend/lib/sim.ts`): as many ambulances as
 possible stay within every hospital's limit, with the least total driving. If there is not enough room, the rest is
-shared among nearby hospitals by size. `neural-network/` holds a graph neural net (about 150k weights) trained on those exact plans. It is an experiment
-and the app does not use it: in testing its plans drove 0.4% more than the optimum on average and matched it exactly
-43% of the time. To retrain, see `neural-network/plans.mjs` and `neural-network/train-net.py`.
+shared among nearby hospitals by size. `neural-network/` holds a graph neural net (about 800k weights) trained on those exact plans. It is an experiment
+and the app does not use it: in testing its plans drove 0.15% more than the optimum on average and matched it exactly
+66% of the time. To retrain, see `neural-network/plans.mjs` and `neural-network/train-net.py`.
 
 ## Data
 

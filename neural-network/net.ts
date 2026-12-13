@@ -1,5 +1,5 @@
-// A small graph network (150k weights) trained on the exact solver's plans. Every (offline hospital,
-// candidate) pair looks at the other pairs from the same hospital and into the same candidate, six times
+// A graph network (about 800k weights) trained on the exact solver's plans. Every (offline hospital,
+// candidate) pair looks at the other pairs from the same hospital and into the same candidate, eight times
 // over, then scores how likely the best plan is to use it. Beds are filled in drive time order, adjusted by
 // that score.
 export type Candidate = { id: string; minutes: number };
@@ -86,23 +86,27 @@ export function guess(
   );
   const scores = forward(net, rows.map((r) => r.x), rows.map((r) => String(r.i)), rows.map((r) => r.id));
   const score = new Map(rows.map((r, e) => [`${r.i}:${r.id}`, scores[e]]));
-  const pairs = sources
-    .flatMap((s, i) => s.near.map((c) => ({ i, c, key: c.minutes - 2 * (score.get(`${i}:${c.id}`) ?? -10) })))
-    .sort((a, b) => a.key - b.key);
-  const left = sources.map((s) => s.demand);
-  const room = new Map<string, number>();
-  let patients = 0;
-  let minutes = 0;
-  for (const { i, c } of pairs) {
-    const free = room.get(c.id) ?? spare(c.id);
-    const amount = Math.min(left[i], free);
-    if (amount <= 0) continue;
-    left[i] -= amount;
-    room.set(c.id, free - amount);
-    patients += amount;
-    minutes += amount * c.minutes;
-  }
-  return { patients, minutes };
+  // one greedy plan per weighting of the score against drive time; the best one wins
+  const plans = [0, 1, 2, 3, 5, 8, 12, 20].map((weight) => {
+    const pairs = sources
+      .flatMap((s, i) => s.near.map((c) => ({ i, c, key: c.minutes - weight * (score.get(`${i}:${c.id}`) ?? -10) })))
+      .sort((a, b) => a.key - b.key);
+    const left = sources.map((s) => s.demand);
+    const room = new Map<string, number>();
+    let patients = 0;
+    let minutes = 0;
+    for (const { i, c } of pairs) {
+      const free = room.get(c.id) ?? spare(c.id);
+      const amount = Math.min(left[i], free);
+      if (amount <= 0) continue;
+      left[i] -= amount;
+      room.set(c.id, free - amount);
+      patients += amount;
+      minutes += amount * c.minutes;
+    }
+    return { patients, minutes };
+  });
+  return plans.sort((a, b) => Math.round((b.patients - a.patients) * 1000) || a.minutes - b.minutes)[0];
 }
 
 export const rivals =
