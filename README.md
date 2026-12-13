@@ -1,4 +1,5 @@
-# Overflow - Built by Vedant Daga and Ananjay Sharma for the Blind Spot 2026
+# Overflow
+## Built by Vedant Daga and Ananjay Sharma for the Blind Spot 2026
 
 [![CI](https://github.com/DagaVedant/Overflow/actions/workflows/ci.yml/badge.svg)](https://github.com/DagaVedant/Overflow/actions/workflows/ci.yml)
 
