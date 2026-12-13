@@ -39,10 +39,6 @@ jobs:
         working-directory: tests
         run: npm run test:backend
 
-      - name: Typecheck
-        working-directory: frontend
-        run: npx tsc --noEmit
-
       - name: Unit tests
         working-directory: frontend
         run: npm test
@@ -50,6 +46,10 @@ jobs:
       - name: Build
         working-directory: frontend
         run: npm run build
+
+      - name: Typecheck
+        working-directory: frontend
+        run: npx tsc --noEmit
 
       - name: Compile Python
         run: python -m py_compile backend/*.py
