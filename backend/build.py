@@ -45,19 +45,16 @@ def norm(column):
     return re.sub(r"[^a-z0-9]", "", column.lower())
 
 
-def cms_csv(dataset):
+def cms_rows(dataset, measure=None):
     need = {"xubh-q36u": "emergencyservices", "yv7e-xc69": "measureid"}[dataset]
+    found = None
     for path in sorted((CACHE / "cms").glob("*.csv")):
         with open(path, newline="", encoding="utf-8-sig") as f:
             rows = csv.reader(f)
             header = [norm(c) for c in next(rows)]
             if need in header and "facilityid" in header and "state" in header:
-                return path, [dict(zip(header, r)) for r in rows]
-    return None
-
-
-def cms_rows(dataset, measure=None):
-    found = cms_csv(dataset)
+                found = path, [dict(zip(header, r)) for r in rows]
+                break
     if found:
         path, rows = found
         print(f"CMS {dataset}: using {path.name}")
@@ -127,30 +124,29 @@ def load_hospitals(rep):
     return hospitals
 
 
-def geocode_batch(rows):
-    buf = io.StringIO()
-    csv.writer(buf).writerows(rows)
-    for wait in (2, 4, 8, None):
-        try:
-            r = session.post(GEOCODER, files={"addressFile": ("a.csv", buf.getvalue(), "text/csv")},
-                             data={"benchmark": "Public_AR_Current"}, timeout=600)
-            r.raise_for_status()
-            break
-        except requests.RequestException as e:
-            if wait is None:
-                sys.exit(f"Census geocoder failed: {e}. Run again to resume.")
-            time.sleep(wait)
-    out = {row[0]: None for row in rows}
-    for line in csv.reader(io.StringIO(r.text)):
-        if len(line) > 5 and line[2] == "Match":
-            lon, lat = line[5].split(",")
-            out[line[0]] = [float(lon), float(lat)]
-    return out
-
-
 def geocode(hospitals, rep):
     cache_file = CACHE / "geocode.json"
     cache = json.loads(cache_file.read_text()) if cache_file.exists() else {}
+
+    def batch(rows):
+        buf = io.StringIO()
+        csv.writer(buf).writerows(rows)
+        for wait in (2, 4, 8, None):
+            try:
+                r = session.post(GEOCODER, files={"addressFile": ("a.csv", buf.getvalue(), "text/csv")},
+                                 data={"benchmark": "Public_AR_Current"}, timeout=600)
+                r.raise_for_status()
+                break
+            except requests.RequestException as e:
+                if wait is None:
+                    sys.exit(f"Census geocoder failed: {e}. Run again to resume.")
+                time.sleep(wait)
+        out = {row[0]: None for row in rows}
+        for line in csv.reader(io.StringIO(r.text)):
+            if len(line) > 5 and line[2] == "Match":
+                lon, lat = line[5].split(",")
+                out[line[0]] = [float(lon), float(lat)]
+        return out
 
     def run(todo, with_zip):
         key = lambda h: "|".join([h["address"], h["city"], h["state"], h["zip"] if with_zip else ""])
@@ -158,8 +154,8 @@ def geocode(hospitals, rep):
         for i in range(0, len(missing), 1000):
             chunk = missing[i:i + 1000]
             print(f"geocoding {i + len(chunk)}/{len(missing)} (zip: {with_zip})", flush=True)
-            got = geocode_batch([(h["id"], h["address"], h["city"], h["state"],
-                                  h["zip"] if with_zip else "") for h in chunk])
+            got = batch([(h["id"], h["address"], h["city"], h["state"],
+                          h["zip"] if with_zip else "") for h in chunk])
             cache.update({key(h): got[h["id"]] for h in chunk})
             cache_file.write_text(json.dumps(cache))
         for h in todo:
@@ -187,22 +183,6 @@ def geocode(hospitals, rep):
         if "lat" not in h:
             rep["unmatched"].append(f"{h['id']} {h['name']}: {h['address']}, {h['city']}, {h['state']} {h['zip']}")
     return [h for h in hospitals if "lat" in h]
-
-
-def in_bounds(h):
-    lat, lon = h["lat"], h["lon"]
-    boxes = {
-        "AK": [(51, 72, -180, -129), (51, 72, 172, 180)], "HI": [(18, 23, -161, -154)],
-        "PR": [(17, 19, -68, -65)], "VI": [(17, 19, -66, -64)], "GU": [(13, 14, 144, 145.5)],
-        "MP": [(14, 21, 144, 147)], "AS": [(-15, -10, -172, -168)],
-    }.get(h["state"], [(24, 50, -125, -66)])
-    return any(s <= lat <= n and w <= lon <= e for s, n, w, e in boxes)
-
-
-def km(a, b):
-    la1, lo1, la2, lo2 = map(math.radians, (a["lat"], a["lon"], b["lat"], b["lon"]))
-    x = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
-    return 12742 * math.asin(math.sqrt(x))
 
 
 last_request = 0.0
@@ -237,7 +217,11 @@ def osrm(coords):
 def add_neighbors(h, hospitals, rep):
     if "neighbors" in h:
         return
-    near = heapq.nsmallest(CANDIDATES, (o for o in hospitals if o is not h), key=lambda o: km(h, o))
+    def dist(o):
+        la1, lo1, la2, lo2 = map(math.radians, (h["lat"], h["lon"], o["lat"], o["lon"]))
+        x = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+        return 12742 * math.asin(math.sqrt(x))
+    near = heapq.nsmallest(CANDIDATES, (o for o in hospitals if o is not h), key=dist)
     data = osrm(";".join(f"{o['lon']:.5f},{o['lat']:.5f}" for o in [h] + near))
     if data is None:
         rep["osrm_failed"].append(f"{h['id']} {h['name']} ({h['city']}, {h['state']})")
@@ -316,7 +300,12 @@ def main(args):
     hospitals = geocode(hospitals, rep)
     states = sorted({h["state"] for h in hospitals}) if wanted is None else wanted
     rep["included"] = len(hospitals)
-    outside = [f"{h['id']} {h['name']} {h['state']} {h['lat']},{h['lon']}" for h in hospitals if not in_bounds(h)]
+    outside = [f"{h['id']} {h['name']} {h['state']} {h['lat']},{h['lon']}" for h in hospitals
+               if not any(s <= h["lat"] <= n and w <= h["lon"] <= e for s, n, w, e in {
+                   "AK": [(51, 72, -180, -129), (51, 72, 172, 180)], "HI": [(18, 23, -161, -154)],
+                   "PR": [(17, 19, -68, -65)], "VI": [(17, 19, -66, -64)], "GU": [(13, 14, 144, 145.5)],
+                   "MP": [(14, 21, 144, 147)], "AS": [(-15, -10, -172, -168)],
+               }.get(h["state"], [(24, 50, -125, -66)]))]
     if outside:
         sys.exit("coordinates outside US bounds:\n" + "\n".join(outside))
 

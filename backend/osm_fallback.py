@@ -32,7 +32,8 @@ def main():
     rep.update(no_ed=0, psychiatric=0, types=build.Counter())
     hospitals = build.load_hospitals(rep)
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
-    todo = [h for h in build.geocode(hospitals, rep) and [] or hospitals if "lat" not in h]
+    build.geocode(hospitals, rep)
+    todo = [h for h in hospitals if "lat" not in h]
     for n, h in enumerate(todo):
         if h["id"] in cache:
             continue

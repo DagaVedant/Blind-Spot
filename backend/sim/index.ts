@@ -1,5 +1,4 @@
-export * from "./types";
-export * from "./assumptions";
+export type { Hospital, Options } from "./types";
 export { runScenario } from "./scenario";
 export { reroutePlan } from "./reroute";
 export { rankCritical } from "./rank";

@@ -2,14 +2,12 @@ import { ASSUMPTIONS, MAX_DRIVE_MINUTES } from "./assumptions";
 import { arrivals, buildIndex, spare, validate } from "./scenario";
 import type { Hospital, Options, Result } from "./types";
 
-const n1 = (x: number) => (Math.round(x * 10) / 10).toLocaleString("en-US");
 const n0 = (x: number) => Math.round(x).toLocaleString("en-US");
 
 export function writeBriefing(hospitals: Hospital[], opts: Options, result: Result): string {
   const index = buildIndex(hospitals);
   validate(index, opts);
   const get = (id: string) => index.byId.get(id)!;
-  const name = (id: string) => (index.byId.has(id) ? get(id).name : id);
   const scale = opts.hours / 24;
   const offline = [...new Set(opts.offline)].sort();
   const L: string[] = [];
@@ -46,12 +44,12 @@ export function writeBriefing(hospitals: Hospital[], opts: Options, result: Resu
   L.push("## 2. Result", "");
   L.push(`- Ambulance patients displaced from the offline hospitals over ${opts.hours} hours: **${n0(offline.reduce((s, id) => s + arrivals(get(id)) * opts.demand, 0) * scale)}**`);
   L.push(`- Patients moved (every hop counted, so patients forwarded again by an overloaded hospital appear twice): **${n0(moved)}**`);
-  L.push(`- Average added drive time per move: **${moved > 0 ? n1(minutes / moved) : "0"} minutes**`);
+  L.push(`- Average added drive time per move: **${moved > 0 ? (Math.round((minutes / moved) * 10) / 10).toLocaleString("en-US") : "0"} minutes**`);
   L.push(`- Patients with no room within ${MAX_DRIVE_MINUTES} minutes (unserved): **${n0(result.unserved)}**`);
   L.push(`- Hospitals pushed past their threshold by the spread: **${result.overloaded.length}**`);
   const waves = [...new Set(closedWave.values())].sort((a, b) => a - b);
   for (const w of waves) {
-    L.push(`  - Wave ${w}: ${[...closedWave].filter(([, x]) => x === w).map(([id]) => name(id)).sort().join("; ")}`);
+    L.push(`  - Wave ${w}: ${[...closedWave].filter(([, x]) => x === w).map(([id]) => (index.byId.has(id) ? get(id).name : id)).sort().join("; ")}`);
   }
   L.push("");
   L.push(`"Unserved" means no room within the limit under these assumptions. It does not mean those patients get no care. In the cascade, a hospital pushed past its threshold keeps its spare room, passes the excess on to its own neighbors and takes no more; its normal patients stay with it. The reroute plan never overloads anyone and only uses the direct neighbors of the offline hospitals, so it can leave more patients unserved than the cascade.`);

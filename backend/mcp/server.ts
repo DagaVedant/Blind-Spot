@@ -55,7 +55,6 @@ function named(hospitals: Hospital[], r: ReturnType<typeof runScenario>, maxMove
 const maxMoves = z.number().int().min(0).max(5000).default(50).describe("largest patient moves to list; totalMoves is the full count");
 const planShape = z.strictObject({ ...optionShape, maxMoves });
 
-// sent to every client when it connects, so an agent knows how to run a simulation without reading the repo
 const instructions = `Overflow simulates where ambulance patients go when US hospitals go offline.
 
 To simulate:

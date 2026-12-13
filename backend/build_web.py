@@ -176,33 +176,29 @@ def add_neighbors(hs):
     batch, places = [], {}
 
     queue = sorted(hs, key=lambda h: (round(h["lat"] * 2), h["lon"]))
-    for i, h in enumerate(queue + [None]):
+    for h in queue + [None]:
         more = {o["id"]: o for o in [h] + near[h["id"]]} if h else {}
         if batch and (not h or len(places.keys() | more.keys()) > 100):
             done += len(batch)
-            table(batch, list(places.values()), near)
+            places_list = list(places.values())
+            if len(places_list) >= 2:
+                index = {o["id"]: i for i, o in enumerate(places_list)}
+                sources = ";".join(str(index[b["id"]]) for b in batch)
+                try:
+                    res = json.loads(fetch(f"{OSRM}table/v1/driving/{coords(places_list)}"
+                                           f"?annotations=duration&sources={sources}", pause=1.1))
+                except Exception as e:
+                    print("  no table:", batch[0]["name"], e, flush=True)
+                else:
+                    for b, row in zip(batch, res["durations"]):
+                        found = sorted((row[index[o["id"]]] / 60, o["id"]) for o in near[b["id"]]
+                                       if row[index[o["id"]]] is not None and row[index[o["id"]]] / 60 <= MAX_MINUTES)
+                        b["neighbors"] = [{"id": i, "minutes": round(m, 1)} for m, i in found[:KEEP]]
             print(f"  tables {done}/{len(hs)}", flush=True)
             batch, places = [], {}
         if h:
             batch.append(h)
             places.update(more)
-
-
-def table(batch, places, near):
-    if len(places) < 2:
-        return
-    index = {o["id"]: i for i, o in enumerate(places)}
-    sources = ";".join(str(index[h["id"]]) for h in batch)
-    try:
-        res = json.loads(fetch(f"{OSRM}table/v1/driving/{coords(places)}"
-                               f"?annotations=duration&sources={sources}", pause=1.1))
-    except Exception as e:
-        print("  no table:", batch[0]["name"], e, flush=True)
-        return
-    for h, row in zip(batch, res["durations"]):
-        found = sorted((row[index[o["id"]]] / 60, o["id"]) for o in near[h["id"]]
-                       if row[index[o["id"]]] is not None and row[index[o["id"]]] / 60 <= MAX_MINUTES)
-        h["neighbors"] = [{"id": i, "minutes": round(m, 1)} for m, i in found[:KEEP]]
 
 
 def simplify(points, tol=0.0004):
@@ -234,11 +230,11 @@ def split(line, legs):
         at += n
 
 
-def write_routes(hs, keep=8):
+def write_routes(hs):
     by_id = {h["id"]: h for h in hs}
     (OUT / "routes").mkdir(parents=True, exist_ok=True)
     for count, h in enumerate(hs, 1):
-        near = [by_id[n["id"]] for n in h["neighbors"][:keep]]
+        near = [by_id[n["id"]] for n in h["neighbors"][:8]]
         if count % 50 == 0:
             print(f"  routes {count}/{len(hs)}", flush=True)
         if not near:
