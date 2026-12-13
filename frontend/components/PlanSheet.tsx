@@ -10,6 +10,7 @@ import { MAX_MINUTES, averageDrive, dailyAmbulances, drives, reroutePlan } from 
 import { useScenario } from "../lib/store";
 import { useWorld } from "../lib/world";
 import { parsePlan, planValue } from "../lib/url.ts";
+import type { Net } from "../../neural-network/net.ts";
 
 type Pin = { from: string; to: string; patients: number };
 
@@ -210,9 +211,9 @@ export function PlanSheet({
   const settled = off.every((from) => !byId.has(from) || total(from) - placed(from) < 0.05);
   const routesFailed = typeof document !== "undefined" && document.documentElement.dataset.routesFailed === "1";
 
-  const auto = () => {
+  const auto = (net?: Net) => {
     const prev = new URLSearchParams(window.location.search).get("plan") ?? "";
-    const result = reroutePlan(hospitals, scenario, settled ? [] : pinned, reach);
+    const result = reroutePlan(hospitals, scenario, settled ? [] : pinned, reach, net);
     const budget = new Map(hospitals.map((h) => [h.id, Math.floor(room(h.id) * 10 + 1e-9)]));
     const grouped = new Map<string, number[]>();
     result.moves.forEach((move, index) => {
@@ -255,7 +256,10 @@ export function PlanSheet({
 
   const optimize = () => {
     setThinking(true);
-    setTimeout(() => {
+    // the weights are only fetched when a plan is asked for; if that fails, the exact solver plans alone
+    const weights = import("../../neural-network/net.json").then((m) => m.default as unknown as Net, () => undefined);
+    setTimeout(async () => {
+      const net = await weights;
       if (!new URLSearchParams(window.location.search).get("off")) {
         setThinking(false);
         return;
@@ -263,7 +267,7 @@ export function PlanSheet({
       setDeferZeros(true);
       setThinking(false);
       const now = new URLSearchParams(window.location.search).get("off") ?? "";
-      if (off.some((id) => now.split(",").includes(id))) auto();
+      if (off.some((id) => now.split(",").includes(id))) auto(net);
     }, 1800) /* held on screen so planning is visible; the maths itself takes milliseconds */;
   };
 

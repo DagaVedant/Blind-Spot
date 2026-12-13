@@ -1,4 +1,5 @@
 import type { Hospital, Move, Result, Scenario } from "./types.ts";
+import { guess, type Net } from "../../neural-network/net.ts";
 
 export const EDV_YEARLY_VISITS = { low: 10_000, medium: 30_000, high: 50_000, "very high": 70_000 };
 const AMBULANCE_SHARE = 0.15;
@@ -172,6 +173,7 @@ export function reroutePlan(
   s: Scenario,
   pinned: { from: string; to: string; patients: number }[] = [],
   known?: Map<string, Map<string, { minutes: number; path: string[] }>>,
+  net?: Net,
 ): Result {
   const byId = new Map(hospitals.map((h) => [h.id, h]));
   const offline = new Set(s.offline.filter((id) => byId.has(id)));
@@ -207,7 +209,10 @@ export function reroutePlan(
     const p = pairs.find((x) => x.from === pin.from && x.id === pin.to);
     if (p) place(p, pin.patients);
   }
-  for (const [p, patients] of cheapest(pairs.filter((p) => room.get(p.id)! > 1e-9), left, room)) place(p, patients);
+  const open = pairs.filter((p) => room.get(p.id)! > 1e-9);
+  let flow: Iterable<[(typeof pairs)[number], number]> = cheapest(open, left, room);
+  if (net) flow = routed(net, open, left, room, [...flow]);
+  for (const [p, patients] of flow) place(p, patients);
   for (const from of offline) {
     const mine = pairs.filter((p) => p.from === from);
     const close = mine.filter((p) => p.minutes <= LOCAL_MINUTES * (1 + s.roadSlowdown));
@@ -219,6 +224,24 @@ export function reroutePlan(
   }
   const unserved = [...left.values()].reduce((a, b) => a + b, 0);
   return { moves, overloaded: [...over], unserved: unserved < 1e-9 ? 0 : unserved };
+}
+
+// The network routes. Its plan is used when it places as many patients as the exact one with at most 5%
+// more driving; otherwise the exact plan is.
+function routed<P extends { from: string; id: string; minutes: number }>(
+  net: Net,
+  pairs: P[],
+  supply: Map<string, number>,
+  space: Map<string, number>,
+  exact: [P, number][],
+) {
+  const sources = [...supply]
+    .filter(([, demand]) => demand > 1e-9)
+    .map(([from, demand]) => ({ from, demand, near: pairs.filter((p) => p.from === from) }));
+  const draft = guess(net, sources, (id) => space.get(id)!);
+  const placed = exact.reduce((a, [, n]) => a + n, 0);
+  const driven = exact.reduce((a, [p, n]) => a + p.minutes * n, 0);
+  return draft.patients >= placed - 1e-6 && draft.minutes <= driven * 1.05 + 1e-6 ? draft.moves : exact;
 }
 
 // Exact minimum-cost transportation: the most patients placed within every limit, with the least total

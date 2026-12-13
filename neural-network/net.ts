@@ -71,9 +71,9 @@ export function features(near: Candidate[], demand: number, room: (id: string) =
   return rows;
 }
 
-export function guess(
+export function guess<C extends Candidate>(
   net: Net,
-  sources: { from: string; demand: number; near: Candidate[] }[],
+  sources: { from: string; demand: number; near: C[] }[],
   spare: (id: string) => number,
 ) {
   const closest = sources.map((s) => new Map(s.near.map((c) => [c.id, c.minutes])));
@@ -95,6 +95,7 @@ export function guess(
     const room = new Map<string, number>();
     let patients = 0;
     let minutes = 0;
+    const moves: [C, number][] = [];
     for (const { i, c } of pairs) {
       const free = room.get(c.id) ?? spare(c.id);
       const amount = Math.min(left[i], free);
@@ -103,8 +104,9 @@ export function guess(
       room.set(c.id, free - amount);
       patients += amount;
       minutes += amount * c.minutes;
+      moves.push([c, amount]);
     }
-    return { patients, minutes };
+    return { patients, minutes, moves };
   });
   return plans.sort((a, b) => Math.round((b.patients - a.patients) * 1000) || a.minutes - b.minutes)[0];
 }

@@ -63,11 +63,15 @@ While systems such as ReddiNet report & model these diversions, we didn't find a
 
 ## Routing
 
-"Plan it for me" solves the plan exactly (a minimum-cost flow in `frontend/lib/sim.ts`): as many ambulances as
+A solver works out the exact plan (a minimum-cost flow in `frontend/lib/sim.ts`): as many ambulances as
 possible stay within every hospital's limit, with the least total driving. If there is not enough room, the rest is
-shared among nearby hospitals by size. `neural-network/` holds a graph neural net (about 800k weights) trained on those exact plans. It is an experiment
-and the app does not use it: in testing its plans drove 0.15% more than the optimum on average and matched it exactly
-66% of the time. To retrain, see `neural-network/plans.mjs` and `neural-network/train-net.py`.
+shared among nearby hospitals by size.
+
+"Plan it for me" routes with the graph neural net in `neural-network/` (about 800k weights), trained on those
+exact plans. Its plan is used when it places as many patients with at most 5% more total driving than the exact one;
+otherwise the exact plan is used. On its own, in testing, the net drove 0.15% more than the optimum on average and
+matched it exactly 66% of the time. To retrain, see `neural-network/plans.mjs` and
+`neural-network/train-net.py`.
 
 ## Data
 
@@ -135,7 +139,7 @@ server from each checked-in config.
 | Path | What it is |
 | --- | --- |
 | `frontend/` | Next.js app and its in-browser simulation (`frontend/lib/sim.ts`) |
-| `neural-network/` | An experimental route network: model code, weights (`net.json`) and training scripts |
+| `neural-network/` | The route network: model code, weights (`net.json`) and training scripts |
 | `backend/` | Python data scripts, plus the simulation and MCP server for AI tools (`sim/`, `mcp/`) |
 | `data/` | All data: `site/` is what the app serves, `cache/` is the local HTTP cache |
 | `tests/` | All tests |

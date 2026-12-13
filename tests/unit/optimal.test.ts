@@ -56,6 +56,23 @@ test("plans on random road networks place all they can with the least total driv
   }
 });
 
+test("routing with the network places as much as the solver with at most 5% more driving", () => {
+  const net = JSON.parse(readFileSync(new URL("../../neural-network/net.json", import.meta.url), "utf8"));
+  const hospitals: Hospital[] = JSON.parse(readFileSync(new URL("../../data/site/NH.json", import.meta.url), "utf8"));
+  let used = 0;
+  for (let i = 0; i < 40; i++) {
+    const scenario: Scenario = { offline: [hospitals[i % hospitals.length].id], threshold: 0.2, demand: 0, roadSlowdown: 0 };
+    const exact = reroutePlan(hospitals, scenario);
+    const routed = reroutePlan(hospitals, scenario, [], undefined, net);
+    const sum = (p: typeof exact) => p.moves.reduce((a, m) => [a[0] + m.patients, a[1] + m.patients * m.addedMinutes], [0, 0]);
+    assert.ok(sum(routed)[0] >= sum(exact)[0] - 1e-6);
+    assert.ok(sum(routed)[1] <= sum(exact)[1] * 1.05 + 1e-6);
+    if (JSON.stringify(routed) !== JSON.stringify(exact)) used++;
+  }
+  console.log(`network's own plan differed from the solver's in ${used} of 40`);
+  assert.ok(used > 0);
+});
+
 test("the network's plan never overfills a hospital or places more patients than there are", () => {
   const net = JSON.parse(readFileSync(new URL("../../neural-network/net.json", import.meta.url), "utf8"));
   const near = [{ id: "B", minutes: 10 }, { id: "C", minutes: 20 }];
