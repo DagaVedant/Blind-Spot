@@ -1,11 +1,12 @@
 import { expect, test } from "@playwright/test";
-import { open } from "./helpers";
+import { open, zoomToNH } from "./helpers";
 
 test("[BUG-11-01] aborted route files show an error on the opening map and Plan again refetches", async ({
   page,
 }) => {
   await page.route("**/data/routes/**", (route) => route.abort());
   await page.goto("/");
+  await zoomToNH(page);
   await expect(page.locator(".leaflet-marker-icon").first()).toBeVisible({ timeout: 30000 });
 
   // Opening map should report that road files failed (not wait until a plan).

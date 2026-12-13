@@ -55,14 +55,9 @@ interface Props {
 
 const ACCENT = "#0071e3";
 
-const NEW_ENGLAND = new Set(["CT", "MA", "ME", "NH", "RI", "VT"]);
-const STATE_DOTS = ["#0071e3", "#0b7a3b", "#6d28d9", "#c2410c", "#0e7490", "#a16207", "#be185d", "#365314"];
-const stateDot = (state: string) => {
-  if (NEW_ENGLAND.has(state)) return "#0f766e";
-  let n = 0;
-  for (let i = 0; i < state.length; i++) n = (n * 33 + state.charCodeAt(i)) >>> 0;
-  return STATE_DOTS[n % STATE_DOTS.length];
-};
+// Light fills for the four-colour state map; data/site/states.json says which state gets which.
+const STATE_SHADES = ["#f2c94c", "#5cb85c", "#f2994a", "#a77bd6"];
+const COUNTRY = L.latLngBounds([24.5, -124.8], [49.4, -66.9]);
 
 const halo = (base: number, zoom: number) => Math.max(7, Math.min(60, base * 2 ** ((zoom - 8) / 2)));
 
@@ -203,6 +198,7 @@ export default function RoadMap(props: Props) {
   const vans = useRef<{ calm: Van[]; moved: Van[] }>({ calm: [], moved: [] });
   const pins = useRef(new Map<string, { sig: string; layer: L.Layer }>());
   const holdVans = useRef(false);
+  const hadOffline = useRef(false);
   holdVans.current = !!props.thinking;
     const [view, setView] = useState(0);
     const [pinWave, setPinWave] = useState(0);
@@ -330,8 +326,21 @@ export default function RoadMap(props: Props) {
     };
         frame = requestAnimationFrame(tick);
     let live = true;
-    const nh = hospitals.filter((h) => h.state === "NH");
-    m.fitBounds(L.latLngBounds(nh.map((h) => [h.lat, h.lon])), { padding: [16, 16] });
+    m.fitBounds(COUNTRY);
+    const under = m.createPane("states");
+    under.style.zIndex = "250";
+    under.style.pointerEvents = "none";
+    const ink = L.svg({ pane: "states" });
+    fetch("/data/states.json")
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((shapes) => {
+        if (!live) return;
+        L.geoJSON(shapes, {
+          interactive: false,
+          style: (f) => ({ renderer: ink, smoothFactor: 2, color: "#fff", weight: 1, fillColor: STATE_SHADES[f!.properties.color], fillOpacity: 0.25 }),
+        }).addTo(m);
+      })
+      .catch(() => {}); // the shading is decoration; the map works without it
     let tileOk = false;
     let aborted = false;
     const streets = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
@@ -620,7 +629,7 @@ export default function RoadMap(props: Props) {
           nameDot(marker.getElement() ?? undefined);
           continue;
         }
-        const dotMarker = L.circleMarker([h.lat, h.lon], { radius: 4, bubblingMouseEvents: false, color: "#fff", weight: 1, fillColor: stateDot(h.state), fillOpacity: 1, renderer: dotSvgHost.dotSvg })
+        const dotMarker = L.circleMarker([h.lat, h.lon], { radius: 4, bubblingMouseEvents: false, color: "#fff", weight: 1, fillColor: ACCENT, fillOpacity: 1, renderer: dotSvgHost.dotSvg })
             .bindTooltip(() => hoverCard(h, dotStatus, kind), { direction: "top", opacity: 1, className: "tip-card" })
             .on("click", onDotClick);
         keep(dotMarker);
@@ -813,62 +822,46 @@ export default function RoadMap(props: Props) {
     let stale = false;
     let failed = false;
     let timer = 0;
-    const loadOne = async (r: Route) => {
-      try {
-        return { r, line: (await loadRoutes(r.from))?.[r.to] };
-      } catch {
-        failed = true;
-        return { r, line: undefined };
-      }
-    };
     const frame = requestAnimationFrame(() => {
       if (stale || !map.current) return;
       const wanted = calmWanted();
-      const first = wanted.slice(0, 40);
-      const rest = wanted.slice(40);
-      const finish = (found: { r: Route; line?: Line }[]) => {
+      // repaint with every route already fetched, so ambulances never pause while the rest load
+      const paint = () => {
         if (stale) return;
         if (failed) setError(ROUTE_LOAD_ERROR);
-        paintCalm(found);
+        paintCalm(wanted.map((r) => ({ r, line: fulfilled.get(r.from)?.[r.to] })));
       };
-      const firstDone = Promise.all(first.map(loadOne)).then((found) => {
-        finish(found);
-        return found;
-      });
-      timer = window.setTimeout(() => {
-        void firstDone.then((found) => {
-          if (stale || !rest.length) return;
-          void Promise.all(rest.map(loadOne)).then((more) => {
-            finish([...(found ?? []), ...more]);
-          });
+      const load = (list: Route[]) =>
+        Promise.all(list.map((r) => loadRoutes(r.from).catch(() => void (failed = true)))).then(paint);
+      const missing = wanted.filter((r) => !fulfilled.has(r.from));
+      paint();
+      const fetchRest = () =>
+        void load(missing.slice(0, 40)).then(() => {
+          if (!stale && missing.length > 40) timer = window.setTimeout(() => void load(missing.slice(40)), 1000);
         });
-      }, 1000);
+      // after a pan or zoom, let the map settle first; on the opening view start at once
+      if (missing.length === wanted.length) fetchRest();
+      else timer = window.setTimeout(fetchRest, 800);
     });
     return () => {
       stale = true;
       cancelAnimationFrame(frame);
       clearTimeout(timer);
     };
-  }, [roadKey(routes.filter((r) => r.calm)), animate, hospitals, routeRetry]);
-
-  useEffect(() => {
-    if (!map.current || !layers.current) return;
-    const found = calmWanted().flatMap((r) => {
-      const line = fulfilled.get(r.from)?.[r.to];
-      return line ? [{ r, line }] : [];
-    });
-    if (!found.length) return;
-    paintCalm(found);
-  }, [view]);
+  }, [roadKey(routes.filter((r) => r.calm)), animate, hospitals, view, routeRetry]);
 
   useEffect(() => {
     const m = map.current;
     if (!m) return;
     if (!offline.length) {
-      const nh = hospitals.filter((h) => h.state === "NH");
-      if (nh.length) m.fitBounds(L.latLngBounds(nh.map((h) => [h.lat, h.lon])), { padding: [16, 16] });
+      // the opening view stays on the whole country; bringing everything back returns to New Hampshire
+      if (hadOffline.current) {
+        const nh = hospitals.filter((h) => h.state === "NH");
+        if (nh.length) m.fitBounds(L.latLngBounds(nh.map((h) => [h.lat, h.lon])), { padding: [16, 16] });
+      }
       return;
     }
+    hadOffline.current = true;
     const pts = hospitals.filter((h) => offline.includes(h.id));
     if (!pts.length) return;
     const pad = { paddingTopLeft: [24, 56] as [number, number], paddingBottomRight: [24, 170] as [number, number] };

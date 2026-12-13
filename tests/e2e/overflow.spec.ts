@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { zoomToNH } from "./issues/helpers";
 
 const kinds = [
   "Flu outbreak",
@@ -13,6 +14,7 @@ const kinds = [
 async function openApp(page: Page) {
   await page.goto("/");
   await expect(page.locator(".leaflet-container")).toBeVisible({ timeout: 15000 });
+  await zoomToNH(page);
   const [menu, chips] = await Promise.all([
     page.locator(".menu").boundingBox(),
     page.locator(".chips").boundingBox(),
