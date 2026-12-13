@@ -6,7 +6,7 @@ Every HTTP response is cached in data/cache/, so reruns are free.
 import bisect, csv, hashlib, io, json, math, re, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 
-sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # some place names are not cp1252
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")  
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / "cache"
@@ -14,15 +14,15 @@ OUT = ROOT / "web" / "public" / "data"
 CMS = "https://data.cms.gov/provider-data/api/1/datastore/query/"
 OSRM = "https://router.project-osrm.org/"
 UA = {"User-Agent": "cyberdivert-hackathon/1.0"}
-# New England first: it is the demo area, so it is complete earliest
+
 STATES = ("NH VT ME MA RI CT NY NJ PA DE MD DC VA WV NC SC GA FL OH MI IN IL WI MN IA MO KY TN AL MS AR LA "
           "TX OK KS NE SD ND MT WY CO NM AZ UT NV ID WA OR CA AK HI").split()
-MAX_MINUTES = 90        # farthest drive an ambulance is diverted
-KEEP = 12               # candidates stored per hospital; the model uses the first 8 open ones
-CLOSED = {              # still listed by CMS, no emergency department today
+MAX_MINUTES = 90        
+KEEP = 12               
+CLOSED = {              
     "CARNEY HOSPITAL", "NASHOBA VALLEY MEDICAL CENTER", "NORWOOD HOSPITAL",
 }
-# no road off the island, so no ambulance should be drawn crossing the water
+
 ISLANDS = ("NANTUCKET COTTAGE", "MARTHA'S VINEYARD")
 
 
@@ -79,7 +79,7 @@ def load_hospitals():
         for r in cms("xubh-q36u", state):
             edv = measures["EDV"].get(r["facility_id"], "")
             reported = edv in ("low", "medium", "high", "very high")
-            # Concord Hospital is flagged "No" yet reports a high ED volume, so either counts.
+            
             if r["emergency_services"] != "Yes" and not reported:
                 continue
             if r["hospital_type"] == "Psychiatric" or r["facility_name"] in CLOSED:
@@ -113,25 +113,51 @@ def census(hospitals):
     return found
 
 
+def in_zip(hit, zip_code):
+    """Rejects a namesake elsewhere in the country: the hit's postcode must share the ZIP's first two digits."""
+    parts = hit["display_name"].split(", ")
+    post = parts[-2] if len(parts) > 1 else ""
+    return not re.match(r"\d{5}", post) or post[:2] == zip_code[:2]
+
+
+def nominatim(h, taken):
+    """Name, then street address, then any hospital in town, then the town itself."""
+    # "Mountain Home, TN" is a VA campus in Johnson City that Nominatim places far away
+    city = "Johnson City" if (h["city"], h["state"]) == ("Mountain Home", "TN") else h["city"]
+    town = f"{city}, {h['state']}"
+    street = re.sub(r"(?i)\bp\.? ?o\.? box \d+,? *", "", h["address"])
+    tries = [("name", f"{h['name']}, {town}"), ("address", street and f"{street}, {town}"),
+             ("hospital", f"hospital, {town}"), ("city", town)]
+    for how, query in tries:
+        if not query:
+            continue
+        url = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode(
+            {"q": query, "format": "json", "limit": 1, "countrycodes": "us"})
+        for hit in json.loads(fetch(url, pause=1.1)):
+            spot = (float(hit["lat"]), float(hit["lon"]))
+            # a generic "hospital" hit on a spot already in use is some other hospital
+            if in_zip(hit, h["zip"]) and not (how == "hospital" and spot in taken):
+                return spot, how
+    return None
+
+
 def geocode(hospitals):
     """Census batch geocoder, then OpenStreetMap Nominatim for the addresses it misses."""
     found = {}
     for i in range(0, len(hospitals), 1000):
         found.update(census(hospitals[i:i + 1000]))
         print(f"  geocoded {min(i + 1000, len(hospitals))}/{len(hospitals)}", flush=True)
+    taken = set(found.values())
     for h in hospitals:
         if h["id"] in found:
             h["lat"], h["lon"], h["geocoder"] = *found[h["id"]], "census"
             continue
-        for query in (f"{h['name']}, {h['city']}, {h['state']}",
-                      f"hospital, {h['city']}, {h['state']}"):
-            url = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode(
-                {"q": query, "format": "json", "limit": 1, "countrycodes": "us"})
-            hit = json.loads(fetch(url, pause=1.1))
-            if hit:
-                h["lat"], h["lon"], h["geocoder"] = float(hit[0]["lat"]), float(hit[0]["lon"]), "nominatim"
-                print("  census missed, nominatim:", h["name"], "<-", query, "->", hit[0]["display_name"])
-                break
+        hit = nominatim(h, taken)
+        if hit:
+            (h["lat"], h["lon"]), how = hit
+            h["geocoder"] = "city" if how == "city" else "nominatim"
+            taken.add(hit[0])
+            print(f"  census missed, {how}:", h["name"], h["state"])
         else:
             print("  UNMATCHED, dropped:", h["name"], h["address"], h["city"], h["state"])
     return [h for h in hospitals if "lat" in h]
@@ -160,7 +186,7 @@ def add_neighbors(hs):
         h["neighbors"] = []
     done = 0
     batch, places = [], {}
-    # strips about 55 km tall, walked west to east, so a batch is a neighborhood
+    
     queue = sorted(hs, key=lambda h: (round(h["lat"] * 2), h["lon"]))
     for i, h in enumerate(queue + [None]):
         more = {o["id"]: o for o in [h] + near[h["id"]]} if h else {}
@@ -265,5 +291,6 @@ def main():
 if __name__ == "__main__":
     assert simplify([(0, 0), (1, 0.00001), (2, 0)]) == [(0, 0), (2, 0)]
     assert list(split([0, 1, 2, 3], [{"annotation": {"distance": [1, 1]}}, {"annotation": {"distance": [1]}}])) == [[0, 1, 2], [2, 3]]
+    assert not in_zip({"display_name": "A, Washington, 98001, United States"}, "81641")
     assert title("CONCORD HOSPITAL- LACONIA") == "Concord Hospital-Laconia"
     main()

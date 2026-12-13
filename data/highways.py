@@ -2,7 +2,7 @@
 import json
 from build import OSRM, OUT, fetch, simplify
 
-# (lat, lon) towns the interstate passes, New England only for now
+
 ROADS = {
     "I-95": [(41.03, -73.62), (41.30, -72.93), (41.36, -72.10), (41.82, -71.42), (42.23, -71.17), (42.50, -71.20),
              (43.08, -70.77), (43.66, -70.33), (44.34, -69.79), (44.80, -68.80), (46.13, -67.84)],
