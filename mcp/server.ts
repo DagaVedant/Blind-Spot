@@ -35,16 +35,19 @@ const settings = {
 };
 const optionShape = { state, offline: z.array(z.string()).min(1).describe("hospital ids to take offline"), ...settings };
 
-const text = (value: unknown) => ({ content: [{ type: "text" as const, text: typeof value === "string" ? value : JSON.stringify(value, null, 2) }] });
+// Compact JSON: agents pay for every character.
+const text = (value: unknown) => ({ content: [{ type: "text" as const, text: typeof value === "string" ? value : JSON.stringify(value) }] });
 const fail = (e: unknown) => ({ isError: true, content: [{ type: "text" as const, text: e instanceof Error ? e.message : String(e) }] });
 const round = (x: number) => Math.round(x * 100) / 100;
 
-function named(hospitals: Hospital[], r: ReturnType<typeof runScenario>) {
+function named(hospitals: Hospital[], r: ReturnType<typeof runScenario>, maxMoves: number) {
   const name = new Map(hospitals.map((h) => [h.id, h.name]));
   return {
     unservedPatients: round(r.unserved),
     overloaded: r.overloaded.map((id) => ({ id, name: name.get(id) })),
-    moves: r.moves.map((m) => ({
+    // A statewide cascade has thousands of moves, more than an agent can read: keep the largest.
+    totalMoves: r.moves.length,
+    moves: [...r.moves].sort((a, b) => b.patients - a.patients).slice(0, maxMoves).map((m) => ({
       from: { id: m.from, name: name.get(m.from) }, to: { id: m.to, name: name.get(m.to) },
       patients: round(m.patients), addedMinutes: round(m.addedMinutes), wave: m.wave,
     })),
@@ -52,37 +55,41 @@ function named(hospitals: Hospital[], r: ReturnType<typeof runScenario>) {
   };
 }
 
+// Strict: a misspelled setting must fail, not silently run with the default.
+const maxMoves = z.number().int().min(0).max(5000).default(50).describe("largest patient moves to list; totalMoves is the full count");
+const planShape = z.strictObject({ ...optionShape, maxMoves });
+
 const server = new McpServer({ name: "cyberdivert", version: "1.0.0" });
 
 server.registerTool("find_hospital", {
   description: "Find hospital ids by name text within a state's data file.",
-  inputSchema: { state, query: z.string().min(1).describe("part of the hospital name") },
+  inputSchema: z.strictObject({ state, query: z.string().trim().min(1).describe("part of the hospital name") }),
 }, async ({ state, query }) => {
   try {
     const q = query.toLowerCase();
     const hits = load(state).filter((h) => h.name.toLowerCase().includes(q))
       .map((h) => ({ id: h.id, name: h.name, city: h.city, state: h.state, edv: h.edv, edvAssumed: h.edvAssumed }));
-    return text(hits.length ? hits : `no hospital in ${state} data matches "${query}"`);
+    return text(hits.length ? { total: hits.length, hospitals: hits.slice(0, 25) } : `no hospital in ${state} data matches "${query}"`);
   } catch (e) { return fail(e); }
 });
 
 server.registerTool("run_scenario", {
   description: "Take hospitals offline and run the cascade: where patients go and which hospitals overload.",
-  inputSchema: optionShape,
-}, async ({ state, ...opts }) => {
-  try { const hs = load(state); return text(named(hs, runScenario(hs, opts as Options))); } catch (e) { return fail(e); }
+  inputSchema: planShape,
+}, async ({ state, maxMoves, ...opts }) => {
+  try { const hs = load(state); return text(named(hs, runScenario(hs, opts as Options), maxMoves)); } catch (e) { return fail(e); }
 });
 
 server.registerTool("reroute_plan", {
   description: "Best plan that overloads no hospital. Patients that fit nowhere are 'unserved' (no room within the limit, not 'no care').",
-  inputSchema: optionShape,
-}, async ({ state, ...opts }) => {
-  try { const hs = load(state); return text(named(hs, reroutePlan(hs, opts as Options))); } catch (e) { return fail(e); }
+  inputSchema: planShape,
+}, async ({ state, maxMoves, ...opts }) => {
+  try { const hs = load(state); return text(named(hs, reroutePlan(hs, opts as Options), maxMoves)); } catch (e) { return fail(e); }
 });
 
 server.registerTool("rank_critical", {
   description: "Take each hospital of a state offline alone and rank them by unserved patients, then added patient-minutes.",
-  inputSchema: { state, ...settings, top: z.number().int().min(1).max(500).default(10) },
+  inputSchema: z.strictObject({ state, ...settings, top: z.number().int().min(1).max(500).default(10) }),
 }, async ({ state, top, ...opts }) => {
   try { return text(rankCritical(load(state), state, opts).slice(0, top).map((r) => ({ ...r, unserved: round(r.unserved), addedPatientMinutes: round(r.addedPatientMinutes) }))); }
   catch (e) { return fail(e); }
@@ -90,7 +97,7 @@ server.registerTool("rank_critical", {
 
 server.registerTool("write_briefing", {
   description: "One-page markdown briefing for a scenario, with every assumption and limit.",
-  inputSchema: optionShape,
+  inputSchema: z.strictObject(optionShape),
 }, async ({ state, ...opts }) => {
   try { const hs = load(state); return text(writeBriefing(hs, opts as Options, runScenario(hs, opts as Options))); } catch (e) { return fail(e); }
 });
