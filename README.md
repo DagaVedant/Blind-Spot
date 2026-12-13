@@ -154,7 +154,7 @@ npm run test:e2e
 
 ## AI Use
 
-We used Gemini & Claude to help us research & used Github Copilot & local Ollama models to assist us with code, managing conflicting PRs, & finding bugs for us to fix checking issues.
+We used Gemini & Claude to help us research & used Github Copilot & local Ollama models to assist us with code, managing conflicting PRs, & finding bugs for us to fix issues.
 
 ## License
 
