@@ -62,6 +62,15 @@ In `backend/`, `npm run typecheck` checks the simulation and `npm run mcp` start
 | `data/` | All data: `site/` is what the app serves, `cache/` is the local HTTP cache |
 | `tests/` | All tests |
 
+## Routing
+
+"Plan it for me" solves the plan exactly (a minimum-cost flow in `frontend/lib/sim.ts`): as many ambulances as
+possible stay within every hospital's limit, with the least total driving. If there is not enough room, the rest is
+shared among nearby hospitals by size. A graph neural net (`frontend/lib/net.ts`, about 150k weights) is trained
+on those exact plans and drafts its own in the browser. In testing its draft drove 0.4% more than the optimum on
+average and matched it exactly 43% of the time, so the solver always decides the plan and the panel shows how far
+off the draft was. To retrain, see `scripts/plans.mjs` and `scripts/train-net.py`.
+
 ## Data
 
 - Hospitals: CMS Provider Data. Locations: U.S. Census Geocoder and OpenStreetMap.

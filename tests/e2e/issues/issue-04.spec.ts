@@ -61,14 +61,14 @@ test("[BUG-04-03a] taking a receiving hospital offline drops it from the plan", 
   await expect(page.getByRole("heading", { name: "1 hospital offline" })).toBeVisible();
   await page.getByRole("button", { name: "Plan it for me", exact: true }).click();
   await expect(page.getByRole("button", { name: "Start over", exact: true })).toBeVisible({ timeout: 15000 });
-  expect(param(page, "plan") ?? "").toContain(`:${LAWRENCE}:`);
+  expect(param(page, "plan") ?? "").toContain(`:${CATHOLIC}:`);
 
-  await page.getByRole("button", { name: /Merrimack Health Lawrence Hospital,/ }).click();
+  await page.getByRole("button", { name: /Catholic Medical Center,/ }).click();
   await page.getByRole("button", { name: "Take offline", exact: true }).click();
-  await expect(page).toHaveURL(new RegExp(`off=.*${LAWRENCE}`));
+  await expect(page).toHaveURL(new RegExp(`off=.*${CATHOLIC}`));
 
   const plan = (param(page, "plan") ?? "").replaceAll("%3A", ":");
-  expect(plan.split(",").filter(Boolean).some((row) => row.includes(`:${LAWRENCE}:`))).toBe(false);
+  expect(plan.split(",").filter(Boolean).some((row) => row.includes(`:${CATHOLIC}:`))).toBe(false);
 });
 
 test("[BUG-06-01] duplicate offline ids count as one hospital", async ({ page }) => {

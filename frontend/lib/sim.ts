@@ -176,7 +176,8 @@ export function reroutePlan(
   const byId = new Map(hospitals.map((h) => [h.id, h]));
   const offline = new Set(s.offline.filter((id) => byId.has(id)));
   const left = new Map([...offline].map((id) => [id, displacedFrom(byId.get(id)!, s)]));
-  const room = new Map(hospitals.map((h) => [h.id, spare(h, s)]));
+  // whole tenths, the unit the plan is shown in, so rounding can never push a hospital past its limit
+  const room = new Map(hospitals.map((h) => [h.id, Math.floor(spare(h, s) * 10 + 1e-9) / 10]));
   const pairs = [...offline]
     .flatMap((from) =>
       [...(known?.get(from) ?? cachedDrives(graphDriveCache, hospitals, byId, from))]
@@ -206,21 +207,7 @@ export function reroutePlan(
     const p = pairs.find((x) => x.from === pin.from && x.id === pin.to);
     if (p) place(p, pin.patients);
   }
-  for (const from of offline) {
-    const open = pairs.filter((p) => p.from === from && room.get(p.id)! > 1e-9);
-    const wanted = left.get(from)!;
-    let reach = LOCAL_MINUTES;
-    let local: typeof pairs;
-    let free: number;
-    do {
-      local = open.filter((p) => p.minutes <= reach * (1 + s.roadSlowdown));
-      free = local.reduce((a, p) => a + room.get(p.id)!, 0);
-      reach += 15;
-    } while (free < wanted && local.length < open.length);
-    const share = Math.min(1, wanted / free);
-    for (const p of local) place(p, room.get(p.id)! * share);
-  }
-  for (const p of pairs) place(p, Math.max(0, room.get(p.id)!));
+  for (const [p, patients] of cheapest(pairs.filter((p) => room.get(p.id)! > 1e-9), left, room)) place(p, patients);
   for (const from of offline) {
     const mine = pairs.filter((p) => p.from === from);
     const close = mine.filter((p) => p.minutes <= LOCAL_MINUTES * (1 + s.roadSlowdown));
@@ -232,6 +219,78 @@ export function reroutePlan(
   }
   const unserved = [...left.values()].reduce((a, b) => a + b, 0);
   return { moves, overloaded: [...over], unserved: unserved < 1e-9 ? 0 : unserved };
+}
+
+// Exact minimum-cost transportation: the most patients placed within every limit, with the least total
+// drive. Successive shortest paths; a path may move another source's patients elsewhere to free a bed.
+function cheapest<P extends { from: string; id: string; minutes: number }>(
+  pairs: P[],
+  supply: Map<string, number>,
+  space: Map<string, number>,
+) {
+  const left = new Map(supply);
+  const room = new Map(space);
+  const open = new Map<string, P[]>();
+  const reach = new Map<string, Map<string, P>>();
+  const into = new Map<string, P[]>();
+  const flow = new Map<P, number>();
+  const sent = new Map<string, Set<P>>();
+  for (const p of pairs) {
+    if (!open.has(p.from)) open.set(p.from, []), reach.set(p.from, new Map()), sent.set(p.from, new Set());
+    if (!into.has(p.id)) into.set(p.id, []);
+    open.get(p.from)!.push(p); // pairs arrive sorted by minutes
+    reach.get(p.from)!.set(p.id, p);
+    into.get(p.id)!.push(p);
+  }
+  const next = new Map<string, number>();
+  for (;;) {
+    const dist = new Map<string, number>();
+    const via = new Map<string, { take: P; give: P }>();
+    const queue = [...open.keys()].filter((from) => left.get(from)! > 1e-9);
+    for (const from of queue) dist.set(from, 0);
+    for (let i = 0; i < queue.length; i++) {
+      const a = queue[i];
+      for (const b of open.keys()) {
+        for (const give of sent.get(b)!) {
+          const take = reach.get(a)!.get(give.id);
+          if (!take || a === b) continue;
+          const d = dist.get(a)! + take.minutes - give.minutes;
+          if (d < (dist.get(b) ?? Infinity) - 1e-7) {
+            dist.set(b, d);
+            via.set(b, { take, give });
+            queue.push(b);
+          }
+        }
+      }
+    }
+    let end: P | undefined;
+    let cost = Infinity;
+    for (const [from, d] of dist) {
+      const list = open.get(from)!;
+      let i = next.get(from) ?? 0;
+      // room only ever shrinks, so a full hospital can be skipped for good
+      while (i < list.length && room.get(list[i].id)! <= 1e-9) i++;
+      next.set(from, i);
+      if (i < list.length && d + list[i].minutes < cost) (end = list[i]), (cost = d + list[i].minutes);
+    }
+    if (!end) return flow;
+    const steps: { take: P; give: P }[] = [];
+    let start = end.from;
+    while (via.has(start) && steps.length <= open.size) {
+      steps.push(via.get(start)!);
+      start = via.get(start)!.take.from;
+    }
+    const amount = Math.min(left.get(start)!, room.get(end.id)!, ...steps.map((x) => flow.get(x.give)!));
+    const shift = (p: P, by: number) => {
+      const now = (flow.get(p) ?? 0) + by;
+      if (now > 1e-9) flow.set(p, now), sent.get(p.from)!.add(p);
+      else flow.delete(p), sent.get(p.from)!.delete(p);
+    };
+    shift(end, amount);
+    for (const { take, give } of steps) shift(take, amount), shift(give, -amount);
+    left.set(start, left.get(start)! - amount);
+    room.set(end.id, room.get(end.id)! - amount);
+  }
 }
 
 export function received(result: Result, hospitals: Hospital[], s: Scenario) {
