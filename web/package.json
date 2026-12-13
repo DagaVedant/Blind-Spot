@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "postbuild": "node flatten-rsc.mjs",
-    "test": "node --test lib/sim.test.ts lib/sim.edge.test.ts lib/sim.performance.test.ts lib/events.test.ts lib/url.test.ts",
+    "test": "node --test lib/sim.test.ts lib/sim.edge.test.ts lib/sim.performance.test.ts lib/events.test.ts lib/url.test.ts lib/draw.test.ts",
     "test:e2e": "playwright test"
   },
   "dependencies": {
