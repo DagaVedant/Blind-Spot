@@ -28,6 +28,12 @@ Every year, ransomware attacks target more & more hospitals. After the news, the
 
 In a 2021 San Diego attack, ambulance arrivals at two nearby emergency rooms rose 35% ([Dameff et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC10167570/)). This causes slowdowns, inefficient routing, & risks lives. For over twenty years, the Institute of Medicine has warned that U.S. emergency care is at "the breaking point," with about 500,000 ambulance diversions a year. Today, ransomware adds to the strain: from 2016 to 2021, 374 attacks hit U.S. healthcare, exposing nearly 42 million patients' records (Neprash, JAMA Health Forum, 2022).
 
+## Background research
+
+Ransomware attacks on U.S. health care providers more than doubled from 2016 to 2021, and almost half disrupted care ([Neprash et al., JAMA Health Forum, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9856685/)). In a 2021 San Diego attack, ambulance arrivals at two nearby ERs rose 35% ([Dameff et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC10167570/)), and after attacks in California, ER visits at nearby hospitals rose by about 7% ([Abouk and Powell, JAMA, 2024](https://jamanetwork.com/journals/jama/article-abstract/2819300)). The damage from these attacks reaches far past the hospital that was hit. That matters because heart attack patients died more often when their nearest ER turned ambulances away for 12 hours or more in a day ([Shen and Hsia, JAMA, 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC4109302/)).
+
+Today's answers are Excel spreadsheets, checklists and recommendations, with nothing that focuses on the ripple effect of an attack. We checked papers, government programs and vendor products, and did not find a free software tool that lets county planners and hospital staff simulate these attacks and prepare ahead of time.
+
 ## How Overflow Works
 
 In Overflow, you can select any of the 4,467 hospitals & set its status to offline. Its ambulances are immediately redirected to a nearby center, routed based on size & driving time. If a hospital becomes overloaded, hospitals pass the excess on, displaying stress spreading in waves. You can also modify a sandbox with conditions like natural disasters, or request an AI-powered routing plan. AI agents can also run these tests through our MCP server. And all of this runs on public CMS, Census & OpenStreetMap data.
