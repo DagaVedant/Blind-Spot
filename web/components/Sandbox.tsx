@@ -43,15 +43,31 @@ export function Sandbox({
     return () => document.removeEventListener("pointerdown", outside);
   }, [open, drawing]);
 
+  // Escape works from anywhere on the page while the menu is open or a shape is being drawn
+  useEffect(() => {
+    if (!open && !drawing) return;
+    const escape = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      close(true);
+    };
+    document.addEventListener("keydown", escape);
+    return () => document.removeEventListener("keydown", escape);
+  }, [open, drawing]);
+
   return (
     <div
       ref={root}
       className="chips"
       onKeyDown={(e) => {
-        if (e.key === "Escape") {
-          e.preventDefault();
-          close(true);
-        }
+        // keep Tab inside the menu while it is open
+        if (e.key !== "Tab" || !open || drawing) return;
+        const items = [trigger.current, ...(popover.current?.querySelectorAll<HTMLElement>("button, input") ?? [])].filter(
+          (x): x is HTMLElement => !!x,
+        );
+        const [first, last] = [items[0], items[items.length - 1]];
+        if (e.shiftKey && document.activeElement === first) (e.preventDefault(), last.focus());
+        else if (!e.shiftKey && document.activeElement === last) (e.preventDefault(), first.focus());
       }}
     >
       <button
@@ -67,7 +83,7 @@ export function Sandbox({
       </button>
       {drawing && (
         <p className="draw-hint" role="status">
-          Drag on the map to draw the {KINDS[drawing].name.toLowerCase()}
+          Drag on the map to draw the {KINDS[drawing].name.toLowerCase()}, or use the arrow keys to move it, plus and minus to resize, and Enter to place it. Escape cancels.
         </p>
       )}
       
@@ -91,7 +107,6 @@ export function Sandbox({
                   aria-pressed={drawing === kind}
                   onClick={() => {
                     setDrawing(kind);
-                    requestAnimationFrame(() => trigger.current?.focus());
                   }}
                 >
                   <Icon aria-hidden="true" />

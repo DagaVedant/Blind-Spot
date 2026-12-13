@@ -3,8 +3,9 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import type { Hospital, Scenario } from "./types.ts";
+import { DEFAULTS, buildQuery, parseNum, parseOff } from "./url.ts";
 
-export const DEFAULTS = { line: 20, flu: 0, snow: 0 };
+export { DEFAULTS };
 
 const Data = createContext<Hospital[]>([]);
 export const useHospitals = () => useContext(Data);
@@ -32,20 +33,14 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
 
 type Patch = { off?: string[]; line?: number; flu?: number; snow?: number; sel?: string | null };
 
-
 export function useScenario() {
   const hospitals = useHospitals();
   const params = useSearchParams();
   const known = useMemo(() => new Set(hospitals.map((h) => h.id)), [hospitals]);
-  const num = (key: keyof typeof DEFAULTS, min: number, max: number) => {
-    const raw = params.get(key);
-    const n = raw === null ? NaN : Number(raw);
-    return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : DEFAULTS[key];
-  };
-  const line = num("line", 10, 35);
-  const flu = num("flu", 0, 40);
-  const snow = num("snow", 0, 80);
-  const offKey = (params.get("off") ?? "").split(",").filter((id) => known.has(id)).join(",");
+  const line = parseNum(params.get("line"), DEFAULTS.line, 10, 35);
+  const flu = parseNum(params.get("flu"), DEFAULTS.flu, 0, 40);
+  const snow = parseNum(params.get("snow"), DEFAULTS.snow, 0, 80);
+  const offKey = parseOff(params.get("off"), known).join(",");
   const sel = known.has(params.get("sel") ?? "") ? params.get("sel") : null;
 
   const scenario: Scenario = useMemo(
@@ -59,19 +54,15 @@ export function useScenario() {
     [offKey, line, flu, snow],
   );
 
-  const query = (patch: Patch) => {
-    const next = { off: scenario.offline, line, flu, snow, sel, ...patch };
-    const q = new URLSearchParams(params);
-    const put = (key: string, value: string) => (value ? q.set(key, value) : q.delete(key));
-    put("off", next.off.join(","));
-    for (const key of ["line", "flu", "snow"] as const)
-      put(key, next[key] === DEFAULTS[key] ? "" : String(next[key]));
-    put("sel", next.sel ?? "");
-    const s = q.toString().replaceAll("%2C", ",");
-    return s ? `?${s}` : "";
+  // Always start from the address bar so quick clicks never build on stale state.
+  const query = (patch: Patch) =>
+    buildQuery(typeof window === "undefined" ? params.toString() : window.location.search, patch, known);
+  const set = (patch: Patch) => {
+    const url = window.location.pathname + query(patch);
+    // selecting and taking hospitals offline are steps Back can undo
+    if ("sel" in patch || "off" in patch) window.history.pushState(null, "", url);
+    else window.history.replaceState(null, "", url);
   };
-  const set = (patch: Patch) =>
-    window.history.replaceState(null, "", window.location.pathname + query(patch));
 
   return { scenario, line, flu, snow, sel, set, query };
 }

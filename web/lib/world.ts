@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { affected, decode, encode, type Highways, type Zone } from "./events.ts";
 import { useHospitals } from "./store";
+import { validJams } from "./url.ts";
 
 let roads: Promise<Highways> | undefined;
 
@@ -19,7 +20,7 @@ export function useWorld() {
     roads.then(setHighways).catch(() => (roads = undefined));
   }, []);
   const zones = useMemo(() => decode(ev), [ev]);
-  const jams = useMemo(() => jam.split(",").filter(Boolean), [jam]);
+  const jams = useMemo(() => validJams(jam.split(",").filter(Boolean), highways), [jam, highways]);
   const hospitals = useMemo(() => affected(base, zones, jams, highways), [base, zones, jams, highways]);
   const set = (next: { zones?: Zone[]; jams?: string[] }) => {
     const q = new URLSearchParams(window.location.search);
@@ -29,7 +30,7 @@ export function useWorld() {
     ])
       if (value) q.set(key, value);
       else q.delete(key);
-    window.history.replaceState(null, "", `?${q.toString().replaceAll("%2C", ",").replaceAll("%3A", ":")}`);
+    window.history.pushState(null, "", `?${q.toString().replaceAll("%2C", ",").replaceAll("%3A", ":")}`);
   };
   return { hospitals, zones, jams, highways, set };
 }

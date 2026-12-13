@@ -67,7 +67,7 @@ test("offline hospital, plan controls, clear, and bring back online", async ({ p
   await expect(hospital).toBeVisible();
   await hospital.click();
   await page.getByRole("button", { name: "Take offline" }).click();
-  await expect(page.getByText("1 hospital offline")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "1 hospital offline" })).toBeVisible();
   await expect(page).toHaveURL(/off=/);
 
   await page.getByRole("button", { name: "Plan it for me" }).click();
@@ -85,7 +85,7 @@ test("offline hospital, plan controls, clear, and bring back online", async ({ p
 
   await page.getByRole("button", { name: "Bring all back online" }).click();
   await expect(page).not.toHaveURL(/off=/);
-  await expect(page.getByText(/hospitals? offline/)).toBeHidden();
+  await expect(page.getByRole("heading", { name: /hospitals? offline/ })).toBeHidden();
 });
 
 test("every sandbox event adds and removes as circle and rectangle", async ({ page }) => {
@@ -157,7 +157,7 @@ test("reload preserves hospital plan and sandbox state", async ({ page }) => {
   await expect(page).toHaveURL(/off=/);
   await expect(page).toHaveURL(/plan=/);
   await expect(page).toHaveURL(/ev=/);
-  await expect(page.getByText("1 hospital offline")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "1 hospital offline" })).toBeVisible();
   await openSandbox(page);
   await expect(page.getByRole("button", { name: "Remove Flu outbreak" })).toBeVisible();
 });

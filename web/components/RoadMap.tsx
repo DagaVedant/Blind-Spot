@@ -7,8 +7,9 @@ import { EDV_YEARLY_VISITS, dailyAmbulances } from "../lib/sim.ts";
 import type { Hospital } from "../lib/types.ts";
 import { aerial } from "../lib/photo.ts";
 import { KINDS, type Kind, type Zone } from "../lib/events.ts";
+import { END_EVENTS, dragGesture } from "../lib/draw.ts";
 import { paintEvents } from "./effects.ts";
-import { bounds } from "../lib/events.ts";
+import { bounds, nudgeShape, type Area } from "../lib/events.ts";
 
 export interface Route {
   from: string;
@@ -192,7 +193,10 @@ export default function RoadMap(props: Props) {
     }
     const lit = [sprite(ambulance("#e5261f", "#1d6ff2")), sprite(ambulance("#1d6ff2", "#e5261f"))];
     let frame = 0;
-    const tick = (now: number) => {
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    const tick = (clock: number) => {
+      // reduced motion: freeze the clock so vans and event effects are drawn once, not animated
+      const now = calm.matches ? born.current : clock;
       frame = requestAnimationFrame(tick);
       if (!canvas.isConnected || map.current !== m) return;
       const box = m.getSize();
@@ -312,27 +316,69 @@ export default function RoadMap(props: Props) {
       drawnSoFar?.remove();
       drawnSoFar = shape(area, { color, weight: 2, fillOpacity: 0.2, interactive: false }).addTo(m);
     };
-    const down = (e: PointerEvent) => {
-      box.setPointerCapture(e.pointerId);
-      start = m.mouseEventToLatLng(e);
-      show(start);
-    };
-    const move = (e: PointerEvent) => start && show(m.mouseEventToLatLng(e));
-    const up = () => {
-      if (!start) return;
+    const gesture = dragGesture<L.LatLng>(() => {
       drewAt.current = performance.now();
-      
       drawn.current?.(area);
       drawnSoFar?.remove();
       start = drawnSoFar = null;
+    });
+    const down = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      try {
+        box.setPointerCapture(e.pointerId);
+      } catch {}
+      start = m.mouseEventToLatLng(e);
+      gesture.start(start);
+      show(start);
     };
+    const move = (e: PointerEvent) => {
+      if (!start) return;
+      e.preventDefault();
+      gesture.move(m.mouseEventToLatLng(e));
+      show(m.mouseEventToLatLng(e));
+    };
+    const up = () => gesture.end();
+    const prevent = (e: Event) => e.cancelable && e.preventDefault();
+    // keyboard: arrow keys move a preview shape, +/- resize it, Enter places it
+    let pick: Area | null = null;
+    const key = (e: KeyboardEvent) => {
+      if (start) return;
+      if (e.key === "Enter" && pick) {
+        e.preventDefault();
+        drewAt.current = performance.now();
+        drawn.current?.(pick);
+        drawnSoFar?.remove();
+        pick = drawnSoFar = null;
+        return;
+      }
+      if (!pick) {
+        const c = m.getCenter();
+        const wide = m.distance(m.getBounds().getSouthWest(), m.getBounds().getSouthEast()) / 1000;
+        const km = Math.max(10, wide / 6);
+        pick = { lat: c.lat, lon: c.lng, km, tall: props.rect ? km : undefined };
+      }
+      const b = m.getBounds();
+      const step = m.distance(b.getSouthWest(), b.getSouthEast()) / 1000 / 10;
+      const next = nudgeShape(pick, e.key, step);
+      if (!next) return;
+      e.preventDefault();
+      pick = next;
+      drawnSoFar?.remove();
+      drawnSoFar = shape(pick, { color, weight: 2, fillOpacity: 0.2, interactive: false }).addTo(m);
+      m.panTo([pick.lat, pick.lon], { animate: false });
+    };
+    box.addEventListener("keydown", key);
+    box.focus();
     box.addEventListener("pointerdown", down);
     box.addEventListener("pointermove", move);
-    box.addEventListener("pointerup", up);
+    for (const name of END_EVENTS) box.addEventListener(name, up);
+    box.addEventListener("touchmove", prevent, { passive: false });
     return () => {
+      box.removeEventListener("keydown", key);
       box.removeEventListener("pointerdown", down);
       box.removeEventListener("pointermove", move);
-      box.removeEventListener("pointerup", up);
+      for (const name of END_EVENTS) box.removeEventListener(name, up);
+      box.removeEventListener("touchmove", prevent);
       box.classList.remove("drawing");
       drawnSoFar?.remove();
       m.dragging.enable();

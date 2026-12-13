@@ -1,13 +1,14 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useSearchParams } from "next/navigation";
 import { count } from "./shared";
 import { MAX_MINUTES, averageDrive, dailyAmbulances, drives, reroutePlan } from "../lib/sim.ts";
 import { useScenario } from "../lib/store";
 import { useWorld } from "../lib/world";
+import { parsePlan, planValue } from "../lib/url.ts";
 
 type Pin = { from: string; to: string; patients: number };
 
@@ -18,18 +19,12 @@ export function usePlan() {
   const byId = useMemo(() => new Map(hospitals.map((h) => [h.id, h])), [hospitals]);
   const offlineKey = scenario.offline.join(",");
   const off = scenario.offline;
-  const pinned: Pin[] = (useSearchParams().get("plan") ?? "").split(",").flatMap((part) => {
-    const [from, to, n] = part.split(":");
-    const patients = Number(n);
-    return off.includes(from) && byId.has(to) && !off.includes(to) && patients > 0 ? [{ from, to, patients }] : [];
-  });
+  const known = useMemo(() => new Set(hospitals.map((h) => h.id)), [hospitals]);
+  const pinned: Pin[] = parsePlan(useSearchParams().get("plan"), off, known);
 
   const save = (next: Pin[]) => {
     const q = new URLSearchParams(query({}));
-    const value = next
-      .filter((p) => p.patients > 1e-9)
-      .map((p) => `${p.from}:${p.to}:${+p.patients.toFixed(6)}`)
-      .join(",");
+    const value = planValue(next);
     if (value) q.set("plan", value);
     else q.delete("plan");
     window.history.replaceState(null, "", `?${q.toString().replaceAll("%2C", ",").replaceAll("%3A", ":")}`);
@@ -69,6 +64,12 @@ export function PlanSheet({ plan }: { plan: ReturnType<typeof usePlan> }) {
   const { hospitals } = useWorld();
   const { scenario, set } = useScenario();
   const [thinking, setThinking] = useState(false);
+  const planButton = useRef<HTMLButtonElement>(null);
+  const wasThinking = useRef(false);
+  useEffect(() => {
+    if (wasThinking.current && !thinking) planButton.current?.focus();
+    wasThinking.current = thinking;
+  }, [thinking]);
   const { pinned, save, got, room, over, moves, reach } = plan;
   const byId = new Map(hospitals.map((h) => [h.id, h]));
   const off = scenario.offline;
@@ -94,13 +95,15 @@ export function PlanSheet({ plan }: { plan: ReturnType<typeof usePlan> }) {
     setThinking(true);
     setTimeout(() => {
       setThinking(false);
-      auto();
+      // skip if everything was brought back online while planning
+      const now = new URLSearchParams(window.location.search).get("off") ?? "";
+      if (off.some((id) => now.split(",").includes(id))) auto();
     }, 1800);
   };
 
   return (
     <section className="sheet plan" aria-label="Response plan">
-      <header aria-live="polite">
+      <header>
         <div>
           <h2>
             {off.length} {off.length > 1 ? "hospitals" : "hospital"} offline
@@ -120,7 +123,7 @@ export function PlanSheet({ plan }: { plan: ReturnType<typeof usePlan> }) {
           </p>
         </div>
       </header>
-      <button className="button primary wide" onClick={optimize} disabled={thinking}>
+      <button id="plan-it" ref={planButton} className="button primary wide" onClick={optimize} disabled={thinking}>
         {left < 0.05 ? "Plan again" : "Plan it for me"}
       </button>
       {thinking &&
