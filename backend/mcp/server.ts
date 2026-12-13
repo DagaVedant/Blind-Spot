@@ -55,7 +55,23 @@ function named(hospitals: Hospital[], r: ReturnType<typeof runScenario>, maxMove
 const maxMoves = z.number().int().min(0).max(5000).default(50).describe("largest patient moves to list; totalMoves is the full count");
 const planShape = z.strictObject({ ...optionShape, maxMoves });
 
-const server = new McpServer({ name: "overflow", version: "1.0.0" });
+// sent to every client when it connects, so an agent knows how to run a simulation without reading the repo
+const instructions = `Overflow simulates where ambulance patients go when US hospitals go offline.
+
+To simulate:
+1. find_hospital: get the ids of the hospitals to close, one state (two-letter code) at a time.
+2. run_scenario: what happens with no planning. Patients go to the nearest hospitals and full ones pass them on.
+3. reroute_plan: the same outage planned so no hospital passes its limit. Compare it with step 2.
+4. write_briefing: a one-page summary with every assumption. Use it when the user wants a report.
+To find which single hospital matters most in a state, use rank_critical instead.
+
+Settings (leave at the default unless the user asks): threshold 0.2 is the share of extra load a hospital can take;
+demand above 1 models flu or heat; roadSlowdown above 1 models snow or flood; hours is how long the outage lasts.
+Patients are estimated ambulance arrivals, not real counts. "unserved" means no room within the drive limit, not
+that nobody gets care. moves lists only the largest ones (maxMoves); totalMoves is the full count.
+This is a stress test on placeholder assumptions. Never present it as a prediction or use it to dispatch.`;
+
+const server = new McpServer({ name: "overflow", version: "1.0.0" }, { instructions });
 
 server.registerTool("find_hospital", {
   description: "Find hospital ids by name text within a state's data file.",

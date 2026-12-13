@@ -114,7 +114,8 @@ No API keys or `.env` file are needed.
 ## MCP server
 
 AI agents can use the simulation through five tools: `find_hospital`, `run_scenario`, `reroute_plan`,
-`rank_critical` and `write_briefing`. Set it up once (needs Node 20 or newer):
+`rank_critical` and `write_briefing`. The server sends agents instructions on how to run a simulation when they
+connect. Set it up once (needs Node 20 or newer):
 
 ```
 cd backend

@@ -20,6 +20,11 @@ describe("MCP server", () => {
       ["find_hospital", "rank_critical", "reroute_plan", "run_scenario", "write_briefing"]);
   });
 
+  it("tells agents how to simulate", () => {
+    for (const tool of ["find_hospital", "run_scenario", "reroute_plan", "rank_critical", "write_briefing"])
+      expect(client.getInstructions()).toContain(tool);
+  });
+
   it("answers every tool", async () => {
     for (const [name, args] of [
       ["find_hospital", { state: "nh", query: "concord" }],
