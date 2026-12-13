@@ -11,6 +11,7 @@ const toml = read(".codex/config.toml");
 const configs = {
   "Claude Code": JSON.parse(read(".mcp.json")).mcpServers.overflow,
   Cursor: JSON.parse(read(".cursor/mcp.json")).mcpServers.overflow,
+  Ollama: JSON.parse(read(".ollama/mcp.json")).mcpServers.overflow,
   "VS Code Copilot": JSON.parse(read(".vscode/mcp.json")).servers.overflow,
   Codex: { command: /command = "(.*)"/.exec(toml)![1], args: JSON.parse(/args = (\[.*\])/.exec(toml)![1]) },
 };
