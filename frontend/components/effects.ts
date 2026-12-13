@@ -170,17 +170,17 @@ export function paintEvents(
     pen.restore();
 
     function paint() {
+      if (z.kind === "hurricane") return hurricane(x, y, fit * 0.85, t * (0.5 + z.power / 250));
+      if (z.kind === "traffic") return queue(inside, t);
+      if (z.kind === "closed") return barriers(x, y, inside);
       const many = Math.min(60, Math.max(4, Math.round(((r + tall) / 28) * (0.5 + z.power / 100))));
-
       const spot = (i: number, speed: number) => {
         const s = zi * 997 + i;
         const a = noise(s, 1) * 6.28 + Math.sin(t * speed * (0.3 + noise(s, 2)) + noise(s, 3) * 6) * 2.2;
-        const d = Math.abs(Math.sin(noise(s, 4) * 3 + t * speed * (0.15 + noise(s, 5) * 0.3))) * r * 0.92;
-
         if (h) return [x + Math.sin(a) * r * 0.92, y + Math.sin(a * 1.7 + noise(s, 6) * 6) * h * 0.92] as const;
+        const d = Math.abs(Math.sin(noise(s, 4) * 3 + t * speed * (0.15 + noise(s, 5) * 0.3))) * r * 0.92;
         return [x + Math.cos(a) * d, y + Math.sin(a) * d] as const;
       };
-      if (z.kind === "hurricane") return hurricane(x, y, fit * 0.85, t * (0.5 + z.power / 250));
       if (z.kind === "tornado") {
         for (let i = 0; i < 1 + Math.min(2, Math.floor(z.power / 150)); i++) {
           const [cx, cy] = i ? spot(i, 0.5) : [x + Math.sin(t * 0.4) * r * 0.3, y + Math.cos(t * 0.3) * tall * 0.2];
@@ -188,8 +188,6 @@ export function paintEvents(
         }
         return;
       }
-      if (z.kind === "traffic") return queue(inside, t);
-      if (z.kind === "closed") return barriers(x, y, inside);
       if (z.kind === "ice") frost(x, y, r, tall, zi);
       for (let i = 0; i < many; i++) {
         if (z.kind === "flu") put(img.flu, spot(i, 0.6), 16 + noise(i, 7) * 14, t * (noise(i, 8) - 0.5));

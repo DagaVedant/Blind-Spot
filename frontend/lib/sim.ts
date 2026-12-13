@@ -13,20 +13,6 @@ const publicDriveCache = new WeakMap<Map<string, Hospital>, Map<string, Map<stri
 const graphDriveCache = new WeakMap<Hospital[], Map<string, Map<string, Drive>>>();
 const MAX_CACHED_DRIVE_SOURCES = 48;
 
-const readDriveCache = (cache: Map<string, Map<string, Drive>>, from: string) => {
-  const result = cache.get(from);
-  if (!result) return undefined;
-  cache.delete(from);
-  cache.set(from, result);
-  return result;
-};
-
-const writeDriveCache = (cache: Map<string, Map<string, Drive>>, from: string, result: Map<string, Drive>) => {
-  cache.delete(from);
-  cache.set(from, result);
-  if (cache.size > MAX_CACHED_DRIVE_SOURCES) cache.delete(cache.keys().next().value!);
-};
-
 export const dailyAmbulances = (h: Hospital) => (EDV_YEARLY_VISITS[h.edv] / 365) * AMBULANCE_SHARE;
 
 const spare = (h: Hospital, s: Scenario) =>
@@ -155,12 +141,17 @@ function cachedDrives<K extends object>(
 ) {
   let fromCache = store.get(key);
   if (!fromCache) store.set(key, (fromCache = new Map()));
-  const cached = readDriveCache(fromCache, from);
-  if (cached)
+  const cached = fromCache.get(from);
+  if (cached) {
+    fromCache.delete(from);
+    fromCache.set(from, cached);
     return new Map([...cached].map(([id, d]) => [id, { minutes: d.minutes, path: [...d.path] }]));
+  }
   const result = calculateDrives(byId, from);
   const stored = new Map([...result].map(([id, d]) => [id, { minutes: d.minutes, path: [...d.path] }]));
-  writeDriveCache(fromCache, from, stored);
+  fromCache.delete(from);
+  fromCache.set(from, stored);
+  if (fromCache.size > MAX_CACHED_DRIVE_SOURCES) fromCache.delete(fromCache.keys().next().value!);
   return new Map([...stored].map(([id, d]) => [id, { minutes: d.minutes, path: [...d.path] }]));
 }
 
@@ -178,7 +169,6 @@ export function reroutePlan(
   const byId = new Map(hospitals.map((h) => [h.id, h]));
   const offline = new Set(s.offline.filter((id) => byId.has(id)));
   const left = new Map([...offline].map((id) => [id, displacedFrom(byId.get(id)!, s)]));
-  // whole tenths, the unit the plan is shown in, so rounding can never push a hospital past its limit
   const room = new Map(hospitals.map((h) => [h.id, Math.floor(spare(h, s) * 10 + 1e-9) / 10]));
   const pairs = [...offline]
     .flatMap((from) =>
@@ -211,7 +201,16 @@ export function reroutePlan(
   }
   const open = pairs.filter((p) => room.get(p.id)! > 1e-9);
   let flow: Iterable<[(typeof pairs)[number], number]> = cheapest(open, left, room);
-  if (net) flow = routed(net, open, left, room, [...flow]);
+  if (net) {
+    const sources = [...left]
+      .filter(([, demand]) => demand > 1e-9)
+      .map(([from, demand]) => ({ from, demand, near: open.filter((p) => p.from === from) }));
+    const draft = guess(net, sources, (id) => room.get(id)!);
+    const exact = [...flow];
+    const placed = exact.reduce((a, [, n]) => a + n, 0);
+    const driven = exact.reduce((a, [p, n]) => a + p.minutes * n, 0);
+    flow = draft.patients >= placed - 1e-6 && draft.minutes <= driven * 1.05 + 1e-6 ? draft.moves : exact;
+  }
   for (const [p, patients] of flow) place(p, patients);
   for (const from of offline) {
     const mine = pairs.filter((p) => p.from === from);
@@ -226,26 +225,6 @@ export function reroutePlan(
   return { moves, overloaded: [...over], unserved: unserved < 1e-9 ? 0 : unserved };
 }
 
-// The network routes. Its plan is used when it places as many patients as the exact one with at most 5%
-// more driving; otherwise the exact plan is.
-function routed<P extends { from: string; id: string; minutes: number }>(
-  net: Net,
-  pairs: P[],
-  supply: Map<string, number>,
-  space: Map<string, number>,
-  exact: [P, number][],
-) {
-  const sources = [...supply]
-    .filter(([, demand]) => demand > 1e-9)
-    .map(([from, demand]) => ({ from, demand, near: pairs.filter((p) => p.from === from) }));
-  const draft = guess(net, sources, (id) => space.get(id)!);
-  const placed = exact.reduce((a, [, n]) => a + n, 0);
-  const driven = exact.reduce((a, [p, n]) => a + p.minutes * n, 0);
-  return draft.patients >= placed - 1e-6 && draft.minutes <= driven * 1.05 + 1e-6 ? draft.moves : exact;
-}
-
-// Exact minimum-cost transportation: the most patients placed within every limit, with the least total
-// drive. Successive shortest paths; a path may move another source's patients elsewhere to free a bed.
 function cheapest<P extends { from: string; id: string; minutes: number }>(
   pairs: P[],
   supply: Map<string, number>,
@@ -255,15 +234,12 @@ function cheapest<P extends { from: string; id: string; minutes: number }>(
   const room = new Map(space);
   const open = new Map<string, P[]>();
   const reach = new Map<string, Map<string, P>>();
-  const into = new Map<string, P[]>();
   const flow = new Map<P, number>();
   const sent = new Map<string, Set<P>>();
   for (const p of pairs) {
     if (!open.has(p.from)) open.set(p.from, []), reach.set(p.from, new Map()), sent.set(p.from, new Set());
-    if (!into.has(p.id)) into.set(p.id, []);
-    open.get(p.from)!.push(p); // pairs arrive sorted by minutes
+    open.get(p.from)!.push(p);
     reach.get(p.from)!.set(p.id, p);
-    into.get(p.id)!.push(p);
   }
   const next = new Map<string, number>();
   for (;;) {
@@ -291,7 +267,6 @@ function cheapest<P extends { from: string; id: string; minutes: number }>(
     for (const [from, d] of dist) {
       const list = open.get(from)!;
       let i = next.get(from) ?? 0;
-      // room only ever shrinks, so a full hospital can be skipped for good
       while (i < list.length && room.get(list[i].id)! <= 1e-9) i++;
       next.set(from, i);
       if (i < list.length && d + list[i].minutes < cost) (end = list[i]), (cost = d + list[i].minutes);

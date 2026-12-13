@@ -1,4 +1,4 @@
-export type Edv = "low" | "medium" | "high" | "very high";
+type Edv = "low" | "medium" | "high" | "very high";
 
 export interface Hospital {
   id: string;
@@ -13,7 +13,6 @@ export interface Hospital {
   address?: string;
   city?: string;
   edvReported?: boolean;
-  geocoder?: "census" | "nominatim";
 }
 
 export interface Scenario {

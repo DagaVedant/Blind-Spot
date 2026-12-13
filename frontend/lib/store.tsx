@@ -61,7 +61,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
-type Patch = { off?: string[]; line?: number; flu?: number; snow?: number; sel?: string | null };
+type Patch = Parameters<typeof buildQuery>[1];
 
 export function useScenario() {
   const hospitals = useHospitals();

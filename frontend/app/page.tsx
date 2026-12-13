@@ -11,43 +11,8 @@ import { PlanSheet, usePlan } from "../components/PlanSheet";
 import { statusOf } from "../lib/rows.ts";
 import { EDV_YEARLY_VISITS, dailyAmbulances, received, runScenario, reroutePlan } from "../lib/sim.ts";
 import { useScenario } from "../lib/store";
-import type { Hospital } from "../lib/types.ts";
 
 const whole = (n: number) => Math.round(n).toLocaleString("en-US");
-
-function Facts({ h }: { h: Hospital }) {
-  return (
-    <ul className="facts">
-      {h.address && (
-        <li>
-          <MapPin aria-hidden="true" />
-          <span>
-            {h.address}, {h.city}, {h.state}
-          </span>
-        </li>
-      )}
-      <li>
-        <Users aria-hidden="true" />
-        <span>
-          About {whole(EDV_YEARLY_VISITS[h.edv])} emergency patients a year
-          <span>{whole(EDV_YEARLY_VISITS[h.edv] / 365)} a day (estimate)</span>
-        </span>
-      </li>
-      <li>
-        <Ambulance aria-hidden="true" />
-        <span>About {count(dailyAmbulances(h))} ambulances a day (estimate)</span>
-      </li>
-      <li>
-        <Clock aria-hidden="true" />
-        <span>{h.op18b ? `${h.op18b} minute typical ER visit` : "ER visit time not reported"}</span>
-      </li>
-      <li>
-        <Building2 aria-hidden="true" />
-        <span>{h.edvReported === false ? "ER volume not reported" : `ER volume: ${h.edv}`}</span>
-      </li>
-    </ul>
-  );
-}
 
 export default function MapPage() {
   const world = useWorld();
@@ -99,7 +64,6 @@ export default function MapPage() {
 
   const receivers = [...new Set(shown.map((m) => m.to))];
   const filled = receivers.filter((id) => atLimit.includes(id));
-  const taking = receivers;
 
   useEffect(() => {
     if (h && !side) document.getElementById("take-offline")?.focus();
@@ -143,7 +107,35 @@ export default function MapPage() {
             </header>
 
             <div className="block">
-              <Facts h={h} />
+              <ul className="facts">
+                {h.address && (
+                  <li>
+                    <MapPin aria-hidden="true" />
+                    <span>
+                      {h.address}, {h.city}, {h.state}
+                    </span>
+                  </li>
+                )}
+                <li>
+                  <Users aria-hidden="true" />
+                  <span>
+                    About {whole(EDV_YEARLY_VISITS[h.edv])} emergency patients a year
+                    <span>{whole(EDV_YEARLY_VISITS[h.edv] / 365)} a day (estimate)</span>
+                  </span>
+                </li>
+                <li>
+                  <Ambulance aria-hidden="true" />
+                  <span>About {count(dailyAmbulances(h))} ambulances a day (estimate)</span>
+                </li>
+                <li>
+                  <Clock aria-hidden="true" />
+                  <span>{h.op18b ? `${h.op18b} minute typical ER visit` : "ER visit time not reported"}</span>
+                </li>
+                <li>
+                  <Building2 aria-hidden="true" />
+                  <span>{h.edvReported === false ? "ER volume not reported" : `ER volume: ${h.edv}`}</span>
+                </li>
+              </ul>
             </div>
 
             {!isOff && extra > 0 && (
@@ -186,7 +178,7 @@ export default function MapPage() {
           hospitals={hospitals}
           offline={off}
           full={filled}
-          near={taking.filter((id) => !filled.includes(id))}
+          near={receivers.filter((id) => !filled.includes(id))}
           load={Object.fromEntries(planned ? plan.got : added)}
           zones={world.zones}
           solved={plan.solved}

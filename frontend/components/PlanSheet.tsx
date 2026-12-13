@@ -71,7 +71,6 @@ export function usePlan() {
   return { pinned, save, got, room, over, moves, reach, solved };
 }
 
-const PLAN_WINDOW = 40;
 const PLAN_CAP = 12;
 const SECTION_ESTIMATE = 720;
 
@@ -192,7 +191,7 @@ export function PlanSheet({
   const sliding = useRef(false);
   const dragged = useRef<{ id: string; value: number } | null>(null);
   const [thumb, setThumb] = useState<{ id: string; value: number } | null>(null);
-  const windowed = off.length >= PLAN_WINDOW || off.length > PLAN_CAP;
+  const windowed = off.length > PLAN_CAP;
   const frame = usePlanFrame(off, listRef, windowed);
   const offlineKey = off.join(",");
   const [drawnKey, setDrawnKey] = useState<string | null>(null);
@@ -223,7 +222,6 @@ export function PlanSheet({
     });
     const patients = result.moves.map((move) => move.patients);
     for (const [from, indexes] of grouped) {
-      // a hospital the plan already takes past its limit has no cap, or rounding would strand ambulances
       const maxes = indexes.map((index) =>
         result.overloaded.includes(result.moves[index].to) ? Infinity : (budget.get(result.moves[index].to) ?? 0),
       );
@@ -256,7 +254,6 @@ export function PlanSheet({
 
   const optimize = () => {
     setThinking(true);
-    // the weights are only fetched when a plan is asked for; if that fails, the exact solver plans alone
     const weights = import("../../neural-network/net.json").then((m) => m.default as unknown as Net, () => undefined);
     setTimeout(async () => {
       const net = await weights;
@@ -268,7 +265,7 @@ export function PlanSheet({
       setThinking(false);
       const now = new URLSearchParams(window.location.search).get("off") ?? "";
       if (off.some((id) => now.split(",").includes(id))) auto(net);
-    }, 1800) /* held on screen so planning is visible; the maths itself takes milliseconds */;
+    }, 1800);
   };
 
   const fluSpare =

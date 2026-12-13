@@ -65,10 +65,8 @@ export function apportionTenths(amounts: number[], total: number, maxTenths?: nu
   return rows.map((row) => row.tenths / 10);
 }
 
-const ICONS = { Open: CircleCheck, "Near limit": TriangleAlert, Full: CircleAlert, Offline: Power };
-
 export function StatusTag({ status }: { status: Status | "Offline" }) {
-  const Icon = ICONS[status];
+  const Icon = { Open: CircleCheck, "Near limit": TriangleAlert, Full: CircleAlert, Offline: Power }[status];
   return (
     <span className={`tag ${status.toLowerCase().replace(" ", "-")}`}>
       <Icon aria-hidden="true" />

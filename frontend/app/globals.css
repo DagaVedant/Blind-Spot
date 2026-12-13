@@ -146,7 +146,6 @@ main { padding-top: var(--nav-h); min-height: 100dvh; }
   text-decoration: none;
 }
 .plan .slide { display: flex; align-items: center; gap: 8px; }
-.slide .round { width: 44px; height: 44px; }
 .round {
   display: flex;
   flex: none;
@@ -319,8 +318,7 @@ main { padding-top: var(--nav-h); min-height: 100dvh; }
   li { break-inside: avoid; }
 }
 
-.plan { width: 420px; flex: none; min-height: 0; display: flex; flex-direction: column; border-right: 1px solid var(--line); }
-.plan-list { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 24px; }
+.plan-list { flex: 1; min-height: 0; overflow-y: auto; }
 .plan ul { list-style: none; padding: 0; }
 .plan li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .plan label { font-weight: 600; min-width: 0; }
@@ -361,7 +359,6 @@ main { padding-top: var(--nav-h); min-height: 100dvh; }
 .sheet.plan > header,
 .sheet.plan > .button,
 .sheet.plan > footer { flex: none; }
-.sheet.plan .plan-list { flex: 1; min-height: 0; overflow-y: auto; }
 
 .popover.sandbox { display: flex; flex-direction: column; gap: 12px; }
 @media (max-height: 500px) {
@@ -393,5 +390,4 @@ main { padding-top: var(--nav-h); min-height: 100dvh; }
   .mapwrap .leaflet-bottom.leaflet-right { margin-bottom: 0; }
   .place figure .photo { aspect-ratio: 16 / 5; }
   .plan { width: 44%; max-width: 360px; }
-  .plan-list { overflow-y: auto; }
 }

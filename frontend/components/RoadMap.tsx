@@ -6,10 +6,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { EDV_YEARLY_VISITS, LOCAL_MINUTES, dailyAmbulances } from "../lib/sim.ts";
 import type { Hospital } from "../lib/types.ts";
 import { aerial } from "../lib/photo.ts";
-import { KINDS, type Kind, type Zone } from "../lib/events.ts";
+import { KINDS, type Kind, type Zone, bounds, nudgeShape, type Area } from "../lib/events.ts";
 import { END_EVENTS, dragGesture } from "../lib/draw.ts";
 import { paintEvents } from "./effects.ts";
-import { bounds, nudgeShape, type Area } from "../lib/events.ts";
 
 interface Route {
   from: string;
@@ -55,12 +54,9 @@ interface Props {
 
 const ACCENT = "#0071e3";
 
-// The four-colour state map; data/site/states.json says which state gets which.
-// A state is filled with its STATE_SHADES colour and its hospitals use the deeper STATE_INKS one.
 const STATE_SHADES = ["#e0a800", "#2e8b3d", "#d9631e", "#7a4fb5"];
 const STATE_INKS = ["#7a5a00", "#175c25", "#9a3c08", "#4b2a80"];
 const COUNTRY = L.latLngBounds([24.5, -124.8], [49.4, -66.9]);
-// as far as the map pans: the states plus Alaska, Hawaii and Puerto Rico
 const LIMITS = L.latLngBounds([5, -180], [72, -55]);
 
 const halo = (base: number, zoom: number) => Math.max(7, Math.min(60, base * 2 ** ((zoom - 8) / 2)));
@@ -332,10 +328,9 @@ export default function RoadMap(props: Props) {
         frame = requestAnimationFrame(tick);
     let live = true;
     m.fitBounds(COUNTRY);
-    // zooming out stops where the whole country fits
     const lock = () => {
       if (m.getSize().x <= 0) return;
-      m.options.minZoom = 0; // getBoundsZoom never answers below the current minimum
+      m.options.minZoom = 0;
       m.setMinZoom(m.getBoundsZoom(COUNTRY));
     };
     lock();
@@ -354,7 +349,7 @@ export default function RoadMap(props: Props) {
           style: (f) => ({ renderer: ink, smoothFactor: 2, color: "#fff", weight: 1, fillColor: STATE_SHADES[f!.properties.color], fillOpacity: 0.45 }),
         }).addTo(m);
       })
-      .catch(() => {}); // the shading is decoration; the map works without it
+      .catch(() => {});
     let tileOk = false;
     let aborted = false;
     const streets = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
@@ -701,7 +696,6 @@ export default function RoadMap(props: Props) {
         : [];
       keep(L.layerGroup([...glow, marker]));
       const element = marker.getElement();
-      // offline and busy pins keep their status colours
       if (element && kind === "open") element.style.color = ink;
       if (element) {
         element.setAttribute("role", "button");
@@ -808,49 +802,39 @@ export default function RoadMap(props: Props) {
     };
   }, [roadKey(moved), animate, hospitals, view, routeRetry]);
 
-  const paintCalm = (found: { r: Route; line?: Line }[]) => {
-    const group = layers.current?.calm;
-    const m = map.current;
-    if (!group || !m) return;
-    const host = layers.current?.jams as (L.LayerGroup & { ink?: L.Renderer }) | undefined;
-    if (host && (!host.ink || !m.hasLayer(host.ink))) host.ink = L.svg().addTo(m);
-    const renderer = host?.ink;
-    group.clearLayers();
-    const next: Van[] = [];
-    for (const { r, line } of found) {
-      if (!line) continue;
-      // zoomed out, a local road is a few pixels long: not worth redrawing on every zoom
-      if (m.getZoom() >= 6) road(line, ACCENT, 0.5, 0, 0.6, renderer).addTo(group);
-      const nth = parseInt(r.from, 10) % 37;
-      next.push({ along: walker(line), trip: Math.min(36, Math.max(10, r.minutes * 0.6)), delay: -nth, since: born.current, home: true });
-    }
-    vans.current.calm = animate ? next : [];
-  };
-  const calmWanted = () => {
-    const m = map.current;
-    if (!m) return [] as Route[];
-    const box = m.getBounds().pad(0.1);
-    const here = new Map(hospitals.map((h) => [h.id, h]));
-    const calm = routes.filter((r) => {
-      const hospital = r.calm ? here.get(r.from) : undefined;
-      return !!hospital && box.contains([hospital.lat, hospital.lon]);
-    });
-    const step = Math.ceil(calm.length / 220);
-    return calm.filter((r) => parseInt(r.from, 10) % step === 0);
-  };
-
   useEffect(() => {
     let stale = false;
     let failed = false;
     let timer = 0;
     const frame = requestAnimationFrame(() => {
       if (stale || !map.current) return;
-      const wanted = calmWanted();
-      // repaint with every route already fetched, so ambulances never pause while the rest load
+      const m = map.current;
+      const box = m.getBounds().pad(0.1);
+      const here = new Map(hospitals.map((h) => [h.id, h]));
+      const calm = routes.filter((r) => {
+        const hospital = r.calm ? here.get(r.from) : undefined;
+        return !!hospital && box.contains([hospital.lat, hospital.lon]);
+      });
+      const step = Math.ceil(calm.length / 220);
+      const wanted = calm.filter((r) => parseInt(r.from, 10) % step === 0);
       const paint = () => {
         if (stale) return;
         if (failed) setError(ROUTE_LOAD_ERROR);
-        paintCalm(wanted.map((r) => ({ r, line: fulfilled.get(r.from)?.[r.to] })));
+        const found = wanted.map((r) => ({ r, line: fulfilled.get(r.from)?.[r.to] }));
+        const group = layers.current?.calm;
+        if (!group || !m) return;
+        const host = layers.current?.jams as (L.LayerGroup & { ink?: L.Renderer }) | undefined;
+        if (host && (!host.ink || !m.hasLayer(host.ink))) host.ink = L.svg().addTo(m);
+        const renderer = host?.ink;
+        group.clearLayers();
+        const next: Van[] = [];
+        for (const { r, line } of found) {
+          if (!line) continue;
+          if (m.getZoom() >= 6) road(line, ACCENT, 0.5, 0, 0.6, renderer).addTo(group);
+          const nth = parseInt(r.from, 10) % 37;
+          next.push({ along: walker(line), trip: Math.min(36, Math.max(10, r.minutes * 0.6)), delay: -nth, since: born.current, home: true });
+        }
+        vans.current.calm = animate ? next : [];
       };
       const load = (list: Route[]) =>
         Promise.all(list.map((r) => loadRoutes(r.from).catch(() => void (failed = true)))).then(paint);
@@ -860,7 +844,6 @@ export default function RoadMap(props: Props) {
         void load(missing.slice(0, 40)).then(() => {
           if (!stale && missing.length > 40) timer = window.setTimeout(() => void load(missing.slice(40)), 1000);
         });
-      // after a pan or zoom, let the map settle first; on the opening view start at once
       if (missing.length === wanted.length) fetchRest();
       else timer = window.setTimeout(fetchRest, 800);
     });
@@ -874,7 +857,6 @@ export default function RoadMap(props: Props) {
   useEffect(() => {
     const m = map.current;
     if (!m) return;
-    // taking a hospital offline leaves the view alone; only a shared link that opens with some moves it
     if (!linked.current || !offline.length) return;
     linked.current = false;
     const pts = hospitals.filter((h) => offline.includes(h.id));

@@ -28,11 +28,6 @@ export function Sandbox({
   const popover = useRef<HTMLDivElement>(null);
   const { zones, jams, highways, set } = world;
   const { line, flu, snow, set: setScenario } = useScenario();
-  const sliders = [
-    { key: "flu", name: "Extra demand", value: flu, min: 0, max: 40 },
-    { key: "snow", name: "Roads slower", value: snow, min: 0, max: 80 },
-    { key: "line", name: "Capacity line", value: line, min: 10, max: 35 },
-  ];
   const [picked, setPicked] = useState<string[] | null>(null);
   const shownJams = picked ?? jams;
   const count = zones.length + shownJams.length;
@@ -46,25 +41,23 @@ export function Sandbox({
   };
 
   useEffect(() => {
-    if (!open) return;
-    popover.current?.querySelector<HTMLButtonElement>("button")?.focus();
+    if (!open && !drawing) return;
+    if (open) popover.current?.querySelector<HTMLButtonElement>("button")?.focus();
     const outside = (event: PointerEvent) => {
       if (drawing) return;
       if (!root.current?.contains(event.target as Node)) close();
     };
-    document.addEventListener("pointerdown", outside);
-    return () => document.removeEventListener("pointerdown", outside);
-  }, [open, drawing]);
-
-  useEffect(() => {
-    if (!open && !drawing) return;
     const escape = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       e.preventDefault();
       close(true);
     };
+    if (open) document.addEventListener("pointerdown", outside);
     document.addEventListener("keydown", escape);
-    return () => document.removeEventListener("keydown", escape);
+    return () => {
+      if (open) document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+    };
   }, [open, drawing]);
   useEffect(() => {
     setPicked((cur) => (cur && cur.join(",") === jams.join(",") ? null : cur));
@@ -103,7 +96,13 @@ export function Sandbox({
       {open && !drawing && (
         <div ref={popover} id="sandbox-options" className="popover sandbox" role="dialog" aria-label="Sandbox options">
           <div className="scenario-controls">
-            {sliders.map((s) => (
+            {(
+              [
+                { key: "flu", name: "Extra demand", value: flu, min: 0, max: 40 },
+                { key: "snow", name: "Roads slower", value: snow, min: 0, max: 80 },
+                { key: "line", name: "Capacity line", value: line, min: 10, max: 35 },
+              ] as const
+            ).map((s) => (
               <label key={s.key}>
                 {s.name} {s.value}%
                 <input

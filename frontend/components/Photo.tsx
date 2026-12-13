@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { tile } from "../lib/photo.ts";
 
 export function Photo({ h }: { h: { lat: number; lon: number; name: string } }) {
   const z = 18;
@@ -29,7 +30,7 @@ export function Photo({ h }: { h: { lat: number; lon: number; name: string } }) 
                 <img
                   key={`${tx},${ty}`}
                   alt=""
-                  src={`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${ty}/${tx}`}
+                  src={tile(z, ty, tx)}
                   style={{ left: `calc(50% + ${(tx - x) * 256}px)`, top: `calc(50% + ${(ty - y) * 256}px)` }}
                   onLoad={() => setOk((n) => n + 1)}
                   onError={() => setBad((n) => n + 1)}

@@ -10,16 +10,12 @@ export const KINDS = {
   closed: { name: "Road break", unit: "", start: 100, surge: 0, slow: 0, color: "#1d1d1f" },
 } as const;
 export type Kind = keyof typeof KINDS;
-export interface Zone {
+export type Area = { lat: number; lon: number; km: number; tall?: number };
+export interface Zone extends Area {
   kind: Kind;
-  lat: number;
-  lon: number;
-  km: number;
   power: number;
-  tall?: number;
 }
 export type Highways = Record<string, [number, number][]>;
-const JAM_SLOW = 1;
 
 export const encode = (zones: Zone[]) =>
   zones.map((z) => [z.kind, z.lat.toFixed(3), z.lon.toFixed(3), Math.round(z.km), z.power, ...(z.tall ? [Math.round(z.tall)] : [])].join(":")).join(",");
@@ -38,41 +34,41 @@ export const decode = (text: string): Zone[] =>
 type Point = { lat: number; lon: number };
 const flat = (p: Point, o: Point) => [(p.lon - o.lon) * 111 * Math.cos((o.lat * Math.PI) / 180), (p.lat - o.lat) * 111];
 
-export const bounds = (z: { lat: number; lon: number; km: number; tall?: number }): [[number, number], [number, number]] => {
+export const bounds = (z: Area): [[number, number], [number, number]] => {
   const [dy, dx] = [z.tall! / 111, z.km / (111 * Math.cos((z.lat * Math.PI) / 180))];
   return [[z.lat - dy, z.lon - dx], [z.lat + dy, z.lon + dx]];
 };
 
-function hits(z: Zone, a: Point, b: Point) {
-  if (!z.tall) {
-    if (z.km <= 0) return false;
-    const [ax, ay] = flat(a, z);
-    const [bx, by] = flat(b, z);
-    const len = (bx - ax) ** 2 + (by - ay) ** 2;
-    const t = len ? Math.max(0, Math.min(1, -(ax * (bx - ax) + ay * (by - ay)) / len)) : 0;
-    const near = { lat: a.lat + (b.lat - a.lat) * t, lon: a.lon + (b.lon - a.lon) * t };
-    const rad = Math.PI / 180;
-    const dLat = (near.lat - z.lat) * rad;
-    const dLon = (near.lon - z.lon) * rad;
-    const h = Math.sin(dLat / 2) ** 2 + Math.cos(z.lat * rad) * Math.cos(near.lat * rad) * Math.sin(dLon / 2) ** 2;
-    return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h))) <= z.km;
-  }
-  const from = flat(a, z);
-  const to = flat(b, z);
-  let [lo, hi] = [0, 1];
-  for (const [i, half] of [z.km, z.tall].entries()) {
-    const step = to[i] - from[i];
-    if (!step) {
-      if (Math.abs(from[i]) > half) return false;
-      continue;
-    }
-    const [near, far] = [(-half - from[i]) / step, (half - from[i]) / step].sort((m, n) => m - n);
-    [lo, hi] = [Math.max(lo, near), Math.min(hi, far)];
-  }
-  return lo <= hi;
-}
-
 export function affected(hospitals: Hospital[], zones: Zone[], jams: string[], highways: Highways): Hospital[] {
+  function hits(z: Zone, a: Point, b: Point) {
+    if (!z.tall) {
+      if (z.km <= 0) return false;
+      const [ax, ay] = flat(a, z);
+      const [bx, by] = flat(b, z);
+      const len = (bx - ax) ** 2 + (by - ay) ** 2;
+      const t = len ? Math.max(0, Math.min(1, -(ax * (bx - ax) + ay * (by - ay)) / len)) : 0;
+      const near = { lat: a.lat + (b.lat - a.lat) * t, lon: a.lon + (b.lon - a.lon) * t };
+      const rad = Math.PI / 180;
+      const dLat = (near.lat - z.lat) * rad;
+      const dLon = (near.lon - z.lon) * rad;
+      const h = Math.sin(dLat / 2) ** 2 + Math.cos(z.lat * rad) * Math.cos(near.lat * rad) * Math.sin(dLon / 2) ** 2;
+      return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h))) <= z.km;
+    }
+    const from = flat(a, z);
+    const to = flat(b, z);
+    let [lo, hi] = [0, 1];
+    for (const [i, half] of [z.km, z.tall].entries()) {
+      const step = to[i] - from[i];
+      if (!step) {
+        if (Math.abs(from[i]) > half) return false;
+        continue;
+      }
+      const [near, far] = [(-half - from[i]) / step, (half - from[i]) / step].sort((m, n) => m - n);
+      [lo, hi] = [Math.max(lo, near), Math.min(hi, far)];
+    }
+    return lo <= hi;
+  }
+
   const lines = jams.flatMap((name) => (highways[name] ? [highways[name]] : []));
   if (!zones.length && !lines.length) return hospitals;
   const byId = new Map(hospitals.map((h) => [h.id, h]));
@@ -104,15 +100,13 @@ export function affected(hospitals: Hospital[], zones: Zone[], jams: string[], h
         const through = zones.filter((z) => hits(z, h, o));
         if (through.some((z) => z.kind === "closed" && z.power > 0)) return [];
         let slow = through.reduce((sum, z) => sum + (z.power / 100) * KINDS[z.kind].slow, 0);
-        if (onRoad.some((ids) => ids.has(h.id) && ids.has(o.id))) slow += JAM_SLOW;
+        if (onRoad.some((ids) => ids.has(h.id) && ids.has(o.id))) slow += 1;
         const base = n.base ?? n.minutes;
         return [{ id: n.id, minutes: base * (1 + slow), base }];
       })
       .sort((a, b) => a.minutes - b.minutes),
   }));
 }
-
-export type Area = { lat: number; lon: number; km: number; tall?: number };
 
 export function nudgeShape(area: Area, key: string, step: number): Area | null {
   const grow = key === "+" || key === "=" ? 1.25 : key === "-" || key === "_" ? 0.8 : 0;
