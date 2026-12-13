@@ -1,5 +1,5 @@
 {
   "mcpServers": {
-    "cyberdivert": { "command": "node", "args": ["node_modules/tsx/dist/cli.mjs", "mcp/server.ts"] }
+    "cyberdivert": { "command": "node", "args": ["backend/node_modules/tsx/dist/cli.mjs", "backend/mcp/server.ts"] }
   }
 }
