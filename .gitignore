@@ -19,5 +19,5 @@ test-results/
 !.env.example
 .DS_Store
 Thumbs.db
-frontend/public/data/
+public/data/
 /plans/

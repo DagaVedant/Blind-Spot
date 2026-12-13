@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { affected, decode, encode, nudgeShape, type Zone } from "../../frontend/lib/events.ts";
-import { runScenario } from "../../frontend/lib/sim.ts";
-import type { Hospital } from "../../frontend/lib/types.ts";
+import { affected, decode, encode, nudgeShape, type Zone } from "../../lib/events.ts";
+import { runScenario } from "../../lib/sim.ts";
+import type { Hospital } from "../../lib/types.ts";
 
 const hospital = (id: string, lat: number, lon: number, neighbors: Hospital["neighbors"] = []): Hospital => ({
   id,

@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
 import { guess } from "../../neural-network/net.ts";
-import { dailyAmbulances, drives, reroutePlan } from "../../frontend/lib/sim.ts";
-import type { Hospital, Scenario } from "../../frontend/lib/types.ts";
+import { dailyAmbulances, drives, reroutePlan } from "../../lib/sim.ts";
+import type { Hospital, Scenario } from "../../lib/types.ts";
 
 test("plans on random road networks place all they can with the least total drive", () => {
   let seed = 7;

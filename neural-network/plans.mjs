@@ -1,5 +1,5 @@
 import { createWriteStream, readFileSync } from "node:fs";
-import { dailyAmbulances, drives, reroutePlan } from "../frontend/lib/sim.ts";
+import { dailyAmbulances, drives, reroutePlan } from "../lib/sim.ts";
 import { features, rivals } from "./net.ts";
 
 const hospitals = JSON.parse(readFileSync(new URL("../data/site/NH.json", import.meta.url)));

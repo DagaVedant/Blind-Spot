@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { performance } from "node:perf_hooks";
-import { drives, reroutePlan } from "../../frontend/lib/sim.ts";
-import type { Hospital, Scenario } from "../../frontend/lib/types.ts";
+import { drives, reroutePlan } from "../../lib/sim.ts";
+import type { Hospital, Scenario } from "../../lib/types.ts";
 
 test("generated 4,500-hospital drive search is cached and invalidated for a changed graph", () => {
   const size = 4500;

@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { dailyAmbulances, received, reroutePlan, runScenario } from "../../frontend/lib/sim.ts";
-import type { Hospital, Scenario } from "../../frontend/lib/types.ts";
-import { affected, decode, encode } from "../../frontend/lib/events.ts";
+import { dailyAmbulances, received, reroutePlan, runScenario } from "../../lib/sim.ts";
+import type { Hospital, Scenario } from "../../lib/types.ts";
+import { affected, decode, encode } from "../../lib/events.ts";
 
 const load = (name: string): Hospital[] =>
   JSON.parse(readFileSync(new URL(`../../data/site/${name}.json`, import.meta.url), "utf8"));
