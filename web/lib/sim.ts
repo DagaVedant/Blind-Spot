@@ -11,7 +11,7 @@ export const FAR_MINUTES = 300;
 type Drive = { minutes: number; path: string[] };
 const publicDriveCache = new WeakMap<Map<string, Hospital>, Map<string, Map<string, Drive>>>();
 const graphDriveCache = new WeakMap<Hospital[], Map<string, Map<string, Drive>>>();
-const MAX_CACHED_DRIVE_SOURCES = 16;
+const MAX_CACHED_DRIVE_SOURCES = 48;
 
 const readDriveCache = (cache: Map<string, Map<string, Drive>>, from: string) => {
   const result = cache.get(from);
@@ -178,6 +178,7 @@ export function reroutePlan(
   hospitals: Hospital[],
   s: Scenario,
   pinned: { from: string; to: string; patients: number }[] = [],
+  known?: Map<string, Map<string, { minutes: number; path: string[] }>>,
 ): Result {
   const byId = new Map(hospitals.map((h) => [h.id, h]));
   const offline = new Set(s.offline.filter((id) => byId.has(id)));
@@ -185,9 +186,14 @@ export function reroutePlan(
   const room = new Map(hospitals.map((h) => [h.id, spare(h, s)]));
   const pairs = [...offline]
     .flatMap((from) =>
-      [...cachedGraphDrives(hospitals, byId, from)]
+      [...(known?.get(from) ?? cachedGraphDrives(hospitals, byId, from))]
         .filter(([id]) => !offline.has(id))
-        .map(([id, d]) => ({ from, id, minutes: d.minutes * (1 + s.roadSlowdown), path: d.path })),
+        .map(([id, d]) => ({
+          from,
+          id,
+          minutes: d.minutes * (1 + s.roadSlowdown),
+          path: [...d.path],
+        })),
     )
     .sort((a, b) => a.minutes - b.minutes);
   const moves: Move[] = [];
@@ -219,7 +225,7 @@ export function reroutePlan(
       local = open.filter((p) => p.minutes <= reach * (1 + s.roadSlowdown));
       free = local.reduce((a, p) => a + room.get(p.id)!, 0);
       reach += 15;
-    } while (free < wanted * 2 && local.length < open.length);
+    } while (free < wanted && local.length < open.length);
     const share = Math.min(1, wanted / free);
     for (const p of local) place(p, room.get(p.id)! * share);
   }

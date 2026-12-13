@@ -2,6 +2,7 @@
 
 import { Biohazard, Circle, Construction, Droplet, SlidersHorizontal, Snowflake, Square, Tornado, TrafficCone, Wind, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { KINDS, type Kind } from "../lib/events.ts";
 import type { useWorld } from "../lib/world";
 
@@ -25,7 +26,12 @@ export function Sandbox({
   const trigger = useRef<HTMLButtonElement>(null);
   const popover = useRef<HTMLDivElement>(null);
   const { zones, jams, highways, set } = world;
-  const count = zones.length + jams.length;
+  const [picked, setPicked] = useState<string[] | null>(null);
+  const shownJams = picked ?? jams;
+  const count = zones.length + shownJams.length;
+  const setWorld = useRef(set);
+  setWorld.current = set;
+  const jamGen = useRef(0);
   const close = (restoreFocus = false) => {
     setDrawing(null);
     setOpen(false);
@@ -54,6 +60,9 @@ export function Sandbox({
     document.addEventListener("keydown", escape);
     return () => document.removeEventListener("keydown", escape);
   }, [open, drawing]);
+  useEffect(() => {
+    setPicked((cur) => (cur && cur.join(",") === jams.join(",") ? null : cur));
+  }, [jams]);
 
   return (
     <div
@@ -106,6 +115,7 @@ export function Sandbox({
                   key={kind}
                   aria-pressed={drawing === kind}
                   onClick={() => {
+                    setOpen(false);
                     setDrawing(kind);
                   }}
                 >
@@ -115,12 +125,19 @@ export function Sandbox({
               );
             })}
           </div>
-          {zones.map((z, i) => (
+          {zones.map((z, i) => {
+            const outbreaks = z.kind === "flu" ? zones.filter((o) => o.kind === "flu") : [];
+            const number = outbreaks.length > 1 ? outbreaks.indexOf(z) + 1 : 0;
+            const title = number ? `${KINDS[z.kind].name} ${number}` : KINDS[z.kind].name;
+            const removeLabel = number ? `Remove ${KINDS[z.kind].name.toLowerCase()} ${number}` : `Remove ${KINDS[z.kind].name}`;
+            return (
             <div className="zone" key={`${i}${z.kind}${z.lat}`}>
-              <b style={{ color: KINDS[z.kind].color }}>{KINDS[z.kind].name}</b>
+              <b style={{ color: KINDS[z.kind].color }}>
+                {title} {Math.round(z.km)} km
+              </b>
               <button
                 className="round"
-                aria-label={`Remove ${KINDS[z.kind].name}`}
+                aria-label={removeLabel}
                 onClick={() => set({ zones: zones.filter((_, k) => k !== i) })}
               >
                 <X aria-hidden="true" />
@@ -139,21 +156,36 @@ export function Sandbox({
                 </label>
               )}
             </div>
-          ))}
+            );
+          })}
           <h3>Highway traffic jam</h3>
           <div className="kinds">
             {Object.keys(highways).map((name) => (
               <button
                 key={name}
-                aria-pressed={jams.includes(name)}
-                onClick={() => set({ jams: jams.includes(name) ? jams.filter((j) => j !== name) : [...jams, name] })}
+                aria-pressed={shownJams.includes(name)}
+                onClick={() => {
+                  const next = shownJams.includes(name) ? shownJams.filter((j) => j !== name) : [...shownJams, name];
+                  const gen = ++jamGen.current;
+                  flushSync(() => setPicked(next));
+                  requestAnimationFrame(() => {
+                    if (jamGen.current === gen) setWorld.current({ jams: next });
+                  });
+                }}
               >
                 {name}
               </button>
             ))}
           </div>
           {count > 0 && (
-            <button className="link" onClick={() => set({ zones: [], jams: [] })}>
+            <button
+              className="link"
+              onClick={() => {
+                jamGen.current += 1;
+                flushSync(() => setPicked([]));
+                set({ zones: [], jams: [] });
+              }}
+            >
               Clear all
             </button>
           )}

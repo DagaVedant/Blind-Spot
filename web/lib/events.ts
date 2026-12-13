@@ -58,8 +58,24 @@ export const bounds = (z: { lat: number; lon: number; km: number; tall?: number 
 };
 
 
+const EARTH_KM = 6371;
+const haversineKm = (a: Point, b: Point) => {
+  const rad = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * rad;
+  const dLon = (b.lon - a.lon) * rad;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) ** 2;
+  return 2 * EARTH_KM * Math.asin(Math.min(1, Math.sqrt(h)));
+};
+
 function hits(z: Zone, a: Point, b: Point) {
-  if (!z.tall) return gap(z, a, b) <= z.km;
+  if (!z.tall) {
+    if (z.km <= 0) return false;
+    const [ax, ay] = flat(a, z);
+    const [bx, by] = flat(b, z);
+    const len = (bx - ax) ** 2 + (by - ay) ** 2;
+    const t = len ? Math.max(0, Math.min(1, -(ax * (bx - ax) + ay * (by - ay)) / len)) : 0;
+    return haversineKm(z, { lat: a.lat + (b.lat - a.lat) * t, lon: a.lon + (b.lon - a.lon) * t }) <= z.km;
+  }
   const from = flat(a, z);
   const to = flat(b, z);
   

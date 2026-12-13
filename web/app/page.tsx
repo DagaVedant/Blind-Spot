@@ -1,6 +1,6 @@
 "use client";
 
-import { Ambulance, ArrowLeft, Building2, Clock, MapPin, Power, Users } from "lucide-react";
+import { Ambulance, Building2, Clock, MapPin, Power, Users, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Sandbox } from "../components/Sandbox";
 import { KINDS, type Kind } from "../lib/events.ts";
@@ -35,7 +35,7 @@ function Facts({ h }: { h: Hospital }) {
       </li>
       <li>
         <Ambulance aria-hidden="true" />
-        <span>About {whole(dailyAmbulances(h))} ambulances a day (estimate)</span>
+        <span>About {count(dailyAmbulances(h))} ambulances a day (estimate)</span>
       </li>
       <li>
         <Clock aria-hidden="true" />
@@ -54,6 +54,8 @@ export default function MapPage() {
   const { hospitals } = world;
   const [drawing, setDrawing] = useState<Kind | null>(null);
   const [rect, setRect] = useState(false);
+  const [focusId, setFocusId] = useState<string | null>(null);
+  const [planning, setPlanning] = useState(false);
   const state = useScenario();
   const { scenario, sel, set, query } = state;
   const off = scenario.offline;
@@ -71,9 +73,10 @@ export default function MapPage() {
       : set({ off: [...off, id], sel: null });
 
   const isOff = h ? off.includes(h.id) : false;
-  const extra = h ? (added.get(h.id) ?? 0) : 0;
+  const atLimit = planned ? plan.over : result.overloaded;
+  const extra = h ? ((planned ? plan.got : added).get(h.id) ?? 0) : 0;
   const above = h ? (extra / dailyAmbulances(h)) * 100 : 0;
-  const sources = h ? result.moves.filter((m) => m.to === h.id) : [];
+  const sources = h ? (planned ? plan.moves : result.moves).filter((m) => m.to === h.id) : [];
 
   
   const everyday = useMemo(
@@ -89,7 +92,7 @@ export default function MapPage() {
     : isOff
       ? "Offline"
       : extra > 0
-        ? statusOf(result.overloaded.includes(h.id), above, scenario)
+        ? statusOf(atLimit.includes(h.id), above, scenario)
         : "Open";
 
   
@@ -99,9 +102,8 @@ export default function MapPage() {
   const auto = result.moves.filter((m) => m.patients >= 0.3);
   const shown = planned ? plan.moves : auto.length || !off.length ? auto : reroutePlan(hospitals, scenario).moves;
   
-  const receivers = planned ? [...new Set(shown.map((m) => m.to))] : [];
-  const over = plan.over;
-  const filled = receivers.filter((id) => over.includes(id));
+  const receivers = [...new Set(shown.map((m) => m.to))];
+  const filled = receivers.filter((id) => atLimit.includes(id));
   const taking = receivers;
 
   // keyboard users keep their place: pin -> Take offline -> Plan it for me
@@ -112,6 +114,7 @@ export default function MapPage() {
     const now = document.activeElement;
     if (side && (now === document.body || now?.id === "take-offline")) document.getElementById("plan-it")?.focus();
   }, [side]);
+  if (!hospitals.length) return null;
 
   return (
     <div className="mapscreen">
@@ -120,7 +123,7 @@ export default function MapPage() {
       </p>
       {side && (
         <section className="panel">
-          <PlanSheet plan={plan} />
+          <PlanSheet plan={plan} onFocus={setFocusId} onThinking={setPlanning} />
         </section>
       )}
       {h && !side && (
@@ -128,9 +131,9 @@ export default function MapPage() {
           <div className="place" key={h.id}>
             <figure>
               <Photo h={h} />
-              <figcaption>Aerial view &copy; Esri, Maxar</figcaption>
               <button className="round" aria-label="Close" onClick={() => set({ sel: null })}>
-                <ArrowLeft aria-hidden="true" />
+                <X aria-hidden="true" />
+                Close
               </button>
             </figure>
             <header>
@@ -203,8 +206,10 @@ export default function MapPage() {
             setDrawing(null);
           }}
           selected={sel}
+          focusId={focusId}
           onSelect={open}
           animate
+          thinking={planning}
           spill={shown}
           routes={[
             ...everyday,
@@ -221,7 +226,7 @@ export default function MapPage() {
         {!off.length && !h && (
           <ol className="howto">
             <li>Click any hospital</li>
-            <li>Take it offline</li>
+            <li>Take it offline (a cyberattack)</li>
             <li>Send its ambulances somewhere safe</li>
           </ol>
         )}

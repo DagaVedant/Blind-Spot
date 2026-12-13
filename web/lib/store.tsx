@@ -14,21 +14,51 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
   const [hospitals, setHospitals] = useState<Hospital[] | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
+    let active = true;
+    const timer = window.setTimeout(() => {
+      if (active) setFailed(true);
+    }, 5000);
     fetch("/data/NH.json")
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((all: Hospital[]) => {
+        window.clearTimeout(timer);
+        if (!active) return;
         
         const islands = new Set(all.filter((h) => /nantucket|martha's vineyard/i.test(h.name)).map((h) => h.id));
+        setFailed(false);
         setHospitals(
           all.map((h) => ({ ...h, neighbors: islands.has(h.id) ? [] : h.neighbors.filter((n) => !islands.has(n.id)) })),
         );
       })
-      .catch(() => setFailed(true));
+      .catch(() => {
+        window.clearTimeout(timer);
+        if (active) setFailed(true);
+      });
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
   }, []);
-  if (failed)
-    return <p className="page" role="alert">The hospital data did not load. Reload the page to try again.</p>;
-  if (!hospitals) return <p className="page muted" role="status">Loading hospitals...</p>;
-  return <Data.Provider value={hospitals}>{children}</Data.Provider>;
+  return (
+    <Data.Provider value={hospitals ?? []}>
+      {children}
+      {!hospitals && (
+        <div className="gate" role={failed ? "alert" : "status"} aria-busy={failed ? undefined : true}>
+          <i className="spinner" aria-hidden="true" />
+          <p>
+            {failed
+              ? "The hospital data did not load. Reload the page to try again."
+              : "Loading hospitals..."}
+          </p>
+          {failed && (
+            <button type="button" className="button" onClick={() => window.location.reload()}>
+              Reload
+            </button>
+          )}
+        </div>
+      )}
+    </Data.Provider>
+  );
 }
 
 type Patch = { off?: string[]; line?: number; flu?: number; snow?: number; sel?: string | null };

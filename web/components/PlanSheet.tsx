@@ -1,10 +1,11 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useSearchParams } from "next/navigation";
-import { count } from "./shared";
+import { apportionTenths, count, floorTenth, tenth } from "./shared";
+import { KINDS } from "../lib/events.ts";
 import { MAX_MINUTES, averageDrive, dailyAmbulances, drives, reroutePlan } from "../lib/sim.ts";
 import { useScenario } from "../lib/store";
 import { useWorld } from "../lib/world";
@@ -20,11 +21,15 @@ export function usePlan() {
   const offlineKey = scenario.offline.join(",");
   const off = scenario.offline;
   const known = useMemo(() => new Set(hospitals.map((h) => h.id)), [hospitals]);
-  const pinned: Pin[] = parsePlan(useSearchParams().get("plan"), off, known);
+  const planParam = useSearchParams().get("plan") ?? "";
+  const [draftKey, setDraftKey] = useState<string | null>(null);
+  if (draftKey !== null && draftKey === planParam) setDraftKey(null);
+  const pinned: Pin[] = parsePlan(draftKey ?? planParam, off, known);
 
   const save = (next: Pin[]) => {
     const q = new URLSearchParams(query({}));
-    const value = planValue(next);
+    const value = planValue(next.map((p) => ({ ...p, patients: tenth(p.patients) })));
+    setDraftKey(value);
     if (value) q.set("plan", value);
     else q.delete("plan");
     window.history.replaceState(null, "", `?${q.toString().replaceAll("%2C", ",").replaceAll("%3A", ":")}`);
@@ -35,10 +40,17 @@ export function usePlan() {
   const room = (id: string) =>
     Math.max(0, scenario.threshold - scenario.demand - (byId.get(id)!.surge ?? 0)) * dailyAmbulances(byId.get(id)!);
   const over = [...got.keys()].filter((id) => got.get(id)! > room(id) + 0.001);
-  const reach = useMemo(
-    () => new Map(off.filter((id) => byId.has(id)).map((id) => [id, drives(byId, id)])),
-    [byId, offlineKey],
-  );
+  const keptReach = useRef<{ byId: typeof byId; reach: Map<string, ReturnType<typeof drives>> } | null>(null);
+  const reach = useMemo(() => {
+    const previous = keptReach.current?.byId === byId ? keptReach.current.reach : undefined;
+    const next = new Map<string, ReturnType<typeof drives>>();
+    for (const id of off) {
+      if (!byId.has(id)) continue;
+      next.set(id, previous?.get(id) ?? drives(byId, id));
+    }
+    keptReach.current = { byId, reach: next };
+    return next;
+  }, [byId, offlineKey]);
   const moves = pinned.map((p) => {
     const d = reach.get(p.from)!.get(p.to);
     return {
@@ -60,9 +72,101 @@ export function usePlan() {
   return { pinned, save, got, room, over, moves, reach, solved };
 }
 
-export function PlanSheet({ plan }: { plan: ReturnType<typeof usePlan> }) {
-  const { hospitals } = useWorld();
-  const { scenario, set } = useScenario();
+const PLAN_WINDOW = 40;
+const PLAN_CAP = 12;
+const SECTION_ESTIMATE = 720;
+
+function planScroller(node: HTMLElement): HTMLElement {
+  const panel = node.closest(".panel");
+  if (panel instanceof HTMLElement) return panel;
+  return document.documentElement;
+}
+
+function usePlanFrame(ids: string[], ref: React.RefObject<HTMLDivElement | null>, on: boolean) {
+  const heights = useRef(new Map<string, number>());
+  const [frame, setFrame] = useState({ start: 0, end: PLAN_CAP, padTop: 0, padBottom: 0 });
+  const key = ids.join("|");
+
+  useLayoutEffect(() => {
+    if (!on) return;
+    const list = ref.current;
+    if (!list) return;
+    const update = () => {
+      const el = ref.current;
+      if (!el) return;
+      for (const child of el.children) {
+        if (!(child instanceof HTMLElement)) continue;
+        const id = child.dataset.hid;
+        const h = Math.round(child.getBoundingClientRect().height);
+        if (id && h > 0) heights.current.set(id, h);
+      }
+      const scroller = planScroller(el);
+      const scrollerRect = scroller.getBoundingClientRect();
+      const listRect = el.getBoundingClientRect();
+      const listTop = scroller.scrollTop + listRect.top - scrollerRect.top;
+      const viewStart = scroller.scrollTop - listTop;
+      const viewEnd = viewStart + Math.max(scroller.clientHeight, 1);
+      const overscan = 280;
+      let y = 0;
+      const tops: number[] = [];
+      const hs: number[] = [];
+      for (const id of ids) {
+        tops.push(y);
+        const h = heights.current.get(id) ?? SECTION_ESTIMATE;
+        hs.push(h);
+        y += h;
+      }
+      const total = y;
+      let start = 0;
+      while (start < ids.length && tops[start] + hs[start] < viewStart - overscan) start++;
+      let end = start;
+      while (end < ids.length && tops[end] < viewEnd + overscan) end++;
+      if (end === start && ids.length) end = Math.min(ids.length, start + 1);
+      if (end - start > PLAN_CAP) end = start + PLAN_CAP;
+      const padTop = Math.round(tops[start] ?? 0);
+      const padBottom = Math.round(Math.max(0, total - (tops[end] ?? total)));
+      setFrame((prev) =>
+        prev.start === start &&
+        prev.end === end &&
+        Math.abs(prev.padTop - padTop) < 1 &&
+        Math.abs(prev.padBottom - padBottom) < 1
+          ? prev
+          : { start, end, padTop, padBottom },
+      );
+    };
+    update();
+    const scroller = planScroller(list);
+    scroller.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("scroll", update, { passive: true });
+    const ro = new ResizeObserver(update);
+    ro.observe(scroller);
+    ro.observe(list);
+    return () => {
+      scroller.removeEventListener("scroll", update);
+      window.removeEventListener("scroll", update);
+      ro.disconnect();
+    };
+  }, [on, key, ref]);
+
+  if (!on) return { start: 0, end: ids.length, padTop: 0, padBottom: 0 };
+  const start = Math.min(frame.start, ids.length);
+  let end = Math.min(ids.length, Math.max(frame.end, start));
+  if (end - start > PLAN_CAP) end = start + PLAN_CAP;
+  if (end === start && ids.length) end = Math.min(ids.length, start + 1);
+  return { start, end, padTop: frame.padTop, padBottom: frame.padBottom };
+}
+
+export function PlanSheet({
+  plan,
+  onFocus,
+  onThinking,
+}: {
+  plan: ReturnType<typeof usePlan>;
+  onFocus?: (id: string) => void;
+  onThinking?: (thinking: boolean) => void;
+}) {
+  const { hospitals, zones } = useWorld();
+  const { scenario, line, flu, snow, set } = useScenario();
   const [thinking, setThinking] = useState(false);
   const planButton = useRef<HTMLButtonElement>(null);
   const wasThinking = useRef(false);
@@ -70,36 +174,123 @@ export function PlanSheet({ plan }: { plan: ReturnType<typeof usePlan> }) {
     if (wasThinking.current && !thinking) planButton.current?.focus();
     wasThinking.current = thinking;
   }, [thinking]);
+  const [deferZeros, setDeferZeros] = useState(false);
+  useEffect(() => {
+    if (!deferZeros) return;
+    const id = requestAnimationFrame(() => setDeferZeros(false));
+    return () => cancelAnimationFrame(id);
+  }, [deferZeros]);
+  useEffect(() => {
+    onThinking?.(thinking);
+    return () => onThinking?.(false);
+  }, [thinking, onThinking]);
+  const [samePlan, setSamePlan] = useState(false);
+  const [unplaced, setUnplaced] = useState<number | null>(null);
   const { pinned, save, got, room, over, moves, reach } = plan;
   const byId = new Map(hospitals.map((h) => [h.id, h]));
   const off = scenario.offline;
+  const listRef = useRef<HTMLDivElement>(null);
+  const sliding = useRef(false);
+  const dragged = useRef<{ id: string; value: number } | null>(null);
+  const [thumb, setThumb] = useState<{ id: string; value: number } | null>(null);
+  const windowed = off.length >= PLAN_WINDOW || off.length > PLAN_CAP;
+  const frame = usePlanFrame(off, listRef, windowed);
+  const offlineKey = off.join(",");
+  const [drawnKey, setDrawnKey] = useState<string | null>(null);
+  useEffect(() => {
+    if (windowed) return;
+    const frameId = requestAnimationFrame(() => setDrawnKey(offlineKey));
+    return () => cancelAnimationFrame(frameId);
+  }, [offlineKey, windowed]);
+  const drawRows = windowed || drawnKey === offlineKey;
 
   const total = (from: string) =>
     dailyAmbulances(byId.get(from)!) * (1 + scenario.demand + (byId.get(from)!.surge ?? 0));
   const placed = (from: string) => pinned.filter((p) => p.from === from).reduce((a, p) => a + p.patients, 0);
   const all = off.reduce((a, from) => a + total(from), 0);
   const left = off.reduce((a, from) => a + Math.max(0, total(from) - placed(from)), 0);
-  
-  
-  const auto = () => save(reroutePlan(hospitals, scenario, left < 0.05 ? [] : pinned).moves);
+  // Each source rounded to a tenth can sit just under 0.05 short. Those gaps add up, so completion is per source.
+  const settled = off.every((from) => !byId.has(from) || total(from) - placed(from) < 0.05);
+  const routesFailed = typeof document !== "undefined" && document.documentElement.dataset.routesFailed === "1";
+
+  const auto = () => {
+    const prev = new URLSearchParams(window.location.search).get("plan") ?? "";
+    const result = reroutePlan(hospitals, scenario, settled ? [] : pinned, reach);
+    const budget = new Map(hospitals.map((h) => [h.id, Math.floor(room(h.id) * 10 + 1e-9)]));
+    const grouped = new Map<string, number[]>();
+    result.moves.forEach((move, index) => {
+      const list = grouped.get(move.from);
+      if (list) list.push(index);
+      else grouped.set(move.from, [index]);
+    });
+    const patients = result.moves.map((move) => move.patients);
+    for (const [from, indexes] of grouped) {
+      const maxes = indexes.map((index) => budget.get(result.moves[index].to) ?? 0);
+      const shares = apportionTenths(
+        indexes.map((index) => result.moves[index].patients),
+        total(from),
+        maxes,
+      );
+      indexes.forEach((index, i) => {
+        const share = shares[i] ?? 0;
+        patients[index] = share;
+        const to = result.moves[index].to;
+        budget.set(to, (budget.get(to) ?? 0) - Math.round(share * 10));
+      });
+    }
+    save(result.moves.map((move, index) => ({ from: move.from, to: move.to, patients: patients[index] })));
+    const next = new URLSearchParams(window.location.search).get("plan") ?? "";
+    const stuck = result.moves.length === 0 && result.unserved > 0.05;
+    setUnplaced(stuck ? result.unserved : null);
+    setSamePlan(prev.length > 0 && prev === next);
+  };
 
   const send = (from: string, to: string, wanted: number) => {
     const mine = pinned.find((p) => p.from === from && p.to === to)?.patients ?? 0;
     const free = mine + Math.max(0, total(from) - placed(from));
-    
-    const patients = wanted > free - 0.1 ? free : wanted;
+    setSamePlan(false);
+    const patients = Math.min(Math.max(0, tenth(wanted)), floorTenth(free));
     save([...pinned.filter((p) => p.from !== from || p.to !== to), { from, to, patients }]);
   };
 
   const optimize = () => {
     setThinking(true);
     setTimeout(() => {
+      if (!new URLSearchParams(window.location.search).get("off")) {
+        setThinking(false);
+        return;
+      }
+      setDeferZeros(true);
       setThinking(false);
       // skip if everything was brought back online while planning
       const now = new URLSearchParams(window.location.search).get("off") ?? "";
       if (off.some((id) => now.split(",").includes(id))) auto();
-    }, 1800);
+    }, 100);
   };
+
+  const fluSpare =
+    zones.some((z) => z.kind === "flu") &&
+    off.some((from) =>
+      [...(reach.get(from) ?? [])].some(([id, d]) => {
+        if (off.includes(id)) return false;
+        if (d.minutes > MAX_MINUTES && !pinned.some((p) => p.from === from && p.to === id)) return false;
+        const used = got.get(id) ?? 0;
+        return used <= room(id) + 0.001 && room(id) < 0.05;
+      }),
+    );
+
+  const looksPast90 = off.some((from) => {
+    const near = reach.get(from);
+    if (!near || !byId.has(from)) return false;
+    let spare = 0;
+    let farther = false;
+    for (const [id, drive] of near) {
+      if (off.includes(id) || !byId.has(id)) continue;
+      if (drive.minutes <= MAX_MINUTES) spare += room(id);
+      else if (room(id) > 0.001) farther = true;
+    }
+    return farther && spare < total(from);
+  });
 
   return (
     <section className="sheet plan" aria-label="Response plan">
@@ -109,11 +300,17 @@ export function PlanSheet({ plan }: { plan: ReturnType<typeof usePlan> }) {
             {off.length} {off.length > 1 ? "hospitals" : "hospital"} offline
           </h2>
           <p>
-            {pinned.length ? (
+            {unplaced != null ? (
+              <>No hospital can be reached from here. {count(unplaced)} ambulances a day stay unplaced.</>
+            ) : pinned.length ? (
               <>
                 <b>{count(all - left)}</b> of {count(all)} ambulances a day placed,{" "}
-                {Math.round(averageDrive({ moves, overloaded: [], unserved: 0 }))} min average drive
-                {over.length > 0 && <b className="red">, {over.length} over their limit</b>}
+                {Math.round(averageDrive({ moves, overloaded: [], unserved: left }))} min average drive
+                {over.length === 1 && byId.get(over[0]) ? (
+                  <b className="red">, 1 hospital over its spare, {byId.get(over[0])!.name}</b>
+                ) : (
+                  over.length > 0 && <b className="red">, {over.length} over their limit</b>
+                )}
               </>
             ) : (
               <>
@@ -121,33 +318,114 @@ export function PlanSheet({ plan }: { plan: ReturnType<typeof usePlan> }) {
               </>
             )}
           </p>
+          {samePlan && <p>Same plan</p>}
+          {pinned.length > 0 &&
+            left > 0.05 &&
+            zones
+              .filter((zone) => zone.kind === "flu" && zone.power > 0)
+              .map((zone, index) => (
+                <p key={`${zone.lat}:${zone.lon}:${zone.power}:${index}`}>
+                  {`${KINDS[zone.kind].name} added ${zone.power}% more patients.`}
+                </p>
+              ))}
+        </div>
+        <div className="scenario-controls">
+          <label>
+            Capacity line {line}%
+            <input
+              type="range"
+              min={10}
+              max={35}
+              step={1}
+              value={line}
+              aria-valuetext={`${line}%`}
+              style={{ "--at": `${((line - 10) / 25) * 100}%`, "--cap": "0%" } as React.CSSProperties}
+              onChange={(e) => set({ line: Number(e.target.value) })}
+            />
+          </label>
+          <label>
+            Extra demand {flu}%
+            <input
+              type="range"
+              min={0}
+              max={40}
+              step={1}
+              value={flu}
+              aria-valuetext={`${flu}%`}
+              style={{ "--at": `${(flu / 40) * 100}%`, "--cap": "0%" } as React.CSSProperties}
+              onChange={(e) => set({ flu: Number(e.target.value) })}
+            />
+          </label>
+          <label>
+            Roads slower {snow}%
+            <input
+              type="range"
+              min={0}
+              max={80}
+              step={1}
+              value={snow}
+              aria-valuetext={`${snow}%`}
+              style={{ "--at": `${(snow / 80) * 100}%`, "--cap": "0%" } as React.CSSProperties}
+              onChange={(e) => set({ snow: Number(e.target.value) })}
+            />
+          </label>
         </div>
       </header>
       <button id="plan-it" ref={planButton} className="button primary wide" onClick={optimize} disabled={thinking}>
-        {left < 0.05 ? "Plan again" : "Plan it for me"}
+        {settled || unplaced != null ? (routesFailed ? "Plan again" : "Start over") : "Plan it for me"}
       </button>
+      {looksPast90 && <p>{`Plan it for me will look past ${MAX_MINUTES} minutes.`}</p>}
       {thinking &&
         createPortal(
           <div className="thinking" role="status">
             <i aria-hidden="true" />
-            AI is optimizing the routes
+            Planning routes
           </div>,
           document.body,
         )}
-      <div className="plan-list">
-              {off.map((from) => (
-                <div key={from}>
-                  <h3>Send from {byId.get(from)!.name}</h3>
+      {fluSpare && <p>The flu used up the spare room nearby.</p>}
+      <div
+        className="plan-list"
+        ref={listRef}
+        style={windowed ? { paddingTop: frame.padTop, paddingBottom: frame.padBottom } : undefined}
+      >
+              {off.slice(frame.start, frame.end).map((from) => (
+                <div key={from} data-hid={from}>
+                  <h3>
+                    <button
+                      type="button"
+                      className="send-from"
+                      onClick={() => {
+                        set({ sel: from });
+                        onFocus?.(from);
+                      }}
+                    >
+                      Send from {byId.get(from)!.name}
+                    </button>
+                  </h3>
+                  <button type="button" className="button" onClick={() => set({ off: off.filter((x) => x !== from), sel: null })}>
+                    Bring back online
+                  </button>
+                  {drawRows && reach.get(from) ? (
                   <ul>
                     {[...reach.get(from)!]
                       
                       .map(([id, d]) => ({ id, minutes: d.minutes }))
-                      .filter(
-                        (n) =>
+                      .filter((n) => {
+                        if (deferZeros && (pinned.find((p) => p.from === from && p.to === n.id)?.patients ?? 0) <= 1e-9)
+                          return false;
+                        return (
                           !off.includes(n.id) &&
-                          (n.minutes <= MAX_MINUTES || pinned.some((p) => p.from === from && p.to === n.id)),
-                      )
-                      .sort((a, b) => a.minutes - b.minutes)
+                          (n.minutes <= MAX_MINUTES ||
+                            pinned.some((p) => p.from === from && p.to === n.id) ||
+                            byId.get(from)!.neighbors.some((nb) => nb.id === n.id && (nb.base ?? nb.minutes) <= MAX_MINUTES))
+                        );
+                      })
+                      .sort((a, b) => {
+                        const rank = (id: string) =>
+                          ((pinned.find((p) => p.from === from && p.to === id)?.patients ?? 0) > 0 ? 0 : 1);
+                        return rank(a.id) - rank(b.id) || a.minutes - b.minutes;
+                      })
                       .map((n) => {
                         const h = byId.get(n.id)!;
                         const mine = pinned.find((p) => p.from === from && p.to === n.id)?.patients ?? 0;
@@ -155,65 +433,130 @@ export function PlanSheet({ plan }: { plan: ReturnType<typeof usePlan> }) {
                         const full = used > room(n.id) + 0.001;
                         const max = Math.ceil(total(from) * 10) / 10;
                         const at = (v: number) => `${Math.min(100, (v / max) * 100)}%`;
+                        const driveMinutes = Math.round(n.minutes * (1 + scenario.roadSlowdown));
+                        const sliderId = `${from}-${n.id}`;
+                        const shown = thumb?.id === sliderId ? thumb.value : mine;
+                        const stepped = thumb?.id === sliderId ? thumb.value : tenth(mine);
                         return (
                           <li key={n.id} className={full ? "over" : ""}>
                             <label htmlFor={`${from}-${n.id}`}>
                               {h.name}
-                              <small>{Math.round(n.minutes * (1 + scenario.roadSlowdown))} min drive</small>
+                              <small>
+                                {n.minutes === 0 && h.address && h.address === byId.get(from)?.address
+                                  ? "Same address"
+                                  : driveMinutes > MAX_MINUTES
+                                    ? "Over 90 min"
+                                    : `${driveMinutes} min drive`}
+                              </small>
                             </label>
                             <output>{count(mine)}</output>
                             <div className="slide">
                               <button
                                 className="round"
-                                aria-label={`One fewer to ${h.name}`}
+                                aria-label={`One fewer to ${h.name} from ${byId.get(from)!.name}`}
                                 disabled={mine <= 0}
-                                onClick={() => send(from, n.id, Math.max(0, mine - 1))}
+                                title={mine <= 0 ? "Already at zero" : undefined}
+                                onClick={() => send(from, n.id, Math.max(0, tenth(mine - 0.1)))}
                               >
                                 <Minus aria-hidden="true" />
                               </button>
                               <input
-                                id={`${from}-${n.id}`}
+                                id={sliderId}
                                 type="range"
                                 min={0}
                                 max={max}
                                 step={0.1}
-                                value={mine}
-                                aria-valuetext={`${count(mine)} ambulances a day`}
-                                style={{ "--at": at(mine), "--cap": at(room(n.id) - (used - mine)) } as React.CSSProperties}
-                                onChange={(e) => send(from, n.id, Number(e.target.value))}
+                                value={stepped}
+                                aria-valuetext={`${count(shown)} ambulances a day`}
+                                style={{ "--at": at(stepped), "--cap": at(room(n.id) - (used - mine)) } as React.CSSProperties}
+                                onKeyDown={() => {
+                                  sliding.current = false;
+                                }}
+                                onPointerDown={(e) => {
+                                  sliding.current = true;
+                                  dragged.current = null;
+                                  const input = e.currentTarget;
+                                  const fromId = from;
+                                  const toId = n.id;
+                                  const finish = () => {
+                                    window.removeEventListener("pointerup", finish);
+                                    window.removeEventListener("pointercancel", finish);
+                                    if (!sliding.current) return;
+                                    sliding.current = false;
+                                    const pending = dragged.current;
+                                    dragged.current = null;
+                                    setThumb(null);
+                                    const value =
+                                      pending && pending.id === `${fromId}-${toId}` ? pending.value : Number(input.value);
+                                    send(fromId, toId, value);
+                                  };
+                                  window.addEventListener("pointerup", finish);
+                                  window.addEventListener("pointercancel", finish);
+                                }}
+                                onChange={(e) => {
+                                  const value = Number(e.currentTarget.value);
+                                  if (sliding.current) {
+                                    const next = { id: sliderId, value };
+                                    dragged.current = next;
+                                    setThumb(next);
+                                    return;
+                                  }
+                                  send(from, n.id, value);
+                                }}
                               />
                               <button
                                 className="round"
-                                aria-label={`One more to ${h.name}`}
+                                aria-label={`One more to ${h.name} from ${byId.get(from)!.name}`}
                                 disabled={total(from) - placed(from) < 0.001}
-                                onClick={() => send(from, n.id, mine + 1)}
+                                title={
+                                  total(from) - placed(from) < 0.001
+                                    ? `All ${count(total(from))} ambulances are already placed.`
+                                    : undefined
+                                }
+                                onClick={() => send(from, n.id, tenth(mine + 0.1))}
                               >
                                 <Plus aria-hidden="true" />
                               </button>
                             </div>
                             <small className="note">
                               {full
-                                ? `${count(used - room(n.id))} over its limit`
+                                ? `${count(used - room(n.id))} ambulances over the 20% spare${(() => {
+                                    const sentBy = off
+                                      .filter((id) =>
+                                        pinned.some((p) => p.from === id && p.to === n.id && p.patients > 0),
+                                      )
+                                      .map((id) => byId.get(id)!.name);
+                                    if (!sentBy.length) return "";
+                                    const list =
+                                      sentBy.length === 1
+                                        ? sentBy[0]
+                                        : `${sentBy.slice(0, -1).join(", ")} and ${sentBy[sentBy.length - 1]}`;
+                                    return `, including ${list}`;
+                                  })()}`
                                 : room(n.id) < 0.05
-                                  ? "Already full"
+                                  ? "At its limit"
                                   : room(n.id) - used < 0.05
                                     ? "At its limit"
-                                  : `Room for ${count(room(n.id) - used)} more`}
+                                  : (() => {
+                                      const tenth = Math.floor((room(n.id) - used) * 10 + 1e-9) / 10;
+                                      return tenth < 0.1 ? "At its limit" : `Room for ${tenth.toFixed(1)} more`;
+                                    })()}
                             </small>
                           </li>
                         );
                       })}
                   </ul>
+                  ) : null}
                 </div>
               ))}
       </div>
       <footer>
         {pinned.length > 0 && (
-          <button className="link" onClick={() => save([])}>
+          <button className="link" onClick={() => { setSamePlan(false); save([]); }}>
             Clear plan
           </button>
         )}
-        <button className="link" onClick={() => set({ off: [], sel: null })}>
+        <button className="button danger wide" onClick={() => set({ off: [], sel: null })}>
           Bring all back online
         </button>
       </footer>
