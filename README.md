@@ -1,17 +1,15 @@
-# Overflow
+# Overflow - Built by Vedant Daga and Ananjay Sharma for the Blind Spot 2026
 
 [![CI](https://github.com/DagaVedant/Overflow/actions/workflows/ci.yml/badge.svg)](https://github.com/DagaVedant/Overflow/actions/workflows/ci.yml)
 
 **See which hospitals a cyberattack would overwhelm, before it happens.**
 
 Take any of 4,467 U.S. emergency hospitals offline and see where its ambulances could go and which neighbors overload.
-Built by Vedant Daga and Ananjay Sharma for the Blind Spot hackathon, December 12-13, 2026.
+
 
 **Live demo: https://overflow-blindspot.vercel.app/**
 
 ![Overflow with Concord Hospital offline, showing nearby hospitals on the map](frontend/public/og.png)
-
-> A demonstration only: the numbers are estimates and simulated limits. Do not use it for dispatch or care decisions.
 
 ## The blind spot
 
@@ -108,25 +106,6 @@ Then open http://localhost:3000.
 
 No API keys or `.env` file are needed.
 
-| Variable | When to set it |
-| --- | --- |
-| `SITE_URL` | Building for a host other than Vercel, so link previews get the right image URL |
-
-## Deploy
-
-The app is a static export: there is no server, database or API key.
-
-```
-cd frontend
-npm ci
-npm run build
-```
-
-Upload `frontend/out` to any static host (on Vercel, set the root directory to `frontend`). Outside Vercel, set
-`SITE_URL` to the public address when building so link previews get the right image URL.
-
-To roll back, redeploy the previous commit.
-
 ## MCP server
 
 ```
@@ -136,22 +115,6 @@ npm run mcp
 ```
 
 `.mcp.json` registers it as `overflow` for Claude Code, so run `npm ci` in `backend/` and open the repo there.
-
-## Test
-
-Run `npm ci` in `frontend/`, `backend/` and `tests/` first.
-
-```
-cd frontend
-npm test                 # app unit tests
-npm run build
-cd ../tests
-npm test                 # end to end (first time: npx playwright install chromium)
-npm run test:backend     # simulation and MCP server
-npm run test:issues      # one test per reported issue
-```
-
-In `backend/`, `npm run typecheck` checks the simulation.
 
 ## Layout
 
